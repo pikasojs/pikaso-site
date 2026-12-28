@@ -25,6 +25,11 @@
 }
 
 @font-face {
+  font-family: Gochi;
+  src: url(/fonts/gochi.woff2) format('woff2');
+}
+
+@font-face {
   font-family: Gilda;
   src: url(/fonts/gilda.woff2) format('woff2');
 }

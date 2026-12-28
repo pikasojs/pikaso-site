@@ -1,5 +1,6 @@
 import type { JsonData } from 'pikaso'
 
+import cat from './cat.json'
 import listing from './listing.json'
 import story from './story.json'
 import thumbnail from './thumbnail.json'
@@ -23,6 +24,16 @@ export interface Design {
  * Run `npm run pictures` after a change to redraw their pictures
  */
 export const designs = [
+  {
+    id: 'cat',
+    name: 'Instagram ad',
+    description:
+      'An ad with a cat in sunglasses and the title Nine lives. Zero meetings.',
+    width: 480,
+    height: 600,
+    colors: ['#ff5c93', '#8f6bff', '#ffe03b', '#ffffff', '#160b1c'],
+    json: cat
+  },
   {
     id: 'thumbnail',
     name: 'YouTube thumbnail',

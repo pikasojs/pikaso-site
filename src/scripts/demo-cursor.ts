@@ -69,7 +69,12 @@ export class DemoCursor {
 
   public async play() {
     const run = this.run + 1
-    const scenes = [this.playThumbnail, this.playListing, this.playStory]
+    const scenes = [
+      this.playCat,
+      this.playThumbnail,
+      this.playListing,
+      this.playStory
+    ]
     const { width, height } = this.root.getBoundingClientRect()
 
     this.run = run
@@ -81,7 +86,7 @@ export class DemoCursor {
 
     try {
       await this.pause(700, run)
-      await this.click(this.getMiddle('[data-design=thumbnail]'), run)
+      await this.click(this.getMiddle('[data-design=cat]'), run)
 
       for (let index = 0; ; index = (index + 1) % scenes.length) {
         await scenes[index].call(this, run)
@@ -109,7 +114,24 @@ export class DemoCursor {
     }
   }
 
+  private async playCat(run: number) {
+    this.say('Pick a color')
+    await this.click(this.getPoint(420, 232), run)
+    await this.click(this.getMiddle('[data-color="#8f6bff"]'), run)
+
+    this.say('Change the words')
+    await this.click(this.getPoint(320, 152), run)
+    await this.type('Punch line', '', 'meetings.', 'Mondays.', run)
+
+    this.say('Delete a layer')
+    await this.click(this.getPoint(362, 498), run)
+    await this.click(this.getMiddle('[data-do=delete]'), run)
+  }
+
   private async playThumbnail(run: number) {
+    this.say('Open a template')
+    await this.click(this.getMiddle('[data-design=thumbnail]'), run)
+
     this.say('Change the price')
     await this.click(this.getPoint(560, 90), run)
     await this.type('Big price', '$', '1,000', '5,000', run)
@@ -167,7 +189,7 @@ export class DemoCursor {
     )
 
     this.say('Start again')
-    await this.click(this.getMiddle('[data-design=thumbnail]'), run)
+    await this.click(this.getMiddle('[data-design=cat]'), run)
   }
 
   private say(text: string) {

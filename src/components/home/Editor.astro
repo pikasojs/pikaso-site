@@ -183,7 +183,10 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     display: block;
     width: 100%;
     height: auto;
+    max-height: 126px;
     margin-bottom: 7px;
+    object-fit: contain;
+    object-position: 0 0;
   }
 
   .designs button[aria-pressed='true'] {
@@ -229,17 +232,20 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     color: var(--muted);
   }
 
+  /* a longer list scrolls, so the page doesn't move with the selection */
   ul {
     display: grid;
     gap: 2px;
+    max-height: 372px;
     margin: 0;
     padding: 0;
+    overflow-y: auto;
     list-style: none;
   }
 
   .editor ul :global(button) {
     width: 100%;
-    padding-block: 7px;
+    padding-block: 6px;
     text-align: left;
     font-weight: 500;
   }
@@ -345,7 +351,9 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     }
 
     .designs {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      align-items: start;
       padding: 10px;
       border: 0;
     }
@@ -356,7 +364,7 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
 
     .designs img {
       height: 92px;
-      object-fit: contain;
+      object-position: 50%;
     }
 
     .floor {
@@ -382,6 +390,7 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
 
     ul {
       grid-template-columns: 1fr 1fr;
+      max-height: none;
     }
   }
 </style>

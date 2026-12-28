@@ -65,5 +65,13 @@
     "source": "unsplash",
     "url": "https://images.unsplash.com/photo-1553979459-d2229ba7433b",
     "changes": "cut out of the background"
+  },
+  {
+    "file": "cat",
+    "id": "1533738363-b7f9aef128ce",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1533738363-b7f9aef128ce",
+    "changes": "cut out of the background, with a white edge"
   }
 ]

@@ -17,9 +17,11 @@ const FONTS = [
   '400 40px Gabarito',
   '700 40px Gabarito',
   '800 40px Gabarito',
+  '900 40px Gabarito',
   '700 40px Syne',
   '800 40px Syne',
   '400 40px League',
+  '400 40px Gochi',
   '400 40px Gilda',
   '600 40px Hanken',
   '800 40px Hanken'

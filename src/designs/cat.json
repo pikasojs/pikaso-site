@@ -1,0 +1,348 @@
+{
+  "version": 4,
+  "images": [],
+  "stage": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Stage"
+  },
+  "layer": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Layer"
+  },
+  "background": {
+    "image": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Image",
+      "zIndex": 0
+    },
+    "overlay": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Rect",
+      "zIndex": 1
+    }
+  },
+  "shapes": [
+    {
+      "type": "rect",
+      "filters": [],
+      "className": "Rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 600,
+        "id": "Color",
+        "fill": "#ff5c93"
+      },
+      "zIndex": 2
+    },
+    {
+      "type": "image",
+      "filters": [],
+      "className": "Image",
+      "attrs": {
+        "x": -46,
+        "y": 190,
+        "width": 398,
+        "height": 480,
+        "id": "Cat",
+        "url": "/images/cat.webp",
+        "rotation": 0
+      },
+      "zIndex": 3
+    },
+    {
+      "type": "svg",
+      "filters": [],
+      "className": "Path",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 145,
+        "height": 177,
+        "id": "Scribbles",
+        "data": "M322 214L334 190M346 230L371 212M452 306C472 326 470 348 450 366M449 349L449 367L467 365",
+        "stroke": "#160b1c",
+        "strokeWidth": 5,
+        "lineCap": "round",
+        "lineJoin": "round"
+      },
+      "zIndex": 4
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 22,
+        "y": 26,
+        "fontFamily": "Gabarito",
+        "fontStyle": "900",
+        "letterSpacing": -3,
+        "lineHeight": 0.9,
+        "id": "Headline",
+        "text": "Nine lives.",
+        "fontSize": 101,
+        "fill": "#160b1c"
+      },
+      "zIndex": 5
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 179,
+        "y": 118,
+        "fontFamily": "Gabarito",
+        "fontStyle": "900",
+        "letterSpacing": -3,
+        "lineHeight": 0.9,
+        "id": "Punch line",
+        "text": "meetings.",
+        "fontSize": 70,
+        "fill": "#ffffff"
+      },
+      "zIndex": 6
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 22,
+        "y": 119,
+        "width": 141.5,
+        "height": 79.6,
+        "id": "Zero",
+        "rotation": -4
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#160b1c",
+            "cornerRadius": 8,
+            "width": 141.5,
+            "height": 79.6
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Gabarito",
+            "fontStyle": "900",
+            "letterSpacing": -3,
+            "lineHeight": 0.9,
+            "text": "Zero",
+            "fontSize": 64,
+            "padding": 11,
+            "fill": "#ffe03b"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 7
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 340,
+        "y": 374,
+        "width": 121.7705078125,
+        "height": 43,
+        "id": "Quick sync",
+        "rotation": 4
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffffff",
+            "cornerRadius": 9,
+            "width": 121.7705078125,
+            "height": 43
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Hanken",
+            "fontStyle": "800",
+            "fill": "#160b1c",
+            "text": "Quick sync",
+            "fontSize": 21,
+            "padding": 11,
+            "textDecoration": "line-through"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 8
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 312,
+        "y": 431,
+        "width": 147.466796875,
+        "height": 43,
+        "id": "Standup",
+        "rotation": -3
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffffff",
+            "cornerRadius": 9,
+            "width": 147.466796875,
+            "height": 43
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Hanken",
+            "fontStyle": "800",
+            "fill": "#160b1c",
+            "text": "Daily standup",
+            "fontSize": 21,
+            "padding": 11,
+            "textDecoration": "line-through"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 9
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 254,
+        "y": 478,
+        "width": 199.9462890625,
+        "height": 43,
+        "id": "Sync",
+        "rotation": 2
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffffff",
+            "cornerRadius": 9,
+            "width": 199.9462890625,
+            "height": 43
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Hanken",
+            "fontStyle": "800",
+            "fill": "#160b1c",
+            "text": "Sync about the sync",
+            "fontSize": 21,
+            "padding": 11,
+            "textDecoration": "line-through"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 10
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 340,
+        "y": 258,
+        "id": "Note",
+        "text": "all of these?\ndeclined.",
+        "rotation": -7,
+        "fontFamily": "Gochi",
+        "fontSize": 25,
+        "lineHeight": 0.95,
+        "fill": "#160b1c"
+      },
+      "zIndex": 11
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 22,
+        "y": 534,
+        "width": 261.904296875,
+        "height": 45,
+        "id": "Button"
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffe03b",
+            "cornerRadius": 22,
+            "width": 261.904296875,
+            "height": 45
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Hanken",
+            "fontStyle": "800",
+            "fill": "#160b1c",
+            "text": "Get the calendar that says no",
+            "fontSize": 19,
+            "padding": 13
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 12
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 366,
+        "y": 536,
+        "fontFamily": "Gabarito",
+        "fontStyle": "900",
+        "letterSpacing": -1.5,
+        "lineHeight": 0.9,
+        "id": "Brand",
+        "text": "nope.",
+        "fontSize": 42,
+        "fill": "#160b1c"
+      },
+      "zIndex": 13
+    }
+  ]
+}

@@ -49,7 +49,7 @@ export async function checkHome(page, server) {
   expect(await cursor.isVisible(), 'the demo does not start')
 
   // the clicks of the demo on the panels must keep the selection
-  await cursor.getByText('Drag, and it snaps').waitFor()
+  await cursor.getByText('Change the words').waitFor()
   expect(
     (await chosen.textContent()) !== 'Settings',
     'the demo selects nothing'
@@ -58,6 +58,17 @@ export async function checkHome(page, server) {
   await page.mouse.move(...(await point(240, 40)))
   await page.mouse.move(...(await point(250, 50)))
   expect(await cursor.isHidden(), 'the demo does not stop for a visitor')
+
+  await open('cat')
+
+  const { height } = await editor.boundingBox()
+
+  await click(200, 80)
+  expect(
+    (await chosen.textContent()) === 'Headline' &&
+      (await editor.boundingBox()).height === height,
+    'a selection moves the page'
+  )
 
   await open('thumbnail')
   await click(560, 90)
