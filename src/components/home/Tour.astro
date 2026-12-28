@@ -114,6 +114,10 @@ const fields = Object.keys(labels) as (keyof typeof labels)[]
     color: var(--ink);
   }
 
+  [data-invalid] input {
+    box-shadow: inset 0 -3px var(--coral);
+  }
+
   .posts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -174,8 +178,14 @@ const fields = Object.keys(labels) as (keyof typeof labels)[]
         inputs.map(({ name, value }) => [name, value || ' '])
       )
       const print = await getPrinter()
+      const picture = await print(values).catch(() => null)
 
-      posters[index].src = await print(values)
+      // a name that is too long for its box leaves the poster as it was
+      row.toggleAttribute('data-invalid', picture === null)
+
+      if (picture) {
+        posters[index].src = picture
+      }
     })
   })
 </script>

@@ -177,9 +177,11 @@ export class DemoCursor {
    * Waits for the time, and for the editor to be on the screen
    */
   private async pause(time: number, run: number) {
-    do {
-      await wait(time)
-    } while (run === this.run && (!this.visible || document.hidden))
+    await wait(time)
+
+    while (run === this.run && (!this.visible || document.hidden)) {
+      await wait(200)
+    }
 
     if (run !== this.run) {
       throw new Error('The demo is stopped')

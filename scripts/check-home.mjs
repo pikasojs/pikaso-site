@@ -115,6 +115,14 @@ export async function checkHome(page, server) {
     'another poster changes too'
   )
 
+  await page.locator('[data-row="0"] input[name=city]').fill('A'.repeat(60))
+  await page.locator('[data-row="0"][data-invalid]').waitFor()
+  await page.locator('[data-row="1"] input[name=city]').fill('Bergen')
+  await page
+    .locator('.posts img:nth-child(2)[src^="data:"]')
+    .waitFor()
+    .catch(() => expect(false, 'a long name stops the other posters'))
+
   for (const demo of await page.locator('article[data-demo]').all()) {
     const stage = demo.locator('[data-board]')
 

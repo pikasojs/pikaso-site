@@ -26,14 +26,19 @@ export async function createPrinter(id: string, pixelRatio = 1) {
 
   let queue = Promise.resolve('')
 
-  // one board draws all the posters, so they take turns
+  const print = async (values: Record<string, string>) => {
+    await editor.fillTemplate(values)
+
+    return editor.export.toImage({ pixelRatio })
+  }
+
+  // one board draws all the posters, so they take turns, also after one of
+  // them has failed
   return (values: Record<string, string> = {}) => {
-    queue = queue.then(async () => {
-      await editor.fillTemplate(values)
+    const picture = queue.then(() => print(values))
 
-      return editor.export.toImage({ pixelRatio })
-    })
+    queue = picture.catch(() => '')
 
-    return queue
+    return picture
   }
 }
