@@ -1,0 +1,1 @@
+async function e(e){await e.loadFromUrl(`/images/surf.webp`,{size:`cover`})}var t=[{label:`Tint`,run:e=>e.board.background.fill(`#ff654566`)},{label:`Grayscale`,run:e=>e.board.background.image.addFilter({name:`Grayscale`})},{label:`Other photo`,run:e=>e.loadFromUrl(`/images/pool.webp`,{size:`cover`})}];export{t as actions,e as default};

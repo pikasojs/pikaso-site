@@ -1,0 +1,1 @@
+async function e(e){let t=[42,3,58],n=[255,228,92];(await e.shapes.image.insert(`/images/singer.webp`,{x:120,y:20,width:480,height:320})).addFilter({customFn:({data:e})=>{for(let r=0;r<e.length;r+=4){let[i,a,o]=e.subarray(r,r+3),s=(.3*i+.59*a+.11*o)/255;t.forEach((t,i)=>{e[r+i]=t+(n[i]-t)*s})}}})}export{e as default};

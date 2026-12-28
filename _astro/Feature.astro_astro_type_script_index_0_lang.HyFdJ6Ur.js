@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/features.B1AzJIz0.js","_astro/board.zTzmTYKZ.js"])))=>i.map(i=>d[i]);
+import{s as e}from"./board.zTzmTYKZ.js";import{t}from"./preload-helper.DujfdzVc.js";document.querySelectorAll(`[data-feature]`).forEach(n=>e(n,async()=>{let{startFeature:e}=await t(async()=>{let{startFeature:e}=await import(`./features.B1AzJIz0.js`);return{startFeature:e}},__vite__mapDeps([0,1]));e(n)}));

@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/demos.ouR03wfC.js","_astro/board.zTzmTYKZ.js"])))=>i.map(i=>d[i]);
+import{s as e}from"./board.zTzmTYKZ.js";import{t}from"./preload-helper.DujfdzVc.js";document.querySelectorAll(`article[data-demo]`).forEach(n=>e(n,async()=>{let{startDemo:e}=await t(async()=>{let{startDemo:e}=await import(`./demos.ouR03wfC.js`);return{startDemo:e}},__vite__mapDeps([0,1]));e(n)}));

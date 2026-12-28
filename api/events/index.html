@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Events class | Pikaso</title><link rel="canonical" href="https://pikaso.app/api/events/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.3"/><meta name="generator" content="Starlight v0.43.4"/><meta property="og:title" content="Events class"/><meta property="og:type" content="article"/><meta property="og:url" content="https://pikaso.app/api/events/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Listen to changes of the board, the shapes and the history, and see what each event brings."/><meta property="og:site_name" content="Pikaso"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Listen to changes of the board, the shapes and the history, and see what each event brings."/><link rel="preload" as="font" type="font/woff2" href="/fonts/gabarito.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk.woff2" crossorigin><meta property="og:image" content="https://pikaso.app/og/api.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="alternate" type="text/markdown" href="/api/events.md"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Events class","description":"Listen to changes of the board, the shapes and the history, and see what each event brings.","url":"https://pikaso.app/api/events/","image":"https://pikaso.app/og/api.jpg","isPartOf":{"@id":"https://pikaso.app/#website"},"about":{"@id":"https://pikaso.app/#software"}}</script><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><style>@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(/fonts/gabarito.woff2)format("woff2")}@font-face{font-family:Hanken;font-weight:100 900;font-display:swap;src:url(/fonts/hanken-grotesk.woff2)format("woff2")}@font-face{font-family:Syne;font-weight:400 800;src:url(/fonts/syne.woff2)format("woff2")}@font-face{font-family:League;src:url(/fonts/league.woff2)format("woff2")}@font-face{font-family:Gochi;src:url(/fonts/gochi.woff2)format("woff2")}@font-face{font-family:Gilda;src:url(/fonts/gilda.woff2)format("woff2")}:root{--ink:#2a033a;--ink-deep:#1d0129;--ink-raised:#4a1560;--ink-text:#e6d9ec;--ink-line:#55336a;--muted:#65526e;--blue:#1a73f0;--blue-on-ink:#6ea8ff;--coral:#ff6545;--coral-light:#ff8167;--desk:#edeaf1;--desk-dots:radial-gradient(#cdc5d5 1.1px, transparent 1.3px) 0 0 / 24px 24px;--line:#ddd6e3;--display:Gabarito, ui-rounded, "Arial Rounded MT Bold", sans-serif;--text:Hanken, "Helvetica Neue", Arial, sans-serif;--mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace}[data-board]{background:#fff;width:100%;position:relative}[data-board]>img{width:100%;height:100%;position:absolute;inset:0}[data-board][data-ready]>img{visibility:hidden}[data-board][data-asleep]:after{content:"Tap to edit";color:#fff;font:600 13px/1 var(--text);pointer-events:none;background:#1d0129d9;border-radius:99px;padding:8px 12px;position:absolute;top:10px;right:10px}
+</style><link rel="stylesheet" href="/_astro/common.B1u3b4Nd.css"><style>@layer starlight.components.icon{svg[data-astro-cid-hkc32dio]{color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+</style><script type="module" src="/_astro/page.Bqi_3Aqh.js"></script></head><body data-astro-cid-g5ptsecz><a class="sl-skip-link" href="#_top" data-astro-cid-qb7clj6f>Skip to content</a><div class="page sl-flex" data-astro-cid-yntsjkba><header class="header" data-astro-cid-yntsjkba><div class="header" data-astro-cid-by6fddyj><div class="title-wrapper sl-flex" data-astro-cid-by6fddyj><a href="/" class="site-title sl-flex" data-astro-cid-6rvad3va><img alt src="/_astro/logo.gj2U0833.svg" width="1200" height="1200" data-astro-cid-6rvad3va><span translate="no" data-astro-cid-6rvad3va>Pikaso</span></a></div><div class="sl-flex print:hidden" data-astro-cid-by6fddyj><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-b5kgnn7o="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-b5kgnn7o><svg data-astro-cid-b5kgnn7o="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-b5kgnn7o>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-b5kgnn7o><kbd data-astro-cid-b5kgnn7o>Ctrl</kbd><kbd data-astro-cid-b5kgnn7o>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-b5kgnn7o><div class="dialog-frame sl-flex" data-astro-cid-b5kgnn7o><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-b5kgnn7o>Cancel</button><div class="search-container" data-astro-cid-b5kgnn7o><div id="starlight__search" data-astro-cid-b5kgnn7o></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DKOgYCGR.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-by6fddyj><div class="sl-flex social-icons" data-astro-cid-by6fddyj><a href="https://github.com/pikasojs/pikaso" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-yntsjkba><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-r2osgdlg><svg class="open-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-r2osgdlg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-r2osgdlg>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-yntsjkba="true"><div class="sidebar-content sl-flex" data-astro-cid-yntsjkba><sl-sidebar-state-persist data-hash="0n02td2" data-astro-cid-ipdry5cl="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/docs/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Guides</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/" class="large" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>API reference</span></a></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Editor</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/pikaso/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Pikaso</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/settings/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Settings and defaults</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/events/" aria-current="page" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Events</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Shapes</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/drawers/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Drawers</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/shape-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ShapeModel</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/text-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>TextModel</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/label-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>LabelModel</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/image-model/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>ImageModel</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/groups/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Groups</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Editing</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/selection/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Selection</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/history/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>History</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/filter/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Filter</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/cropper/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Cropper</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/rotation/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Rotation and Flip</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Board</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/board/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Board</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/background/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Background</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/zoom/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Zoom</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/snap-grid/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>SnapGrid</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Saving</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/export/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Export</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/json/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>JSON types</span></a></li></ul></details></li><li data-astro-cid-rmhv4bp6><details open data-astro-cid-rmhv4bp6><summary data-astro-cid-rmhv4bp6><span class="group-label" data-astro-cid-rmhv4bp6><span class="large" data-astro-cid-rmhv4bp6>Helpers</span></span><svg class="caret" data-astro-cid-rmhv4bp6="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-rmhv4bp6><li data-astro-cid-rmhv4bp6><a href="/api/utilities/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Utility functions</span></a></li><li data-astro-cid-rmhv4bp6><a href="/api/types/" data-astro-cid-rmhv4bp6><span data-astro-cid-rmhv4bp6>Common types</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-p4azlveh><div class="social-icons" data-astro-cid-p4azlveh><a href="https://github.com/pikasojs/pikaso" rel="me" class="sl-flex" data-astro-cid-n2mnl6yq><span class="sr-only" data-astro-cid-n2mnl6yq>GitHub</span><svg data-astro-cid-n2mnl6yq="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select data-astro-cid-smhvfpqh="true"><label style="--sl-select-width: 6.25em" data-astro-cid-2z5xp7gb><span class="sr-only" data-astro-cid-2z5xp7gb>Select theme</span><span class="icon label-icon" data-astro-cid-2z5xp7gb><svg class="sl-theme-icon-dark" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-smhvfpqh="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-2z5xp7gb><option value="dark" data-astro-cid-2z5xp7gb>Dark</option><option value="light" data-astro-cid-2z5xp7gb>Light</option><option value="auto" selected data-astro-cid-2z5xp7gb>Auto</option></select><svg class="icon caret" data-astro-cid-2z5xp7gb="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-hkc32dio><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-yntsjkba><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-lrzkfocr><aside class="right-sidebar-container print:hidden" data-astro-cid-lrzkfocr><div class="right-sidebar" data-astro-cid-lrzkfocr><div class="lg:sl-hidden" data-astro-cid-qok35upx><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-66cqc7ze="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-66cqc7ze><details id="starlight__mobile-toc" data-astro-cid-66cqc7ze><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-66cqc7ze><span class="toggle sl-flex" data-astro-cid-66cqc7ze>On this page<svg class="caret" data-astro-cid-66cqc7ze="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-hkc32dio><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-66cqc7ze></span></summary><div class="dropdown" data-astro-cid-66cqc7ze><ul class="isMobile" style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#methods" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Methods</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>on()</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#off" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>off()</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#emit" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>emit()</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventpayloads" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventPayloads</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventlistenernames" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventListenerNames</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#listenercallback" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ListenerCallback</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventlistenercallbackevent" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventListenerCallbackEvent</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#subscribedevents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>SubscribedEvents</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#historyeventdata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>HistoryEventData</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#emptypayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EmptyPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#datapayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>DataPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shapespayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ShapesPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shapesdatapayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ShapesDataPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#iemitter" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>IEmitter</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.Dzdv2VBQ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-qok35upx><div class="sl-container" data-astro-cid-qok35upx><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-jugkfwgx><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#_top" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#methods" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>Methods</span></a><ul style="--depth: 1;" data-astro-cid-jugkfwgx><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#on" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>on()</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#off" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>off()</span></a></li><li style="--depth: 1;" data-astro-cid-jugkfwgx><a href="#emit" style="--depth: 1;" data-astro-cid-jugkfwgx><span style="--depth: 1;" data-astro-cid-jugkfwgx>emit()</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventpayloads" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventPayloads</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventlistenernames" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventListenerNames</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#listenercallback" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ListenerCallback</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#eventlistenercallbackevent" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EventListenerCallbackEvent</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#subscribedevents" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>SubscribedEvents</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#historyeventdata" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>HistoryEventData</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#emptypayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>EmptyPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#datapayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>DataPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shapespayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ShapesPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#shapesdatapayload" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>ShapesDataPayload</span></a></li><li style="--depth: 0;" data-astro-cid-jugkfwgx><a href="#iemitter" style="--depth: 0;" data-astro-cid-jugkfwgx><span style="--depth: 0;" data-astro-cid-jugkfwgx>IEmitter</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-lrzkfocr><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-g5ptsecz><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><h1 id="_top" data-astro-cid-bebwqqxs>Events class</h1></div></div><div class="content-panel" data-astro-cid-a7po4psb><div class="sl-container" data-astro-cid-a7po4psb><div class="sl-markdown-content"><p>Listen to changes of the board, the shapes and the history, and see what each event brings.</p>
+<p>Use it as <code dir="auto">editor.events</code>. Guides: <a href="/docs/events/">Events</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="methods">Methods</h2><a class="sl-anchor-link" href="#methods"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Methods”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="on">on()</h3><a class="sl-anchor-link" href="#on"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “on()”</span></a></div>
+<div class="api-signature">
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">on</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">Name extends EventListenerNames</span><span style="--0:#C792EA;--1:#8844AE">&gt;</span><span style="--0:#D6DEEB;--1:#403F53">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">eventName: Name </span><span style="--0:#C792EA;--1:#8844AE">|</span><span style="--0:#D6DEEB;--1:#403F53"> Name[],</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">callback: ListenerCallback</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">SubscribedEvents</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">Name</span><span style="--0:#C792EA;--1:#8844AE">&gt;&gt;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">): </span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=&gt;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">void</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="on<Name extends EventListenerNames>(  eventName: Name | Name[],  callback: ListenerCallback<SubscribedEvents<Name>>): () => void"><div></div></button></div></figure></div>
+</div>
+<p>Subscribes to one or multiple events</p>
+<ul>
+<li><code dir="auto">eventName</code> <span class="type"><code dir="auto">Name | Name[]</code></span>: The name or the names of the events. <code dir="auto">*</code> stands for all of them. See <a href="/api/events/#eventlistenernames">EventListenerNames</a></li>
+<li><code dir="auto">callback</code> <span class="type"><a href="/api/events/#listenercallback"><code dir="auto">ListenerCallback</code></a><code dir="auto">&lt;</code><a href="/api/events/#subscribedevents"><code dir="auto">SubscribedEvents</code></a><code dir="auto">&lt;Name&gt;&gt;</code></span></li>
+</ul>
+<p><strong>Returns</strong> <span class="type"><code dir="auto">() =&gt; void</code></span>: A function that unsubscribes the callback again</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="off">off()</h3><a class="sl-anchor-link" href="#off"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “off()”</span></a></div>
+<div class="api-signature">
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">off</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">Name extends EventListenerNames</span><span style="--0:#C792EA;--1:#8844AE">&gt;</span><span style="--0:#D6DEEB;--1:#403F53">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">eventName: Name </span><span style="--0:#C792EA;--1:#8844AE">|</span><span style="--0:#D6DEEB;--1:#403F53"> Name[],</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">callback: ListenerCallback</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">SubscribedEvents</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">Name</span><span style="--0:#C792EA;--1:#8844AE">&gt;&gt;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">): </span><span style="--0:#7FDBCA;--1:#096E72">void</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="off<Name extends EventListenerNames>(  eventName: Name | Name[],  callback: ListenerCallback<SubscribedEvents<Name>>): void"><div></div></button></div></figure></div>
+</div>
+<p>Unsubscribes from one or multiple events</p>
+<ul>
+<li><code dir="auto">eventName</code> <span class="type"><code dir="auto">Name | Name[]</code></span>: The name or the names of the events</li>
+<li><code dir="auto">callback</code> <span class="type"><a href="/api/events/#listenercallback"><code dir="auto">ListenerCallback</code></a><code dir="auto">&lt;</code><a href="/api/events/#subscribedevents"><code dir="auto">SubscribedEvents</code></a><code dir="auto">&lt;Name&gt;&gt;</code></span></li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="emit">emit()</h3><a class="sl-anchor-link" href="#emit"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “emit()”</span></a></div>
+<div class="api-signature">
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">emit</span><span style="--0:#C792EA;--1:#8844AE">&lt;</span><span style="--0:#D6DEEB;--1:#403F53">Name extends keyof EventPayloads</span><span style="--0:#C792EA;--1:#8844AE">&gt;</span><span style="--0:#D6DEEB;--1:#403F53">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">eventName: Name,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">payload: EventPayloads[Name]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">): </span><span style="--0:#7FDBCA;--1:#096E72">void</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="emit<Name extends keyof EventPayloads>(  eventName: Name,  payload: EventPayloads[Name]): void"><div></div></button></div></figure></div>
+</div>
+<p>Emits an event to all subscribers of that event</p>
+<ul>
+<li><code dir="auto">eventName</code> <span class="type"><code dir="auto">Name</code></span>: The name of the event</li>
+<li><code dir="auto">payload</code> <span class="type"><a href="/api/events/#eventpayloads"><code dir="auto">EventPayloads</code></a><code dir="auto">[Name]</code></span>: The content of the event <a href="/api/events/#eventpayloads">EventPayloads</a></li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="eventpayloads">EventPayloads</h2><a class="sl-anchor-link" href="#eventpayloads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “EventPayloads”</span></a></div>
+<p>The content of each event</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="eventpayloadsboardrescale"><code dir="auto">board:rescale</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ transform: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsboardzoom"><code dir="auto">board:zoom</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;</code><a href="/api/types/#point"><code dir="auto">Point</code></a><code dir="auto"> &amp; { scale: number }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsboardchange-active-drawing"><code dir="auto">board:change-active-drawing</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ type: </code><a href="/api/types/#nullable"><code dir="auto">Nullable</code></a><code dir="auto">&lt;string&gt; }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapecreate"><code dir="auto">shape:create</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapedragstart"><code dir="auto">shape:dragstart</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapedragmove"><code dir="auto">shape:dragmove</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapedragend"><code dir="auto">shape:dragend</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapedelete"><code dir="auto">shape:delete</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshaperotate"><code dir="auto">shape:rotate</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapedestroy"><code dir="auto">shape:destroy</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapeundelete"><code dir="auto">shape:undelete</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsshapeselectable"><code dir="auto">shape:selectable</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ selectable: boolean }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupcreate"><code dir="auto">group:create</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupdelete"><code dir="auto">group:delete</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupundelete"><code dir="auto">group:undelete</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupdestroy"><code dir="auto">group:destroy</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupattach"><code dir="auto">group:attach</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupdetach"><code dir="auto">group:detach</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsgroupungroup"><code dir="auto">group:ungroup</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ groupName: string }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadslabelupdate-text"><code dir="auto">label:update-text</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ text: string }, </code><a href="/api/label-model/"><code dir="auto">LabelModel</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadstextupdate-text"><code dir="auto">text:update-text</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ text: string }, </code><a href="/api/text-model/"><code dir="auto">TextModel</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadstexteditstart"><code dir="auto">text:editstart</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a><code dir="auto">&lt;</code><a href="/api/label-model/"><code dir="auto">LabelModel</code></a><code dir="auto"> | </code><a href="/api/text-model/"><code dir="auto">TextModel</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadstexteditend"><code dir="auto">text:editend</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a><code dir="auto">&lt;</code><a href="/api/label-model/"><code dir="auto">LabelModel</code></a><code dir="auto"> | </code><a href="/api/text-model/"><code dir="auto">TextModel</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadstextselect"><code dir="auto">text:select</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;</code><a href="/api/text-model/#textselection"><code dir="auto">TextSelection</code></a><code dir="auto">, </code><a href="/api/label-model/"><code dir="auto">LabelModel</code></a><code dir="auto"> | </code><a href="/api/text-model/"><code dir="auto">TextModel</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsflipx"><code dir="auto">flip:x</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsflipy"><code dir="auto">flip:y</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadshistorycreate"><code dir="auto">history:create</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;</code><a href="/api/events/#historyeventdata"><code dir="auto">HistoryEventData</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadshistoryundo"><code dir="auto">history:undo</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;</code><a href="/api/events/#historyeventdata"><code dir="auto">HistoryEventData</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadshistoryredo"><code dir="auto">history:redo</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;</code><a href="/api/events/#historyeventdata"><code dir="auto">HistoryEventData</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadshistoryreset"><code dir="auto">history:reset</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;</code><a href="/api/events/#historyeventdata"><code dir="auto">HistoryEventData</code></a><code dir="auto">&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectionchange"><code dir="auto">selection:change</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectionmove"><code dir="auto">selection:move</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ axis: 'x' | 'y'; value: number }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiondragstart"><code dir="auto">selection:dragstart</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiondragmove"><code dir="auto">selection:dragmove</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiondragend"><code dir="auto">selection:dragend</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiontransformstart"><code dir="auto">selection:transformstart</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiontransform"><code dir="auto">selection:transform</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiontransformend"><code dir="auto">selection:transformend</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsselectiondelete"><code dir="auto">selection:delete</code></span></td>
+<td><span class="type"><a href="/api/events/#shapespayload"><code dir="auto">ShapesPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsfilteradd"><code dir="auto">filter:add</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ filters: </code><a href="/api/filter/#filters"><code dir="auto">Filters</code></a><code dir="auto"> | </code><a href="/api/filter/#filters"><code dir="auto">Filters</code></a><code dir="auto">[] }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsfilterremove"><code dir="auto">filter:remove</code></span></td>
+<td><span class="type"><a href="/api/events/#shapesdatapayload"><code dir="auto">ShapesDataPayload</code></a><code dir="auto">&lt;{ filters: </code><a href="/api/filter/#filterfunctions"><code dir="auto">FilterFunctions</code></a><code dir="auto"> | </code><a href="/api/filter/#filterfunctions"><code dir="auto">FilterFunctions</code></a><code dir="auto">[] }&gt;</code></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsrotationstraighten"><code dir="auto">rotation:straighten</code></span></td>
+<td><span class="type"><a href="/api/events/#emptypayload"><code dir="auto">EmptyPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadsrotationtransform"><code dir="auto">rotation:transform</code></span></td>
+<td><span class="type"><a href="/api/events/#emptypayload"><code dir="auto">EmptyPayload</code></a></span></td>
+</tr>
+<tr>
+<td><span id="eventpayloadscrop"><code dir="auto">crop</code></span></td>
+<td><span class="type"><a href="/api/events/#datapayload"><code dir="auto">DataPayload</code></a><code dir="auto">&lt;{ options: Partial&lt;</code><a href="/api/cropper/#cropoptions"><code dir="auto">CropOptions</code></a><code dir="auto">&gt;; rect: </code><a href="/api/types/#dimensions"><code dir="auto">Dimensions</code></a><code dir="auto"> &amp; </code><a href="/api/types/#point"><code dir="auto">Point</code></a><code dir="auto"> }&gt;</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="eventlistenernames">EventListenerNames</h2><a class="sl-anchor-link" href="#eventlistenernames"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “EventListenerNames”</span></a></div>
+<p>The names that a listener can subscribe to. <code dir="auto">*</code> stands for all events</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">type</span><span style="--0:#D6DEEB;--1:#403F53"> EventListenerNames </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">*</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="type EventListenerNames = &#x27;*&#x27; | keyof EventPayloads"><div></div></button></div></figure></div>
+<p>See <a href="/api/events/#eventpayloads"><code dir="auto">EventPayloads</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="listenercallback">ListenerCallback</h2><a class="sl-anchor-link" href="#listenercallback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ListenerCallback”</span></a></div>
+<p>The function that listens to an event</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">type</span><span style="--0:#D6DEEB;--1:#403F53"> ListenerCallback&lt;</span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span><span style="--0:#D6DEEB;--1:#403F53">&gt; </span><span style="--0:#C792EA;--1:#8844AE">=</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#D7DBE0;--1:#403F53">event</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventListenerCallbackEvent</span><span style="--0:#D6DEEB;--1:#403F53">&lt;</span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53">&gt;</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=&gt;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">void</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="type ListenerCallback<Name extends keyof EventPayloads = keyof EventPayloads> =  (event: EventListenerCallbackEvent<Name>) => void"><div></div></button></div></figure></div>
+<p>See <a href="/api/events/#eventpayloads"><code dir="auto">EventPayloads</code></a>, <a href="/api/events/#eventlistenercallbackevent"><code dir="auto">EventListenerCallbackEvent</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="eventlistenercallbackevent">EventListenerCallbackEvent</h2><a class="sl-anchor-link" href="#eventlistenercallbackevent"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “EventListenerCallbackEvent”</span></a></div>
+<p>The event that a listener gets. It is any of the events by default</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">type</span><span style="--0:#D6DEEB;--1:#403F53"> EventListenerCallbackEvent&lt;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">&gt; </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> { [</span><span style="--0:#FFCB8B;--1:#111111">Key</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">in</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53">]</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> { name</span><span style="--0:#7FDBCA;--1:#096E72">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Key</span><span style="--0:#D6DEEB;--1:#403F53"> } </span><span style="--0:#7FDBCA;--1:#096E72">&amp;</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#FFCB8B;--1:#111111">Key</span><span style="--0:#D6DEEB;--1:#403F53">] }[</span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="type EventListenerCallbackEvent<  Name extends keyof EventPayloads = keyof EventPayloads> = { [Key in Name]: { name: Key } &amp; EventPayloads[Key] }[Name]"><div></div></button></div></figure></div>
+<p>See <a href="/api/events/#eventpayloads"><code dir="auto">EventPayloads</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="subscribedevents">SubscribedEvents</h2><a class="sl-anchor-link" href="#subscribedevents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “SubscribedEvents”</span></a></div>
+<p>The names of the events that a subscription gets</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">type</span><span style="--0:#D6DEEB;--1:#403F53"> SubscribedEvents&lt;</span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventListenerNames</span><span style="--0:#D6DEEB;--1:#403F53">&gt; </span><span style="--0:#C792EA;--1:#8844AE">=</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">extends</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">?</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">Name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">:</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">keyof</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FFCB8B;--1:#111111">EventPayloads</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="type SubscribedEvents<Name extends EventListenerNames> =  Name extends keyof EventPayloads ? Name : keyof EventPayloads"><div></div></button></div></figure></div>
+<p>See <a href="/api/events/#eventlistenernames"><code dir="auto">EventListenerNames</code></a>, <a href="/api/events/#eventpayloads"><code dir="auto">EventPayloads</code></a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="historyeventdata">HistoryEventData</h2><a class="sl-anchor-link" href="#historyeventdata"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “HistoryEventData”</span></a></div>
+<p>The data of the history events</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="historyeventdatastep"><code dir="auto">step</code></span></td>
+<td><span class="type"><code dir="auto">number</code></span></td>
+<td>The position of the current step. It is <code dir="auto">-1</code> when there is nothing to undo</td>
+</tr>
+<tr>
+<td><span id="historyeventdatatotal"><code dir="auto">total</code></span></td>
+<td><span class="type"><code dir="auto">number</code></span></td>
+<td>The number of steps, with the undone ones</td>
+</tr>
+<tr>
+<td><span id="historyeventdatacanundo"><code dir="auto">canUndo</code></span></td>
+<td><span class="type"><code dir="auto">boolean</code></span></td>
+<td>Whether there is a step to undo</td>
+</tr>
+<tr>
+<td><span id="historyeventdatacanreset"><code dir="auto">canReset</code></span></td>
+<td><span class="type"><code dir="auto">boolean</code></span></td>
+<td>Whether there is a step to go back from. It is the same as <code dir="auto">canUndo</code></td>
+</tr>
+<tr>
+<td><span id="historyeventdatacanredo"><code dir="auto">canRedo</code></span></td>
+<td><span class="type"><code dir="auto">boolean</code></span></td>
+<td>Whether there is an undone step</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="emptypayload">EmptyPayload</h2><a class="sl-anchor-link" href="#emptypayload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “EmptyPayload”</span></a></div>
+<p>The content of an event without shapes and data</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="emptypayloadshapes"><code dir="auto">shapes?</code></span></td>
+<td><span class="type"><code dir="auto">undefined</code></span></td>
+</tr>
+<tr>
+<td><span id="emptypayloaddata"><code dir="auto">data?</code></span></td>
+<td><span class="type"><code dir="auto">undefined</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="datapayload">DataPayload</h2><a class="sl-anchor-link" href="#datapayload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “DataPayload”</span></a></div>
+<p>The content of an event that only has data</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="datapayloadshapes"><code dir="auto">shapes?</code></span></td>
+<td><span class="type"><code dir="auto">undefined</code></span></td>
+</tr>
+<tr>
+<td><span id="datapayloaddata"><code dir="auto">data</code></span></td>
+<td><span class="type"><code dir="auto">Content</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="shapespayload">ShapesPayload</h2><a class="sl-anchor-link" href="#shapespayload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ShapesPayload”</span></a></div>
+<p>The content of an event that only has shapes</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="shapespayloadshapes"><code dir="auto">shapes</code></span></td>
+<td><span class="type"><code dir="auto">Shape[]</code></span></td>
+</tr>
+<tr>
+<td><span id="shapespayloaddata"><code dir="auto">data?</code></span></td>
+<td><span class="type"><code dir="auto">undefined</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="shapesdatapayload">ShapesDataPayload</h2><a class="sl-anchor-link" href="#shapesdatapayload"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “ShapesDataPayload”</span></a></div>
+<p>The content of an event with shapes and data</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="shapesdatapayloadshapes"><code dir="auto">shapes</code></span></td>
+<td><span class="type"><code dir="auto">Shape[]</code></span></td>
+</tr>
+<tr>
+<td><span id="shapesdatapayloaddata"><code dir="auto">data</code></span></td>
+<td><span class="type"><code dir="auto">Content</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sl-heading-wrapper level-h2"><h2 id="iemitter">IEmitter</h2><a class="sl-anchor-link" href="#iemitter"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “IEmitter”</span></a></div>
+<p>An object that emits events</p>
+<div class="api-table">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span id="iemitteremit"><code dir="auto">emit</code></span></td>
+<td><span class="type"><code dir="auto">(eventName: string, data: object) =&gt; void</code></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><footer class="sl-flex" data-astro-cid-ddtxxk7k><div class="meta sl-flex" data-astro-cid-ddtxxk7k></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-b5raizh3><a href="/api/settings/" rel="prev" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-b5raizh3>Previous<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Settings and defaults</span></span></a><a href="/api/drawers/" rel="next" data-astro-cid-b5raizh3><svg data-astro-cid-b5raizh3="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-hkc32dio><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-b5raizh3>Next<br data-astro-cid-b5raizh3><span class="link-title" data-astro-cid-b5raizh3>Drawers</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>

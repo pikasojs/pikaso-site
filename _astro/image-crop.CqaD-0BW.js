@@ -1,0 +1,1 @@
+async function e(e){let t=await e.shapes.image.insert(`/images/surf.webp`,{x:120,y:20,width:480,height:320});t.crop({x:100,y:0,width:240,height:240}),t.startCropping(),t.node.on(`dblclick dbltap`,()=>t.startCropping())}export{e as default};

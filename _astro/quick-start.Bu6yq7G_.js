@@ -1,0 +1,3 @@
+async function e(e){e.board.background.fill(`#e8341c`),await e.shapes.image.insert(`/images/pizza.webp`,{x:370,y:60,width:320,height:320,cornerRadius:160,crop:{x:73,y:72,width:815,height:815}}),e.shapes.text.insert({id:`title`,text:`2 for 1
+Tuesday`,x:40,y:40,fontSize:80,lineHeight:.95,fontFamily:`Gabarito`,fontStyle:`800`,fill:`#fff3dc`}).select()}var t=[{label:`Change the text`,run:e=>e.board.find(`title`)?.update({text:`3 for 2
+Friday`})},{label:`Change the color`,run:e=>e.board.background.fill(`#0f7a4f`)}];export{t as actions,e as default};
