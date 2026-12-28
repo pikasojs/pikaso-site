@@ -47,18 +47,10 @@ A shape is in one group at most. `attach()` takes it out of the group that it wa
 People select a few shapes and press a button. Give each group a name of its own, or the shapes join an older group:
 
 ```ts
-const name = crypto.randomUUID()
-
-editor.selection.group(name)
-
-const group = editor.board.groups.find(name)
-
-if (group) {
-  editor.selection.multi([group.container])
-}
+editor.selection.group(crypto.randomUUID())
 ```
 
-`selection.group()` leaves the single shapes selected, so the last lines select the group.
+The new group is selected afterwards.
 
 To split the groups that are selected:
 
@@ -105,6 +97,6 @@ The exported image and the [JSON](/docs/json/) have the same clip. The selection
 ## Good to know
 
 - `duplicate()` copies the shapes too, and gives the copy a new name.
-- A group with a [filter](/docs/filters/) is drawn as one picture. Remove the filter before you split the group.
+- A group with a [filter](/docs/filters/) is drawn as one picture. The filter belongs to the group, so `ungroup()` removes it.
 - [Templates](/docs/templates/) fill texts and photos in groups by their `id`, like all others.
 - The [size tag](/docs/size-tag/) and the [snapping](/docs/snapping/) see a group as one shape.

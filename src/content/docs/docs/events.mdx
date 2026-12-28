@@ -75,7 +75,7 @@ editor.on('board:zoom', onZoom)
 
 ## Good to know
 
-- `shape:create` comes when a shape is there, and for a [drawn](/docs/drawing/) one that is at the start of the drag.
+- `shape:create` comes when a shape is there, and for a [drawn](/docs/drawing/) one that is when the pointer starts to move.
 - The events of a drag and a resize come many times a second. Keep their listeners short.
 - A drag with the mouse sends both `shape:dragmove` and `selection:dragmove`.
 - For a click on one shape, listen to [its node](/docs/shapes/#listen-to-a-shape).

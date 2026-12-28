@@ -33,14 +33,14 @@ editor.selection.find(({ type }) => type === 'image')
 
 These methods work on every selected shape, and each is one step of the history:
 
-|                                                                      |                                          |
-| -------------------------------------------------------------------- | ---------------------------------------- |
-| `duplicate()`                                                        | Copies the shapes and selects the copies |
-| `delete()`                                                           | Deletes them                             |
-| `moveX(distance)`, `moveY(distance)`                                 | Moves them, with a short animation       |
-| `bringToFront()`, `bringForward()`, `sendBackward()`, `sendToBack()` | Changes the [layers](/docs/layers/)      |
-| `addFilter()`, `removeFilter()`                                      | Changes the [filters](/docs/filters/)    |
-| `group(name)`                                                        | Makes a [group](/docs/groups/) of them   |
+|                                                                      |                                                       |
+| -------------------------------------------------------------------- | ----------------------------------------------------- |
+| `duplicate()`                                                        | Copies the shapes and selects the copies              |
+| `delete()`                                                           | Deletes them                                          |
+| `moveX(distance)`, `moveY(distance)`                                 | Moves them, with a short animation                    |
+| `bringToFront()`, `bringForward()`, `sendBackward()`, `sendToBack()` | Changes the [layers](/docs/layers/)                   |
+| `addFilter()`, `removeFilter()`                                      | Changes the [filters](/docs/filters/)                 |
+| `group(name)`                                                        | Makes a [group](/docs/groups/) of them and selects it |
 
 For all other changes, go through the list. `history.create()` makes one step of it:
 

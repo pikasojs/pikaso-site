@@ -17,12 +17,13 @@ The pencil is on. Draw on this board, or pick another tool.
 | ------------------------------- | ------------------------------------------------------------------- |
 | `pencil`                        | Draw freehand. It stays on, so they can draw one line after another |
 | `rect`                          | Drag from one corner to the other. Shift makes a square             |
+| `svg`                           | Drag from one corner to the other. The path keeps its proportions   |
 | `ellipse`                       | Drag from the center. Shift makes a circle                          |
 | `circle`, `triangle`, `polygon` | Drag from the center to set the size                                |
 | `line`, `arrow`                 | Drag from one end to the other                                      |
 | `text`                          | Click where the text should be                                      |
 
-`polygon` needs its `sides`, and `text` its `text`:
+`polygon` needs its `sides`, `svg` its `data`, and `text` its `text`:
 
 ```ts
 editor.shapes.polygon.draw({ sides: 6, fill: '#1a73f0' })
@@ -114,6 +115,6 @@ It then has its handles at once, so people can correct the size.
 ## Good to know
 
 - While a tool is on, shapes on the board can't be selected or moved. People draw over them.
-- A click without a drag adds a shape without a size.
+- A click without a drag adds nothing, except for `text`.
 - With [`measurement`](/docs/size-tag/), a tag shows the size while people draw. The pencil has none.
 - Drawing works while the board is [zoomed](/docs/zoom/). The size is that of the board, not of the screen.

@@ -54,12 +54,8 @@ export class HeartDrawer extends ShapeDrawer<
   }
 
   // the next two are only needed to draw it with the mouse
-  protected onStartDrawing() {
-    super.onStartDrawing()
-
-    if (this.isDrawing) {
-      this.createShape({ ...this.startPoint, scale: { x: 0, y: 0 } })
-    }
+  protected createDrawnShape() {
+    this.createShape({ ...this.startPoint, scale: { x: 0, y: 0 } })
   }
 
   protected onDrawing(event: Konva.KonvaEventObject<MouseEvent>) {
