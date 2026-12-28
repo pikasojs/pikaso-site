@@ -5,7 +5,6 @@ export const site = {
   description:
     'Pikaso is a free TypeScript library that gives your users a real canvas: text, photos, cropping, layers, snapping, undo, templates and export.',
   install: 'npm install pikaso konva',
-  downloads: '34,700',
   github: 'https://github.com/pikasojs/pikaso',
   npm: 'https://www.npmjs.com/package/pikaso'
 }

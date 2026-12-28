@@ -2,6 +2,26 @@
 import { navigation, site } from '../../site'
 import Install from '../Install.astro'
 import Logo from '../Logo.astro'
+
+// shields.io draws them with the numbers of today
+const badges = [
+  { name: 'Version on npm', path: 'npm/v/pikaso?logo=npm', href: site.npm },
+  {
+    name: 'Downloads from npm',
+    path: 'npm/dm/pikaso?color=brightgreen',
+    href: site.npm
+  },
+  {
+    name: 'Stars on GitHub',
+    path: 'github/stars/pikasojs/pikaso?style=flat&logo=github&color=blue',
+    href: site.github
+  },
+  {
+    name: 'MIT license',
+    path: 'npm/l/pikaso?color=blue',
+    href: `${site.github}/blob/master/LICENSE`
+  }
+]
 ---
 
 <header class="top">
@@ -31,10 +51,20 @@ import Logo from '../Logo.astro'
         <p>
           Pikaso is a TypeScript library that gives your users a real canvas:
           text, photos, cropping, layers, snapping, undo, templates and export.
-          Free and open source since 2020, with {site.downloads} downloads a
-          month.
+          Free and open source since 2020.
         </p>
         <Install />
+        <div class="badges">
+          {badges.map(({ name, path, href }) => (
+            <a href={href}>
+              <img
+                src={`https://img.shields.io/${path}`}
+                alt={name}
+                height="20"
+              />
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -131,6 +161,18 @@ import Logo from '../Logo.astro'
     color: var(--ink-text);
     font-size: 18.5px;
     line-height: 1.5;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 20px;
+    font-size: 14px;
+  }
+
+  .badges img {
+    display: block;
   }
 
   @media (max-width: 900px) {
