@@ -10,7 +10,7 @@
     "test": "node scripts/check-site.mjs",
     "api": "node scripts/api.mjs && node scripts/agents.mjs",
     "pictures": "node scripts/pictures.mjs",
-    "deploy": "npm run check && npm run build && npm test && gh-pages --dist dist --nojekyll"
+    "deploy": "npm run check && npm run build && npm test && gh-pages --dist dist --nojekyll --dotfiles"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",

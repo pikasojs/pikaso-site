@@ -6,4 +6,5 @@ dist
 public/api
 src/content/docs/api
 public/agents
+public/.well-known
 src/content/docs/docs/agents.mdx

@@ -1,5 +1,6 @@
 // Checks the built site: its links, what search engines read, the old
 // addresses, and every live board. Run it after `npm run build`
+import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { glob, readFile } from 'node:fs/promises'
 
@@ -21,6 +22,18 @@ for await (const file of glob('dist/**/*.html')) {
 
 const getFile = path =>
   `dist${decodeURI(path)}${path.endsWith('/') ? 'index.html' : ''}`
+
+const { skills } = JSON.parse(
+  await readFile('dist/.well-known/agent-skills/index.json', 'utf8')
+)
+
+for (const { name, url, digest } of skills) {
+  const hash = createHash('sha256').update(await readFile(getFile(url)))
+
+  if (digest !== `sha256:${hash.digest('hex')}`) {
+    problems.push(`the skill ${name} has the wrong digest`)
+  }
+}
 
 for (const [file, html] of pages) {
   const report = text => problems.push(`${file}: ${text}`)
