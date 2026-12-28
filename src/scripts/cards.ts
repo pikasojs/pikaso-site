@@ -57,7 +57,7 @@ export async function printCards(titles: string[]) {
     fill: '#cfbdd8'
   })
 
-  const image = await shapes.image.insert('/designs/pizza.webp', poster)
+  const image = await shapes.image.insert('/designs/listing.webp', poster)
 
   image.select()
 

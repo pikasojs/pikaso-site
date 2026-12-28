@@ -69,7 +69,7 @@ export class DemoCursor {
 
   public async play() {
     const run = this.run + 1
-    const scenes = [this.playPizza, this.playSurf, this.playGig]
+    const scenes = [this.playThumbnail, this.playListing, this.playStory]
     const { width, height } = this.root.getBoundingClientRect()
 
     this.run = run
@@ -81,7 +81,7 @@ export class DemoCursor {
 
     try {
       await this.pause(700, run)
-      await this.click(this.getMiddle('[data-design=pizza]'), run)
+      await this.click(this.getMiddle('[data-design=thumbnail]'), run)
 
       for (let index = 0; ; index = (index + 1) % scenes.length) {
         await scenes[index].call(this, run)
@@ -109,46 +109,52 @@ export class DemoCursor {
     }
   }
 
-  private async playPizza(run: number) {
-    this.say('Change the words')
-    await this.click(this.getPoint(200, 160), run)
-    await this.type('Title', '2 for 1\n', 'Tuesday', 'Friday', run)
+  private async playThumbnail(run: number) {
+    this.say('Change the price')
+    await this.click(this.getPoint(560, 90), run)
+    await this.type('Big price', '$', '1,000', '5,000', run)
 
     this.say('Pick a color')
-    await this.click(this.getMiddle('[data-color="#ffd23f"]'), run)
+    await this.click(this.getMiddle('[data-color="#ffffff"]'), run)
 
     this.say('Drag, and it snaps')
-    await this.click(this.getPoint(130, 368), run)
-    await this.drag(this.getPoint(130, 368), this.getPoint(128, 462), run)
+    await this.drag(this.getPoint(346, 218), this.getPoint(381, 330), run)
 
     this.say('Undo anything')
     await this.click(this.getMiddle('[data-do=undo]'), run)
   }
 
-  private async playSurf(run: number) {
+  private async playListing(run: number) {
     this.say('Open a template')
-    await this.click(this.getMiddle('[data-design=surf]'), run)
-
-    this.say('Flip the photo')
-    await this.click(this.getPoint(300, 250), run)
-    await this.click(this.getMiddle('[data-do=flip]'), run)
+    await this.click(this.getMiddle('[data-design=listing]'), run)
 
     this.say('Change the price')
-    await this.click(this.getPoint(110, 52), run)
-    await this.type('Price', '', '€120 with board', '€95 with board', run)
+    await this.click(this.getPoint(150, 400), run)
+    await this.type('price', '$2,', '480,000', '350,000', run)
 
-    this.say('And its color')
-    await this.click(this.getMiddle('[data-color="#8fe3c0"]'), run)
+    this.say('And the label')
+    await this.click(this.getPoint(80, 44), run)
+    await this.type('status', '', 'Just listed', 'New price', run)
+    await this.click(this.getMiddle('[data-color="#ffffff"]'), run)
   }
 
-  private async playGig(run: number) {
+  private async playStory(run: number) {
     this.say('Open a template')
-    await this.click(this.getMiddle('[data-design=gig]'), run)
+    await this.click(this.getMiddle('[data-design=story]'), run)
+
+    this.say('Flip the photo')
+    await this.click(this.getPoint(220, 260), run)
+    await this.click(this.getMiddle('[data-do=flip]'), run)
+    await this.pause(500, run)
+
+    this.say('Add a filter')
+    await this.click(this.getMiddle('[data-do=gray]'), run)
+    await this.pause(500, run)
 
     this.say('Make it larger')
-    await this.click(this.getPoint(150, 380), run)
+    await this.click(this.getPoint(120, 470), run)
 
-    const { x, y, width } = this.find('Band').node.getClientRect({
+    const { x, y, width } = this.find('Title').node.getClientRect({
       relativeTo: this.editor.board.stage,
       skipShadow: true
     })
@@ -156,17 +162,12 @@ export class DemoCursor {
 
     await this.drag(
       this.getPoint(corner.x, corner.y),
-      this.getPoint(corner.x + 90, corner.y - 55),
+      this.getPoint(corner.x + 26, corner.y - 18),
       run
     )
 
-    this.say('Add a filter')
-    await this.click(this.getPoint(300, 200), run)
-    await this.click(this.getMiddle('[data-do=gray]'), run)
-    await this.pause(700, run)
-
     this.say('Start again')
-    await this.click(this.getMiddle('[data-design=pizza]'), run)
+    await this.click(this.getMiddle('[data-design=thumbnail]'), run)
   }
 
   private say(text: string) {
@@ -223,12 +224,16 @@ export class DemoCursor {
     const { x, y } = this.getClientPosition()
     const button = document.elementFromPoint(x, y)?.closest('button')
 
-    this.press()
-    await this.pause(120, run)
-    this.release()
-
+    // a press outside of the board would make it drop its selection
     if (button && this.root.contains(button)) {
+      this.cursor.toggleAttribute('data-pressed', true)
+      await this.pause(120, run)
+      this.cursor.toggleAttribute('data-pressed', false)
       button.click()
+    } else {
+      this.press()
+      await this.pause(120, run)
+      this.release()
     }
 
     await this.pause(560, run)
@@ -254,10 +259,13 @@ export class DemoCursor {
   ) {
     const shape = this.find(id)
 
-    const write = (text: string) =>
-      shape instanceof LabelModel
+    const write = (end: string) => {
+      const text = before + end
+
+      return shape instanceof LabelModel
         ? shape.updateText({ text })
-        : shape.update({ text: before + text })
+        : shape.update({ text })
+    }
 
     for (let length = from.length; length >= 0; length--) {
       write(from.slice(0, length))

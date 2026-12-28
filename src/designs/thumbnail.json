@@ -1,0 +1,195 @@
+{
+  "version": 4,
+  "images": [],
+  "stage": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 768,
+      "height": 432
+    },
+    "filters": [],
+    "className": "Stage"
+  },
+  "layer": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 768,
+      "height": 432
+    },
+    "filters": [],
+    "className": "Layer"
+  },
+  "background": {
+    "image": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Image",
+      "zIndex": 0
+    },
+    "overlay": {
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 432,
+        "fill": "#ffd21a"
+      },
+      "filters": [],
+      "className": "Rect",
+      "zIndex": 1
+    }
+  },
+  "shapes": [
+    {
+      "type": "svg",
+      "filters": [],
+      "className": "Path",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 1520,
+        "height": 1520,
+        "id": "Rays",
+        "data": "M575 262L1335 262L1316 431ZM575 262L1260 592L1169 736ZM575 262L1049 856L905 947ZM575 262L744 1003L575 1022ZM575 262L406 1003L245 947ZM575 262L101 856L-19 736ZM575 262L-110 592L-166 431ZM575 262L-185 262L-166 93ZM575 262L-110 -68L-19 -212ZM575 262L101 -332L245 -423ZM575 262L406 -479L575 -498ZM575 262L744 -479L905 -423ZM575 262L1049 -332L1169 -212ZM575 262L1260 -68L1316 93Z",
+        "fill": "#ffb300"
+      },
+      "zIndex": 2
+    },
+    {
+      "type": "svg",
+      "filters": [],
+      "className": "Path",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 392,
+        "height": 432,
+        "id": "Blue side",
+        "data": "M0 0H392L320 432H0Z",
+        "fill": "#1450f5"
+      },
+      "zIndex": 3
+    },
+    {
+      "type": "image",
+      "filters": [],
+      "className": "Image",
+      "attrs": {
+        "x": 38,
+        "y": 212,
+        "width": 252,
+        "height": 195,
+        "shadowColor": "#000000",
+        "shadowOpacity": 0.35,
+        "shadowBlur": 18,
+        "shadowOffsetY": 10,
+        "id": "Burger",
+        "url": "/images/burger.webp",
+        "rotation": 0
+      },
+      "zIndex": 4
+    },
+    {
+      "type": "image",
+      "filters": [],
+      "className": "Image",
+      "attrs": {
+        "x": 392,
+        "y": 128,
+        "width": 362,
+        "height": 341,
+        "shadowColor": "#000000",
+        "shadowOpacity": 0.35,
+        "shadowBlur": 18,
+        "shadowOffsetY": 10,
+        "id": "Big burger",
+        "url": "/images/big-burger.webp",
+        "rotation": 0
+      },
+      "zIndex": 5
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 98,
+        "y": 20,
+        "fontFamily": "League",
+        "stroke": "#0a0a0a",
+        "strokeWidth": 14,
+        "fillAfterStrokeEnabled": true,
+        "lineJoin": "round",
+        "lineHeight": 0.9,
+        "id": "Price",
+        "text": "$1",
+        "fontSize": 204,
+        "fill": "#ffffff"
+      },
+      "zIndex": 6
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 430,
+        "y": 20,
+        "fontFamily": "League",
+        "stroke": "#0a0a0a",
+        "strokeWidth": 14,
+        "fillAfterStrokeEnabled": true,
+        "lineJoin": "round",
+        "lineHeight": 0.9,
+        "id": "Big price",
+        "text": "$1,000",
+        "fontSize": 158,
+        "rotation": -3,
+        "fill": "#ff2d2d"
+      },
+      "zIndex": 7
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 300,
+        "y": 172,
+        "width": 82.19999694824219,
+        "height": 102,
+        "id": "Versus",
+        "rotation": -6
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#0a0a0a",
+            "cornerRadius": 50,
+            "stroke": "#ffffff",
+            "strokeWidth": 6,
+            "width": 82.19999694824219,
+            "height": 102
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "text": "VS",
+            "fontFamily": "League",
+            "fontSize": 66,
+            "padding": 18,
+            "fill": "#ffffff"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 8
+    }
+  ]
+}

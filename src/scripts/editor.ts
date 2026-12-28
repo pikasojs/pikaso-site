@@ -1,6 +1,6 @@
 import { ImageModel, LabelModel, TextModel } from 'pikaso'
 
-import { designs, designSize } from '../designs'
+import { designs } from '../designs'
 import {
   connectButtons,
   createBoard,
@@ -11,6 +11,8 @@ import {
 import { DemoCursor } from './demo-cursor'
 
 import type { ShapeModel } from 'pikaso'
+
+import type { Design } from '../designs'
 
 /**
  * Starts the editor of the home page. Its panels are plain HTML
@@ -24,8 +26,8 @@ export async function startEditor(root: HTMLElement) {
   await loadFonts()
 
   const stage = find('[data-board]')
-  const editor = createBoard(stage, designSize)
   let design = designs[0]
+  const editor = createBoard(stage, design)
 
   // loading a design gives the editor a new selection and history,
   // so both are read again each time
@@ -38,7 +40,19 @@ export async function startEditor(root: HTMLElement) {
     editor.selection.deselectAll()
     await editor.load(design.json)
     editor.history.clear()
+    resize(design)
     update()
+  }
+
+  // each design has its own size, and the page gives the board its shape
+  const resize = ({ width, height }: Design) => {
+    const { container } = editor.board
+
+    stage.style.setProperty('--width', String(width))
+    stage.style.setProperty('--height', String(height))
+    container?.style.setProperty('width', `${width}px`)
+    container?.style.setProperty('height', `${height}px`)
+    editor.board.rescale()
   }
 
   const setColor = (fill: string) =>
@@ -125,12 +139,13 @@ export async function startEditor(root: HTMLElement) {
     const row = document.createElement('li')
     const button = document.createElement('button')
 
+    const isSelected = editor.selection.list.includes(shape)
+
     button.textContent = getName(shape)
-    button.setAttribute(
-      'aria-pressed',
-      String(editor.selection.list.includes(shape))
+    button.setAttribute('aria-pressed', String(isSelected))
+    button.addEventListener('click', () =>
+      isSelected ? shape.deselect() : shape.select()
     )
-    button.addEventListener('click', () => shape.select())
     row.append(button)
 
     return row

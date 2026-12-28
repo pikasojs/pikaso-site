@@ -19,7 +19,7 @@ npm run deploy   # all of the above, then pushes dist to the gh-pages branch
 - `src/designs`: the templates of the editor on the home page
 - `src/redirects.ts`: the addresses of the previous site
 
-After a change of a design or of the title of a page, run `npm run pictures` while the dev server runs. Pikaso draws the posters and the cards for shared links again.
+After a change of a design or of the title of a page, run `npm run pictures` while the dev server runs. Pikaso draws the designs and the cards for shared links again.
 
 ## Pikaso
 

@@ -14,8 +14,8 @@ await page.goto(`${url}/404`)
 await page.addStyleTag({ url: '/src/styles/base.css' }).catch(() => {})
 
 const pictures = await page.evaluate(async () => {
-  const { designs, tour } = await import('/src/designs/index.ts')
-  const { createPrinter } = await import('/src/scripts/tour.ts')
+  const { designs } = await import('/src/designs/index.ts')
+  const { createPrinter } = await import('/src/scripts/printer.ts')
   const list = []
 
   for (const { id } of designs) {
@@ -24,14 +24,22 @@ const pictures = await page.evaluate(async () => {
     list.push({ name: id, source: await print() })
   }
 
-  const print = await createPrinter('gig')
-
-  for (const [index, row] of tour.entries()) {
-    list.push({ name: `tour-${index + 1}`, source: await print(row) })
-  }
-
   return list
 })
+
+const read = source => sharp(Buffer.from(source.split(',')[1], 'base64'))
+
+// the cards show one of these pictures, so they are saved first
+await mkdir('public/designs', { recursive: true })
+await mkdir('public/og/docs', { recursive: true })
+
+for (const { name, source } of pictures) {
+  const picture = read(source).webp({ quality: 80 })
+
+  await picture.toFile(`public/designs/${name}.webp`)
+
+  await picture.resize(240).toFile(`public/designs/${name}-small.webp`)
+}
 
 const titles = { index: 'Put a design editor in your app' }
 
@@ -50,21 +58,6 @@ const cards = await page.evaluate(async titles => {
 }, Object.values(titles))
 
 await browser.close()
-
-const read = source => sharp(Buffer.from(source.split(',')[1], 'base64'))
-
-await mkdir('public/designs', { recursive: true })
-await mkdir('public/og/docs', { recursive: true })
-
-for (const { name, source } of pictures) {
-  const picture = read(source).webp({ quality: 80 })
-
-  await picture.toFile(`public/designs/${name}.webp`)
-
-  if (!name.startsWith('tour-')) {
-    await picture.resize(240).toFile(`public/designs/${name}-small.webp`)
-  }
-}
 
 for (const [index, name] of Object.keys(titles).entries()) {
   await read(cards[index])

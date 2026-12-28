@@ -20,7 +20,9 @@ const FONTS = [
   '700 40px Syne',
   '800 40px Syne',
   '400 40px League',
-  '400 40px Gilda'
+  '400 40px Gilda',
+  '600 40px Hanken',
+  '800 40px Hanken'
 ]
 
 export function loadFonts() {
@@ -112,7 +114,7 @@ export function createBoard(
 
   // a board only shrinks to its container, so it is scaled from the outside
   const scale = () => {
-    container.style.transform = `scale(${element.clientWidth / width})`
+    container.style.transform = `scale(${element.clientWidth / container.offsetWidth})`
   }
 
   container.style.cssText = `position:absolute;left:0;top:0;width:${width}px;height:${height}px;transform-origin:0 0`
@@ -131,10 +133,13 @@ export function createBoard(
   listen(editor, false)
   element.addEventListener('pointerdown', () => activate(editor), true)
 
-  new ResizeObserver(() => {
+  const observer = new ResizeObserver(() => {
     scale()
     editor.board.draw()
-  }).observe(element)
+  })
+
+  observer.observe(element)
+  observer.observe(container)
 
   if (matchMedia('(pointer: coarse)').matches) {
     waitForTap(element, container)

@@ -5,8 +5,8 @@
     "attrs": {
       "x": 0,
       "y": 0,
-      "width": 480,
-      "height": 600
+      "width": 360,
+      "height": 640
     },
     "filters": [],
     "className": "Stage"
@@ -15,8 +15,8 @@
     "attrs": {
       "x": 0,
       "y": 0,
-      "width": 480,
-      "height": 600
+      "width": 360,
+      "height": 640
     },
     "filters": [],
     "className": "Layer"
@@ -49,12 +49,12 @@
       "attrs": {
         "x": 0,
         "y": 0,
-        "width": 480,
-        "height": 600,
+        "width": 360,
+        "height": 640,
         "id": "Photo",
-        "cropX": 229,
-        "cropWidth": 546,
-        "cropHeight": 682,
+        "cropX": 300,
+        "cropWidth": 384,
+        "cropHeight": 683,
         "url": "/images/surf.webp",
         "rotation": 0
       },
@@ -66,37 +66,53 @@
       "className": "Rect",
       "attrs": {
         "x": 0,
-        "y": 270,
-        "width": 480,
-        "height": 330,
+        "y": 300,
+        "width": 360,
+        "height": 340,
         "id": "Shade",
-        "fillLinearGradientEndPointY": 330,
+        "fillLinearGradientEndPointY": 340,
         "fillLinearGradientColorStops": [
           0,
-          "rgba(6,34,44,0)",
-          0.55,
-          "rgba(6,34,44,.82)"
+          "rgba(3,28,43,0)",
+          0.7,
+          "rgba(3,28,43,.88)"
         ]
       },
       "zIndex": 3
     },
     {
-      "type": "text",
+      "type": "label",
       "filters": [],
-      "className": "Text",
+      "className": "Label",
       "attrs": {
-        "x": 28,
-        "y": 370,
-        "id": "Title",
-        "text": "Learn to surf in a weekend",
-        "width": 424,
-        "fontFamily": "Syne",
-        "fontStyle": "800",
-        "fontSize": 52,
-        "lineHeight": 0.98,
-        "letterSpacing": -1.5,
-        "fill": "#ffffff"
+        "x": 24,
+        "y": 40,
+        "width": 109.5986328125,
+        "height": 47,
+        "id": "Place"
       },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffffff",
+            "cornerRadius": 30,
+            "width": 109.5986328125,
+            "height": 47
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "text": "Portugal",
+            "fontFamily": "Gabarito",
+            "fontStyle": "700",
+            "fontSize": 23,
+            "padding": 12,
+            "fill": "#0b3a4a"
+          },
+          "className": "Text"
+        }
+      ],
       "zIndex": 4
     },
     {
@@ -104,50 +120,33 @@
       "filters": [],
       "className": "Text",
       "attrs": {
-        "x": 30,
-        "y": 546,
-        "id": "When",
-        "text": "4 and 5 July, North Beach",
-        "fontFamily": "Syne",
-        "fontStyle": "700",
-        "fontSize": 23,
+        "x": 24,
+        "y": 402,
+        "id": "Title",
+        "text": "5 beaches\nnobody tells\nyou about",
+        "fontFamily": "Gabarito",
+        "fontStyle": "800",
+        "fontSize": 57,
+        "letterSpacing": -1.5,
+        "lineHeight": 0.96,
         "fill": "#ffffff"
       },
       "zIndex": 5
     },
     {
-      "type": "label",
+      "type": "text",
       "filters": [],
-      "className": "Label",
+      "className": "Text",
       "attrs": {
-        "x": 28,
-        "y": 28,
-        "width": 234.8609161376953,
-        "height": 53,
-        "id": "Price"
+        "x": 26,
+        "y": 584,
+        "id": "Hint",
+        "text": "Save this for summer",
+        "fontFamily": "Gabarito",
+        "fontStyle": "700",
+        "fontSize": 23,
+        "fill": "#ffe45c"
       },
-      "children": [
-        {
-          "attrs": {
-            "fill": "#ffe45c",
-            "cornerRadius": 30,
-            "width": 234.8609161376953,
-            "height": 53
-          },
-          "className": "Tag"
-        },
-        {
-          "attrs": {
-            "text": "€120 with board",
-            "fontFamily": "Syne",
-            "fontStyle": "700",
-            "fontSize": 23,
-            "padding": 15,
-            "fill": "#0b3a4a"
-          },
-          "className": "Text"
-        }
-      ],
       "zIndex": 6
     }
   ]

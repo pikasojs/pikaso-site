@@ -1,6 +1,6 @@
 import Pikaso from 'pikaso'
 
-import { designs, designSize } from '../designs'
+import { designs } from '../designs'
 import { loadFonts } from './board'
 
 /**
@@ -10,19 +10,21 @@ import { loadFonts } from './board'
 export async function createPrinter(id: string, pixelRatio = 1) {
   await loadFonts()
 
+  const { width, height, json } = designs.find(design => design.id === id)!
   const container = document.createElement('div')
 
-  container.style.cssText = `position:fixed;left:-9999px;top:0;width:${designSize.width}px;height:${designSize.height}px`
+  container.style.cssText = `position:fixed;left:-9999px;top:0;width:${width}px;height:${height}px`
   container.setAttribute('aria-hidden', 'true')
   document.body.append(container)
 
   const editor = new Pikaso({
     container,
-    ...designSize,
+    width,
+    height,
     selection: { interactive: false }
   })
 
-  await editor.load(designs.find(design => design.id === id)!.json)
+  await editor.load(json)
 
   let queue = Promise.resolve('')
 
@@ -32,7 +34,7 @@ export async function createPrinter(id: string, pixelRatio = 1) {
     return editor.export.toImage({ pixelRatio })
   }
 
-  // one board draws all the posters, so they take turns, also after one of
+  // one board draws all the pictures, so they take turns, also after one of
   // them has failed
   return (values: Record<string, string> = {}) => {
     const picture = queue.then(() => print(values))

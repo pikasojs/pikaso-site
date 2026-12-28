@@ -1,0 +1,272 @@
+{
+  "version": 4,
+  "images": [],
+  "stage": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Stage"
+  },
+  "layer": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Layer"
+  },
+  "background": {
+    "image": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Image",
+      "zIndex": 0
+    },
+    "overlay": {
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 600,
+        "fill": "#ffffff"
+      },
+      "filters": [],
+      "className": "Rect",
+      "zIndex": 1
+    }
+  },
+  "shapes": [
+    {
+      "type": "image",
+      "filters": [],
+      "className": "Image",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 352,
+        "id": "photo",
+        "cropX": 20,
+        "cropWidth": 1182,
+        "cropHeight": 867,
+        "url": "/images/house.webp",
+        "rotation": 0
+      },
+      "zIndex": 2
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 24,
+        "y": 24,
+        "width": 119.04150390625,
+        "height": 43,
+        "id": "status"
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffc845",
+            "cornerRadius": 4,
+            "width": 119.04150390625,
+            "height": 43
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "fontFamily": "Hanken",
+            "fill": "#13233a",
+            "text": "Just listed",
+            "fontStyle": "800",
+            "fontSize": 23,
+            "padding": 10
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 3
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 24,
+        "y": 366,
+        "fontFamily": "Hanken",
+        "fill": "#13233a",
+        "id": "price",
+        "text": "$2,480,000",
+        "width": 432,
+        "height": 66,
+        "fontStyle": "800",
+        "letterSpacing": -2,
+        "maxFontSize": 62,
+        "minFontSize": 28,
+        "fontSize": 62,
+        "verticalAlign": "middle"
+      },
+      "zIndex": 4
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 25,
+        "y": 432,
+        "fontFamily": "Hanken",
+        "fill": "#13233a",
+        "id": "address",
+        "text": "14 Old Grove Lane, Austin",
+        "width": 430,
+        "height": 32,
+        "fontStyle": "600",
+        "maxFontSize": 24,
+        "minFontSize": 14,
+        "fontSize": 24,
+        "verticalAlign": "middle"
+      },
+      "zIndex": 5
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 25,
+        "y": 472,
+        "fontFamily": "Hanken",
+        "fill": "#5b6a80",
+        "id": "beds",
+        "text": "4 beds",
+        "width": 90,
+        "height": 30,
+        "maxFontSize": 21,
+        "minFontSize": 12,
+        "fontSize": 21,
+        "verticalAlign": "middle",
+        "fontStyle": "600"
+      },
+      "zIndex": 6
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 128,
+        "y": 472,
+        "fontFamily": "Hanken",
+        "fill": "#5b6a80",
+        "id": "baths",
+        "text": "3 baths",
+        "width": 100,
+        "height": 30,
+        "maxFontSize": 21,
+        "minFontSize": 12,
+        "fontSize": 21,
+        "verticalAlign": "middle",
+        "fontStyle": "600"
+      },
+      "zIndex": 7
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 242,
+        "y": 472,
+        "fontFamily": "Hanken",
+        "fill": "#5b6a80",
+        "id": "area",
+        "text": "3,240 sq ft",
+        "width": 210,
+        "height": 30,
+        "maxFontSize": 21,
+        "minFontSize": 12,
+        "fontSize": 21,
+        "verticalAlign": "middle",
+        "fontStyle": "600"
+      },
+      "zIndex": 8
+    },
+    {
+      "type": "rect",
+      "filters": [],
+      "className": "Rect",
+      "attrs": {
+        "x": 0,
+        "y": 522,
+        "width": 480,
+        "height": 78,
+        "id": "Bar",
+        "fill": "#13233a"
+      },
+      "zIndex": 9
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 25,
+        "y": 534,
+        "fontFamily": "Hanken",
+        "fill": "#ffffff",
+        "id": "agent",
+        "text": "Hannah Reyes",
+        "fontSize": 23,
+        "fontStyle": "800"
+      },
+      "zIndex": 10
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 25,
+        "y": 562,
+        "fontFamily": "Hanken",
+        "fill": "#a9b6c9",
+        "id": "office",
+        "text": "Northfield Realty",
+        "fontSize": 18,
+        "fontStyle": "600"
+      },
+      "zIndex": 11
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 256,
+        "y": 545,
+        "fontFamily": "Hanken",
+        "fill": "#ffc845",
+        "id": "phone",
+        "text": "512 555 0148",
+        "width": 200,
+        "align": "right",
+        "fontSize": 27,
+        "fontStyle": "800"
+      },
+      "zIndex": 12
+    }
+  ]
+}

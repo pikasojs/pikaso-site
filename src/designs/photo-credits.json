@@ -28,5 +28,42 @@
     "source": "stocksnap",
     "page": "https://stocksnap.io/photo/pizza-cheese-L1S7QIJIAT",
     "url": "https://cdn.stocksnap.io/img-thumbs/960w/L1S7QIJIAT.jpg"
+  },
+  {
+    "file": "house",
+    "id": "1600585154340-be6161a56a0c",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+  },
+  {
+    "file": "villa",
+    "id": "1600596542815-ffad4c1539a9",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9"
+  },
+  {
+    "file": "pool",
+    "id": "1613490493576-7fde63acd811",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1613490493576-7fde63acd811"
+  },
+  {
+    "file": "burger",
+    "id": "1571091718767-18b5b1457add",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1571091718767-18b5b1457add",
+    "changes": "cut out of the background"
+  },
+  {
+    "file": "big-burger",
+    "id": "1553979459-d2229ba7433b",
+    "licence": "Unsplash licence",
+    "source": "unsplash",
+    "url": "https://images.unsplash.com/photo-1553979459-d2229ba7433b",
+    "changes": "cut out of the background"
   }
 ]

@@ -21,7 +21,10 @@ export async function checkHome(page, server) {
 
   const point = async (x, y) => {
     const box = await board.boundingBox()
-    const scale = box.width / 480
+    const width = await board.evaluate(element =>
+      element.style.getPropertyValue('--width')
+    )
+    const scale = box.width / Number(width)
 
     return [box.x + x * scale, box.y + y * scale]
   }
@@ -45,39 +48,60 @@ export async function checkHome(page, server) {
   await cursor.waitFor()
   expect(await cursor.isVisible(), 'the demo does not start')
 
+  // the clicks of the demo on the panels must keep the selection
+  await cursor.getByText('Drag, and it snaps').waitFor()
+  expect(
+    (await chosen.textContent()) !== 'Settings',
+    'the demo selects nothing'
+  )
+
   await page.mouse.move(...(await point(240, 40)))
   await page.mouse.move(...(await point(250, 50)))
   expect(await cursor.isHidden(), 'the demo does not stop for a visitor')
 
-  await open('pizza')
-  await click(200, 160)
-  expect((await chosen.textContent()) === 'Title', 'a click selects nothing')
+  await open('thumbnail')
+  await click(560, 90)
+  expect(
+    (await chosen.textContent()) === 'Big price',
+    'a click selects nothing'
+  )
   expect(
     await layers
-      .filter({ hasText: 'Title' })
+      .filter({ hasText: 'Big price' })
       .locator('[aria-pressed=true]')
       .count(),
     'the list of layers does not follow the selection'
   )
 
-  await editor.locator('[data-color="#ffd23f"]').click()
+  await layers.getByText('Big price').click()
+  expect(
+    (await chosen.textContent()) === 'Settings',
+    'a second click on a layer keeps it selected'
+  )
+  await layers.getByText('Big price').click()
+  expect(
+    (await chosen.textContent()) === 'Big price',
+    'a click on a layer selects nothing'
+  )
+
+  await editor.locator('[data-color="#ffffff"]').click()
   expect(await isUndoable(), 'a color is not a step of the history')
   await button('undo').click()
   expect(!(await isUndoable()), 'undo does not go back to the start')
 
-  await page.mouse.dblclick(...(await point(200, 160)))
+  await page.mouse.dblclick(...(await point(560, 90)))
   await page.waitForTimeout(200)
   await page.keyboard.press('ControlOrMeta+A')
-  await page.keyboard.type('Free pizza')
-  await click(20, 450)
+  await page.keyboard.type('Free')
+  await click(20, 20)
   expect(await isUndoable(), 'typing on the design changes nothing')
 
-  await open('surf')
-  await click(240, 250)
+  await open('story')
+  await click(240, 260)
   await button('crop').click()
   expect((await button('crop').textContent()) === 'Done', 'no cropping')
 
-  const [x, y] = await point(476, 300)
+  const [x, y] = await point(357, 320)
 
   await page.mouse.move(x, y)
   await page.mouse.down()
@@ -100,28 +124,43 @@ export async function checkHome(page, server) {
     button('save').click()
   ])
 
-  expect(download.suggestedFilename() === 'surf.png', 'the PNG has no name')
+  expect(download.suggestedFilename() === 'story.png', 'the PNG has no name')
 
-  const posters = page.locator('.posts img')
+  const form = page.locator('[data-form]')
+  const post = page.locator('[data-post]')
+  const getPost = () => post.getAttribute('src')
+  const waitForChange = (before, text) =>
+    page
+      .waitForFunction(
+        source => document.querySelector('[data-post]').src !== source,
+        before,
+        { timeout: 8000 }
+      )
+      .catch(() => expect(false, text))
 
-  await page.locator('[data-row="0"] input[name=city]').fill('Rotterdam')
-  await page.waitForFunction(
-    () => document.querySelector('.posts img').src.startsWith('data:'),
-    null,
-    { timeout: 8000 }
+  await form.locator('.photo').nth(1).click()
+  await waitForChange(
+    await post.evaluate(image => image.src),
+    'another photo changes nothing'
   )
   expect(
-    (await posters.nth(1).getAttribute('src')).endsWith('tour-2.webp'),
-    'another poster changes too'
+    (await form.locator('[name=price]').inputValue()) === '$3,950,000',
+    'another photo does not fill the form'
   )
+  await page.waitForTimeout(500)
 
-  await page.locator('[data-row="0"] input[name=city]').fill('A'.repeat(60))
-  await page.locator('[data-row="0"][data-invalid]').waitFor()
-  await page.locator('[data-row="1"] input[name=city]').fill('Bergen')
-  await page
-    .locator('.posts img:nth-child(2)[src^="data:"]')
-    .waitFor()
-    .catch(() => expect(false, 'a long name stops the other posters'))
+  const before = await getPost()
+
+  await form.locator('[name=address]').fill('A'.repeat(90))
+  await form.getByText('too long').waitFor()
+  expect((await getPost()) === before, 'a long text changes the post')
+  await form.locator('[name=address]').fill('1 Short Street')
+  await waitForChange(before, 'a long text stops the form')
+  expect(
+    (await page.locator('[data-value=address]').textContent()) ===
+      "'1 Short Street'",
+    'the code does not follow the form'
+  )
 
   for (const demo of await page.locator('article[data-demo]').all()) {
     const stage = demo.locator('[data-board]')

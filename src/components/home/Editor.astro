@@ -25,7 +25,7 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     </div>
 
     <div class="designs">
-      {designs.map(({ id, name }) => (
+      {designs.map(({ id, name, width, height }) => (
         <button
           data-do="open"
           data-design={id}
@@ -34,8 +34,8 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
           <img
             src={`/designs/${id}-small.webp`}
             alt=""
-            width="240"
-            height="300"
+            width={width}
+            height={height}
           />
           {name}
         </button>
@@ -43,12 +43,16 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     </div>
 
     <div class="floor">
-      <div class="stage" data-board>
+      <div
+        class="stage"
+        data-board
+        style={`--width: ${first.width}; --height: ${first.height}`}
+      >
         <img
           src={`/designs/${first.id}.webp`}
-          alt="A poster for a pizza night, open in the editor"
-          width="960"
-          height="1200"
+          alt={first.description}
+          width={first.width}
+          height={first.height}
           fetchpriority="high"
         />
       </div>
@@ -103,7 +107,7 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
       This is a live editor. The panels are plain HTML, the design is Pikaso.
     </span>
     <button data-demo hidden>
-      Stop the demo
+      Play the demo
     </button>
   </div>
 </section>
@@ -190,14 +194,17 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
   .floor {
     display: grid;
     place-items: center;
+    min-height: 652px;
     padding: 26px;
     overflow: hidden;
     background: var(--desk) var(--desk-dots);
   }
 
   .stage {
-    max-width: 480px;
-    aspect-ratio: 4 / 5;
+    --tallest: 600px;
+    background: none;
+    width: min(100%, var(--tallest) * var(--width) / var(--height));
+    aspect-ratio: var(--width) / var(--height);
     box-shadow: 0 10px 40px -10px #2a033a55;
   }
 
@@ -230,8 +237,9 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     list-style: none;
   }
 
-  ul :global(button) {
+  .editor ul :global(button) {
     width: 100%;
+    padding-block: 7px;
     text-align: left;
     font-weight: 500;
   }
@@ -346,8 +354,26 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
       font-size: 13px;
     }
 
+    .designs img {
+      height: 92px;
+      object-fit: contain;
+    }
+
     .floor {
+      min-height: 480px;
       padding: 14px;
+    }
+
+    .stage {
+      --tallest: 380px;
+    }
+
+    /* below the board, so it doesn't cover the design */
+    .stage:global([data-asleep])::after {
+      top: calc(100% + 8px);
+      right: 50%;
+      translate: 50%;
+      white-space: nowrap;
     }
 
     aside {

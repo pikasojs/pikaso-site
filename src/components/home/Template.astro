@@ -1,0 +1,390 @@
+---
+import { homes } from '../../designs'
+
+const [first] = homes
+const fields = [
+  { name: 'status', label: 'Label' },
+  { name: 'price', label: 'Price' },
+  { name: 'address', label: 'Address' },
+  { name: 'beds', label: 'Beds' },
+  { name: 'baths', label: 'Baths' },
+  { name: 'area', label: 'Area' }
+] as const
+
+const values = Object.entries(first)
+  .map(([name, value]) => `  ${name}: <b data-value="${name}">'${value}'</b>`)
+  .join(',\n')
+
+const code = `await editor.load(<i>template</i>)
+
+await editor.fillTemplate({
+${values}
+})
+
+editor.export.toImage()`
+---
+
+<section class="template" id="examples">
+  <div class="wide">
+    <div class="words">
+      <h2>
+        Fill in a form.
+        <br />
+        Get a finished post.
+      </h2>
+      <p>
+        Save a design once as a template. After that your users only type the
+        details, and Pikaso puts them in place. It runs on a server too, so a
+        list of 500 homes becomes 500 posts. Try it below.
+      </p>
+    </div>
+
+    <form autocomplete="off" data-form>
+      <h3>
+        <span>1. </span>Your user fills in a form
+      </h3>
+      <div class="panel">
+        <fieldset>
+          <legend>Photo</legend>
+          <div class="photos">
+            {homes.map(({ photo, address }, index) => (
+              <label class="photo">
+                <input
+                  type="radio"
+                  name="photo"
+                  value={photo}
+                  aria-label={address}
+                  checked={index === 0}
+                />
+                <img
+                  src={photo}
+                  alt=""
+                  width="1300"
+                  height="866"
+                  loading="lazy"
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {fields.map(({ name, label }) => (
+          <label class={name}>
+            {label}
+            <input name={name} value={first[name]} />
+          </label>
+        ))}
+        <p role="status" data-problem></p>
+      </div>
+    </form>
+
+    <div class="code">
+      <h3>
+        <span>2. </span>Your code hands it to the template
+      </h3>
+      <pre class="panel" set:html={code} />
+    </div>
+
+    <div class="post">
+      <h3>
+        <span>3. </span>The post is ready
+      </h3>
+      <img
+        data-post
+        src="/designs/listing.webp"
+        alt="A post for a house that is for sale, made from the form"
+        width="480"
+        height="600"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .template {
+    margin-top: 120px;
+    padding: 96px 0 104px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1.2fr);
+    gap: 56px 36px;
+  }
+
+  .words {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+
+  h2 {
+    grid-column: 1 / 3;
+  }
+
+  p {
+    color: var(--ink-text);
+    font-size: 18.5px;
+  }
+
+  h3 {
+    margin-bottom: 16px;
+    font: 700 18px/1.3 var(--text);
+    letter-spacing: 0;
+  }
+
+  form,
+  .code {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  form .panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: 16px 10px;
+    align-content: space-between;
+    padding: 24px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  fieldset,
+  .status,
+  .price,
+  .address,
+  form p {
+    grid-column: 1 / -1;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend,
+  label {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  legend {
+    padding: 0 0 6px;
+  }
+
+  input:not([type='radio']) {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1.5px solid #cfc4d6;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  input:not([type='radio']):focus {
+    outline: 0;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .photo input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .photo:hover img {
+    box-shadow: 0 0 0 2px #cfc4d6;
+  }
+
+  .photo :checked + img {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 5px var(--blue);
+  }
+
+  .photo :focus-visible + img {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 5px;
+  }
+
+  form p {
+    min-height: 1.4em;
+    color: #b3261e;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  pre {
+    margin: 0;
+    padding: 26px 24px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--ink-deep);
+    color: #f1e6f5;
+    font: 14.5px/1.85 var(--mono);
+  }
+
+  pre :global(b) {
+    color: #ff9a82;
+    font-weight: 400;
+  }
+
+  pre :global(i) {
+    color: #8fb8ff;
+    font-style: normal;
+  }
+
+  .post img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 1150px) {
+    .wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .words p {
+      grid-column: 1 / -1;
+      max-width: 36em;
+      margin-top: 20px;
+    }
+
+    .post {
+      grid-area: 2 / 2;
+    }
+
+    .code {
+      grid-column: 1 / -1;
+    }
+
+    /* the post comes right after the form here, so the steps have no order */
+    h3 span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .template {
+      margin-top: 72px;
+      padding: 64px 0;
+    }
+
+    .wide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .post {
+      grid-area: auto;
+    }
+
+    .code {
+      order: 1;
+    }
+
+    form .panel {
+      padding: 18px;
+    }
+
+    pre {
+      padding: 20px 18px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<script>
+  import { homes } from '../../designs'
+
+  type Print = (values: Record<string, string>) => Promise<string>
+
+  const section = document.querySelector<HTMLElement>('.template')!
+  const form = section.querySelector<HTMLFormElement>('[data-form]')!
+  const post = section.querySelector<HTMLImageElement>('[data-post]')!
+  const problem = section.querySelector<HTMLElement>('[data-problem]')!
+  let printer: Promise<Print> | undefined
+
+  // the post is a picture until somebody uses the form
+  const getPrinter = () =>
+    (printer ??= import('../../scripts/printer').then(({ createPrinter }) =>
+      createPrinter('listing', 2)
+    ))
+
+  const getField = (name: string) =>
+    form.elements.namedItem(name) as HTMLInputElement | RadioNodeList
+
+  const update = async () => {
+    const values = Object.fromEntries(
+      Object.keys(homes[0]).map(name => [name, getField(name).value])
+    )
+
+    Object.entries(values).forEach(([name, value]) => {
+      section.querySelector(`[data-value=${name}]`)!.textContent = `'${value}'`
+    })
+
+    const print = await getPrinter()
+    const picture = await print(
+      Object.fromEntries(
+        Object.entries(values).map(([name, value]) => [name, value || ' '])
+      )
+    ).catch(() => null)
+
+    // a text that is too long for its box leaves the post as it was
+    problem.textContent = picture
+      ? ''
+      : 'That is too long for this design, so the post stays as it was.'
+
+    if (picture) {
+      post.src = picture
+    }
+  }
+
+  form.addEventListener('pointerenter', getPrinter, { once: true })
+  form.addEventListener('focusin', getPrinter, { once: true })
+  form.addEventListener('submit', event => event.preventDefault())
+  form.addEventListener('input', ({ target }) => {
+    const home =
+      target instanceof HTMLInputElement &&
+      target.name === 'photo' &&
+      homes.find(({ photo }) => photo === target.value)
+
+    if (home) {
+      Object.entries(home).forEach(([name, value]) => {
+        getField(name).value = value
+      })
+    }
+
+    update()
+  })
+</script>
