@@ -305,8 +305,11 @@ const layers = first.json.shapes
     color: #0b4fb8;
   }
 
-  .editor ul :global(button),
   .editor ul :global(button:hover) {
+    background: none;
+  }
+
+  .editor ul :global(button) {
     display: flex;
     flex: 1;
     gap: 10px;

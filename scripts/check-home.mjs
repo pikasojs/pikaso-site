@@ -83,6 +83,15 @@ export async function checkHome(page, server) {
     'the list does not follow the order'
   )
 
+  const eye = editor.getByRole('button', { name: 'Hide Cat' })
+  const { x: place } = await eye.locator('svg').boundingBox()
+
+  await eye.hover()
+  expect(
+    (await eye.locator('svg').boundingBox()).x === place,
+    'the eye of a layer moves under the mouse'
+  )
+
   const total = await layers.count()
 
   await editor.getByRole('button', { name: 'Hide Cat' }).click()
