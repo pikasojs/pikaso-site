@@ -53,6 +53,8 @@ export async function checkFeatures(page, server) {
   await page.waitForTimeout(1200)
   expect(!moving.equals(await snap.board.screenshot()), 'no photo snaps')
   await snap.section.hover()
+  await page.mouse.move(700, 500)
+  await page.mouse.move(710, 510)
   expect(
     (await snap.section.locator('.hand').count()) === 0,
     'the hand does not stop for a visitor'
@@ -154,7 +156,7 @@ export async function checkFeatures(page, server) {
   await open('snap')
 
   const dropTwice = async () => {
-    await drag(snap.board, [640, 400], [640, 152])
+    await drag(snap.board, [640, 400], [640, 156])
 
     const near = await snap.board.screenshot()
 
@@ -250,6 +252,22 @@ export async function checkFeatures(page, server) {
       `the pointer ${name} changes nothing`
     )
   }
+
+  // the box stays on the photo, whatever its pointer does
+  await labels.section
+    .locator('[name=words]')
+    .fill('I was asleep. I heard the fridge.')
+
+  const down = await labels.board.screenshot()
+
+  await choose(labels.section, 'None')
+  await choose(labels.section, 'Down')
+  await page.mouse.move(2, 2)
+  await page.waitForTimeout(200)
+  expect(
+    down.equals(await labels.board.screenshot()),
+    'the pointer moves the box of a label'
+  )
 
   for (const [name, value] of [
     ['words', 'Good dog, best dog'],

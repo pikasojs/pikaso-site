@@ -10,8 +10,8 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.cropper.zoom(1),
-  editor => editor.cropper.zoom(2),
+  editor => editor.cropper.isActive && editor.cropper.zoom(1),
+  editor => editor.cropper.isActive && editor.cropper.zoom(2),
   editor => editor.cropper.crop(),
   editor => editor.undo()
 ]

@@ -163,6 +163,16 @@ export async function startSpeed(section: HTMLElement, stage: HTMLElement) {
     isDragging = false
   })
 
-  connectChoice(section, 'count', build)
-  await build('4000')
+  // one after the other, also after fast clicks
+  let building = Promise.resolve()
+
+  connectChoice(section, 'count', count => {
+    building = building.then(() => build(count))
+  })
+
+  // a phone needs a moment for thousands of shapes, so it starts with less
+  const count = matchMedia('(max-width: 900px)').matches ? 1000 : 4000
+
+  section.querySelector<HTMLButtonElement>(`[data-count='${count}']`)!.click()
+  await building
 }

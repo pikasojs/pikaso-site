@@ -22,10 +22,21 @@ export function onUse(
   action: () => void,
   signal: AbortSignal
 ) {
+  let place = ''
+
   section.addEventListener(
     'pointermove',
-    ({ isTrusted, pointerType }) => {
-      if (isTrusted && pointerType === 'mouse') {
+    ({ isTrusted, pointerType, screenX, screenY }) => {
+      if (!isTrusted || pointerType !== 'mouse') {
+        return
+      }
+
+      // the page also scrolls under a mouse that stands still
+      const before = place
+
+      place = `${screenX},${screenY}`
+
+      if (before && before !== place) {
         action()
       }
     },

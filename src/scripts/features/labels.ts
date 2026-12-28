@@ -113,7 +113,18 @@ export async function startLabels(section: HTMLElement, stage: HTMLElement) {
   })
   connectChoice(section, 'pointer', pointer => {
     chosen.pointer = pointer
+
+    // the pointer is the origin of a label, so the box would jump
+    const before = label.node.getClientRect()
+
     label.updateTag({ pointerDirection: pointer })
+
+    const after = label.node.getClientRect()
+
+    label.update({
+      x: label.x() + before.x - after.x + (before.width - after.width) / 2,
+      y: label.y() + before.y - after.y
+    })
     update()
   })
   connectSlider(section, 'corners', corners => {

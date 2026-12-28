@@ -12,7 +12,7 @@ There are two ways to crop:
 | `editor.cropper`                  | The board: its photo and all shapes | A photo editor, avatars, social formats |
 | [`photo.crop()`](#crop-one-photo) | One photo that lies on the board    | Photos in a design or a template        |
 
-Neither of them throws pixels away. The photo stays as it was, and only the area is stored, so you can undo a crop.
+Both can be undone, and both keep the whole photo and only store the area. There is one exception: if the board or its photo is rotated or flipped, `editor.cropper` draws the area as a new photo.
 
 ## Crop the board
 
@@ -51,7 +51,7 @@ Only the frame is round. The result is the square around it, so the corners are 
 
 ### A frame that stands still
 
-With `fixed: true` the user moves the photo and the frame stays, as in most apps for avatars. `zoom()` makes the photo larger, and only works in this mode.
+With `fixed: true` the user moves the photo and the frame stays, as in most apps for avatars. `zoom()` makes the photo larger. Only call it in this mode, while the frame is open.
 
 <Example name="cropper-fixed" height={480} />
 
