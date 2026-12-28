@@ -22,6 +22,15 @@ const jsonLd = {
 ---
 
 <Default />
+{['gabarito', 'hanken-grotesk'].map(font => (
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href={`/fonts/${font}.woff2`}
+    crossorigin
+  />
+))}
 {id !== '404' && (
   <>
     <meta property="og:image" content={image} />

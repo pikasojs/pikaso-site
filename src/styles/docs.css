@@ -1,5 +1,23 @@
+/* a page of the docs never changes its font once it shows, because each click
+   on the menu would make the texts jump. The boards use the fonts of base.css */
+@font-face {
+  font-family: 'Gabarito Docs';
+  font-weight: 400 900;
+  font-display: optional;
+  src: url(/fonts/gabarito.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Hanken Docs';
+  font-weight: 100 900;
+  font-display: optional;
+  src: url(/fonts/hanken-grotesk.woff2) format('woff2');
+}
+
 :root {
-  --sl-font: Hanken;
+  --sl-font: 'Hanken Docs';
+  --text: 'Hanken Docs', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Gabarito Docs', 'Arial Rounded MT Bold', sans-serif;
   --sl-content-width: 46rem;
   --sl-text-h1: 3rem;
   --sl-text-h2: 1.9rem;
