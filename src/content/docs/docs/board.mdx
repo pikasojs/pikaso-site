@@ -121,6 +121,13 @@ Deleted shapes stay in the list so that an undo can bring them back. Check `shap
 editor.reset()
 ```
 
-:::caution
-`reset()` can't be undone. To empty the board so that people can undo it, use `editor.selection.selectAll()` and `editor.selection.delete()`.
-:::
+`reset()` can't be undone. This empties the board as one step of the history, so people can bring everything back:
+
+```ts
+const shapes = editor.board.activeShapes
+
+editor.history.create(
+  shapes.map(({ node }) => node),
+  () => shapes.forEach(shape => shape.delete())
+)
+```

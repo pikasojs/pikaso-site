@@ -65,19 +65,24 @@ Each `addFilter()` is a step of the history. While someone moves a slider, that 
 
 ```ts
 const slider = document.querySelector('input') as HTMLInputElement
-
-slider.addEventListener('pointerdown', () => {
-  editor.history.begin(image.node)
-})
+let isSliding = false
 
 slider.addEventListener('input', () => {
+  if (!isSliding) {
+    editor.history.begin(image.node)
+    isSliding = true
+  }
+
   image.addFilter({
     name: 'Contrast',
     options: { contrast: slider.valueAsNumber }
   })
 })
 
-slider.addEventListener('change', () => editor.history.end())
+slider.addEventListener('change', () => {
+  editor.history.end()
+  isSliding = false
+})
 ```
 
 ## CSS filters
@@ -107,4 +112,5 @@ shape.addFilter({
 
 - Filters are part of the [JSON](/docs/json/) and of the exported image. [Your own filters](/docs/custom-filters/) are the exception: a function can't be saved.
 - A filter works on pixels, so it takes longer on a large photo. A shape with a filter is drawn once and then kept as a picture, and only a change of the shape or its filters runs the filter again.
+- In a [larger export](/docs/export/#the-size), a shape with a filter is enlarged like a photo, so its edges are less sharp than those of other shapes.
 - A photo of [another domain](/docs/images/#images-of-other-domains) needs that domain's permission, or the filter can't read it.
