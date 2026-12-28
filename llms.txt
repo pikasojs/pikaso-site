@@ -4,6 +4,8 @@
 
 Install it with `npm install pikaso konva`. It is built on Konva, written in TypeScript and has the MIT license. These pages are about version 4.
 
+Coding agents can install a skill for it with `npx skills add pikasojs/pikaso`, or read the same text in [For agents](https://pikaso.app/docs/agents.md).
+
 ## Docs
 
 - [Introduction](https://pikaso.app/docs/index.md): Pikaso is a TypeScript library that puts a design editor in your app. See what it does, what it leaves to you, and where to start.
