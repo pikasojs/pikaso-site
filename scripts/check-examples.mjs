@@ -12,6 +12,7 @@ export async function checkExamples(page) {
     const name = await example.getAttribute('data-example')
     const board = example.locator('[data-board]')
     const undo = example.locator('[data-tool=undo]')
+    const reset = example.locator('[data-tool=reset]')
 
     const takePicture = async () => {
       await page.mouse.move(0, 0)
@@ -29,6 +30,10 @@ export async function checkExamples(page) {
     if (await undo.isEnabled()) {
       problems.push(`${name}: the example can be undone before it starts`)
     }
+
+    // an example loses its selection when another one on the page is used
+    await reset.click()
+    await waitUntilDone()
 
     const first = await takePicture()
 
@@ -75,7 +80,7 @@ export async function checkExamples(page) {
       problems.push(`${name}: undo empties the board`)
     }
 
-    await example.locator('[data-tool=reset]').click()
+    await reset.click()
     await waitUntilDone()
 
     if (!(await isAlike(first, await takePicture()))) {

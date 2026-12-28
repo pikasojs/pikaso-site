@@ -1,33 +1,96 @@
 ---
 title: Rotate and flip
-description: Rotate or straighten the whole board, and flip shapes or everything on the board.
+description: Rotate one shape or the whole board, straighten a photo that isn't level, and flip shapes or everything at once.
 ---
 
 import Example from '../../../components/Example.astro'
 
-<Example name="rotation" height={480} />
+You can turn or mirror one shape, or the board with everything on it.
 
-## The whole board
+|                                | What it changes                                 |
+| ------------------------------ | ----------------------------------------------- |
+| `shape.rotate(angle)`          | One shape                                       |
+| `editor.rotation.transform()`  | The board, which changes its size to fit        |
+| `editor.rotation.straighten()` | The photo and the shapes, in a board that stays |
+| `shape.flipX()`, `flipY()`     | One shape                                       |
+| `editor.flip`                  | A list of shapes, or everything                 |
 
-`transform()` turns the board with everything on it, and changes its size so nothing is cut off. The angle is the new angle of the board.
+All angles are in degrees and go clockwise. They say where the shape or the board ends up, not how far it turns. Calling `rotate(45)` twice gives the same as calling it once.
 
-`straighten()` turns the photo and the shapes inside the board, which keeps its size. Use it for a photo that isn't level.
+## Rotate one shape
 
-## One shape
+People turn a shape with the round handle below it. It clicks into place at every 45 degrees, and a small tag shows the angle. In your code, there are two ways, and they don't give the same picture:
+
+<Example name="rotate-shape" height={300} />
+
+`rotate()` keeps the center of the shape where it is, like the handle does. `update()` and `to()` change the `rotation` of the Konva node, which turns around the point that the shape is placed by: the top left corner of a text, a rectangle or an image, and the center of a circle.
+
+To turn a shape further from where it is now:
 
 ```ts
-shape.rotate(45)
+shape.rotate(shape.node.rotation() + 90)
 ```
 
-This turns the shape around its center, to this angle.
+To take the handle away, or to choose the angles that it clicks into:
+
+```ts
+import type { Settings } from 'pikaso'
+
+const settings: Settings = {
+  selection: {
+    transformer: { rotationSnaps: [0, 90, 180, 270] }
+  }
+}
+```
+
+`rotateEnabled: false` removes it.
+
+## Rotate the board
+
+This is for photo editors: the photo is the [background](/docs/board/) of the board, and arrows or texts on it have to turn with it.
+
+<Example name="rotation" height={480} />
+
+### transform
+
+`transform()` turns the board with everything on it. The board gets the size of the turned photo, so nothing is cut off, and it is shown smaller if it doesn't fit in its container. An [export](/docs/export/) has that new size, with empty corners unless the angle is a multiple of 90.
+
+Use it for buttons that turn by a quarter:
+
+```ts
+let angle = 0
+
+const turnRight = () => {
+  angle = (angle + 90) % 360
+  editor.rotation.transform(angle)
+}
+```
+
+`transform(0)` brings the board back to its normal angle and size.
+
+### straighten
+
+`straighten()` turns the photo and the shapes, each around its own center. The board keeps its size, so the corners of the photo leave the board and empty corners appear. Use it for small angles, to get a horizon level, and [crop](/docs/cropping/) the rest away.
 
 ## Flip
 
 ```ts
-shape.flipX()
-shape.flipY()
-
-editor.flip.horizontal(editor.selection.list)
+shape.flipX() // left becomes right
+shape.flipY() // top becomes bottom
 ```
 
-Without shapes, `editor.flip.horizontal()` and `editor.flip.vertical()` flip everything on the board.
+A shape stays in its place and only its content is mirrored. This works for texts too, which can't be read then.
+
+`editor.flip` does it for a list of shapes, as one step of the history. Without a list, it flips the photo of the background and every shape:
+
+```ts
+editor.flip.horizontal(editor.selection.list)
+
+editor.flip.vertical()
+```
+
+## Good to know
+
+- All of these can be undone, and are part of the [JSON](/docs/json/).
+- They emit `shape:rotate`, `rotation:transform`, `rotation:straighten`, `flip:x` and `flip:y`. See [events](/docs/events/).
+- A part of a group can't be flipped with `editor.flip`. Flip the `container` of the group.

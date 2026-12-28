@@ -7,13 +7,15 @@ import {
 } from './board'
 
 import type Pikaso from 'pikaso'
+import type { Settings } from 'pikaso'
 
 /**
- * A button below an example. The docs show the code of `run`
+ * A button below an example. The docs show the code of `run`, which also gets
+ * what the example returns
  */
-export interface Action {
+export interface Action<Shape = unknown> {
   label: string
-  run: (editor: Pikaso) => unknown
+  run: (editor: Pikaso, shape: Shape) => unknown
 
   /**
    * Whether the button is on, for a mode that the board stays in
@@ -29,6 +31,7 @@ export interface Action {
 interface Example {
   default: (editor: Pikaso) => unknown
   actions?: Action[]
+  settings?: Settings
 }
 
 const examples = import.meta.glob<Example>('../examples/*.ts')
@@ -40,18 +43,21 @@ async function startExample(root: HTMLElement) {
   const error = root.querySelector<HTMLElement>('[data-error]')!
   const { example, width, height } = root.dataset
 
-  const [{ default: run, actions = [] }] = await Promise.all([
+  const [{ default: run, actions = [], settings }] = await Promise.all([
     examples[`../examples/${example}.ts`](),
     loadFonts()
   ])
 
+  let shape: unknown
+
   const createEditor = async () => {
     const editor = createBoard(stage, {
       width: Number(width),
-      height: Number(height)
+      height: Number(height),
+      settings
     })
 
-    await run(editor)
+    shape = await run(editor)
 
     // an undo goes back to this picture and not to an empty board
     editor.history.clear()
@@ -136,7 +142,7 @@ async function startExample(root: HTMLElement) {
           other.toggleAttribute('data-current', other === button)
         )
 
-        return actions[index].run(editor)
+        return actions[index].run(editor, shape)
       })
     )
   )

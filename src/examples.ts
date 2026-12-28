@@ -87,7 +87,8 @@ export function readExample(name: string) {
     throw new Error(`The example has no default function: ${name}`)
   }
 
-  const code = body[1].replace(/^ {2}/gm, '')
+  // the shape that an example returns is only for its actions
+  const code = body[1].replace(/\n\n {2}return \w+$/, '').replace(/^ {2}/gm, '')
 
   return {
     code: imports.length > 0 ? `${imports.join('\n')}\n\n${code}` : code,

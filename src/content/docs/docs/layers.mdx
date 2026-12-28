@@ -1,30 +1,100 @@
 ---
 title: Layers
-description: Bring shapes to the front or send them to the back, and build a list of layers.
+description: Bring shapes to the front or send them to the back, understand how groups and the background fit in, and build a layers panel.
 ---
 
 import Example from '../../../components/Example.astro'
 
-A shape that is inserted later lies on top.
+Where shapes overlap, the order decides which one is on top. A shape that is inserted later lies on top of the earlier ones, and four methods change that.
+
+Select a card and move it through the stack.
 
 <Example name="layers" height={290} />
 
-One shape has the same four methods: `shape.bringToFront()`, `shape.sendToBack()`, `shape.bringForward()` and `shape.sendBackward()`.
+## Change the order
 
-Several shapes keep their order among each other. A shape in a group moves inside its group. The background always stays at the back.
+|                  |                                              |
+| ---------------- | -------------------------------------------- |
+| `bringToFront()` | On top of everything                         |
+| `bringForward()` | One step up, over the next shape above it    |
+| `sendBackward()` | One step down, under the next shape below it |
+| `sendToBack()`   | Under everything except the background       |
 
-## Build a list of layers
+Each shape has them, and so does the selection:
+
+```ts
+shape.bringToFront()
+
+editor.selection.bringToFront()
+```
+
+Selected shapes keep their order among each other. If the red and the blue card are brought to the front, the one that was above the other still is.
+
+Each call is one step of the [history](/docs/undo/). If the shape is already in that place, nothing changes and there is no step.
+
+:::note
+"One step" counts every shape, also one that doesn't overlap or is hidden. If `bringForward()` seems to do nothing, the shape has passed one of those.
+:::
+
+## Groups and the background
+
+- A [group](/docs/groups/) is one layer. All of its parts move with it.
+- A shape inside a group moves within its group, and never out of it.
+- The [background](/docs/board/#background), with its photo and its color, always stays at the back.
+
+## Build a layers panel
+
+Pikaso has no panel of its own, but all that one needs. This returns the layers from top to bottom. The parts of a group are left out, as their group stands for them:
 
 ```ts
 const getLayers = () =>
   [...editor.board.activeShapes]
     .filter(shape => !shape.hasGroup())
     .sort((one, other) => other.node.zIndex() - one.node.zIndex())
-    .map(shape => shape.node.id() || shape.type)
-
-editor.on(['history:create', 'history:undo', 'history:redo'], () => {
-  console.log(getLayers())
-})
 ```
 
-The top layer comes first. Every change is a step of the history, so these three events are enough to keep the list up to date.
+`activeShapes` has no deleted or hidden shapes. To list the hidden ones too, with an eye to show them again, start from `editor.board.shapes` and leave out those with `shape.isDeleted`.
+
+Draw the list again after each change, and after each new selection:
+
+```ts
+const list = document.getElementById('layers') as HTMLUListElement
+
+const drawLayers = () => {
+  const layers = editor.board.shapes
+    .filter(shape => !shape.isDeleted && !shape.hasGroup())
+    .sort((one, other) => other.node.zIndex() - one.node.zIndex())
+
+  list.replaceChildren(
+    ...layers.map(shape => {
+      const item = document.createElement('li')
+      const button = document.createElement('button')
+
+      button.textContent = shape.node.id() || shape.type
+      button.disabled = shape.isInvisible
+      button.addEventListener('click', () => shape.select())
+      item.append(button)
+
+      return item
+    })
+  )
+}
+
+editor.on(
+  [
+    'history:create',
+    'history:undo',
+    'history:redo',
+    'history:reset',
+    'selection:change'
+  ],
+  drawLayers
+)
+```
+
+Every change of a design is a step of the history, so these events are enough. Give your shapes an [`id`](/docs/shapes/#give-it-an-id) and use it as the name in the list.
+
+## Good to know
+
+- The order is part of the [JSON](/docs/json/), and the same after loading.
+- `node.zIndex()` also counts the background and the handles, so the lowest shape doesn't start at 0. Compare the numbers and don't show them.

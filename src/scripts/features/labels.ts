@@ -115,14 +115,14 @@ export async function startLabels(section: HTMLElement, stage: HTMLElement) {
     chosen.pointer = pointer
 
     // the pointer is the origin of a label, so the box would jump
-    const before = label.node.getClientRect()
+    const before = label.textNode.getClientRect()
 
     label.updateTag({ pointerDirection: pointer })
 
-    const after = label.node.getClientRect()
+    const after = label.textNode.getClientRect()
 
     label.update({
-      x: label.x() + before.x - after.x + (before.width - after.width) / 2,
+      x: label.x() + before.x - after.x,
       y: label.y() + before.y - after.y
     })
     update()
