@@ -132,17 +132,17 @@ export async function checkHome(page, server) {
   const waitForChange = (before, text) =>
     page
       .waitForFunction(
-        source => document.querySelector('[data-post]').src !== source,
+        source =>
+          document.querySelector('[data-post]').getAttribute('src') !== source,
         before,
         { timeout: 8000 }
       )
       .catch(() => expect(false, text))
 
+  const first = await getPost()
+
   await form.locator('.photo').nth(1).click()
-  await waitForChange(
-    await post.evaluate(image => image.src),
-    'another photo changes nothing'
-  )
+  await waitForChange(first, 'another photo changes nothing')
   expect(
     (await form.locator('[name=price]').inputValue()) === '$3,950,000',
     'another photo does not fill the form'
