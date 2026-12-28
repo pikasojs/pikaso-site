@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "pikaso",
+      "type": "archive",
+      "description": "Use when building or changing anything with Pikaso (npm package `pikaso`) or when an app needs a canvas design editor - photo editor, crop, filters, poster, card or social post maker, layers panel, templates filled with data, images generated in Node - and when upgrading from Pikaso 3 to 4.",
+      "url": "/.well-known/agent-skills/pikaso.zip",
+      "digest": "sha256:1daef4202c82ea068d7863ecef1e141d61ac4c08ff2810f5f04e0e626e67f6fa"
+    }
+  ]
+}
