@@ -182,21 +182,32 @@ export async function checkHome(page, server) {
   }
 
   const menu = page.locator('[data-demo=text] [data-board]')
+
+  // the buttons are in view too, so a click on them doesn't scroll the page
+  await page.locator('article[data-demo=text]').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(800)
+
   const box = await menu.boundingBox()
   const scale = box.width / 560
+  // without the outline that the board gets under the mouse
   const cut = (y, height) =>
     page.screenshot({
-      clip: { x: box.x, y: box.y + y * scale, width: box.width, height }
+      clip: {
+        x: box.x + 10,
+        y: box.y + y * scale,
+        width: box.width - 20,
+        height
+      }
     })
 
   await page.mouse.click(box.x + 120 * scale, box.y + 390 * scale)
   await page.waitForTimeout(200)
 
-  const [title, row] = [await cut(0, 250), await cut(370, 36)]
+  const [title, row] = [await cut(20, 250), await cut(370, 36)]
 
   await page.locator('[data-demo=text] [data-do=bold]').click()
   await page.waitForTimeout(200)
-  expect(title.equals(await cut(0, 250)), 'bold changes another text')
+  expect(title.equals(await cut(20, 250)), 'bold changes another text')
   expect(!row.equals(await cut(370, 36)), 'bold skips the selected text')
 
   return problems
