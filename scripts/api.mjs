@@ -290,7 +290,7 @@ function createTable(titles, rows) {
 
   return (
     rows.length > 0 && [
-      '<div class="api-table">',
+      `<div class="api-table${columns.length > 3 && titles.includes('Default') ? ' is-long' : ''}">`,
       [titles, titles.map(() => '---'), ...labeled].map(createRow).join('\n'),
       '</div>'
     ]

@@ -23,6 +23,11 @@
   container-type: inline-size;
 }
 
+/* the defaults leave too little space for the descriptions on every screen */
+.api-table.is-long {
+  max-width: 44rem;
+}
+
 @container (width < 45rem) {
   .sl-markdown-content .api-table tbody {
     display: block;
