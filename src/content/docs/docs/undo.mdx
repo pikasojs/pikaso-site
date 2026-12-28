@@ -1,0 +1,47 @@
+---
+title: Undo and redo
+description: Every change can be undone. Read the state for your buttons, and make your own changes part of the history.
+---
+
+import Example from '../../../components/Example.astro'
+
+Everything that a user or your code does through Pikaso is a step of the history. Move the ball, press a button, then undo.
+
+<Example name="undo" height={260} />
+
+Ctrl+Z or Cmd+Z works too, and with Shift it redoes. The history keeps the last 100 steps, which you can change with `history.limit` in the [settings](/docs/settings/#undo).
+
+## Undo and redo buttons
+
+```ts
+const button = document.getElementById('undo') as HTMLButtonElement
+
+button.addEventListener('click', () => editor.undo())
+
+editor.on(
+  ['history:create', 'history:undo', 'history:redo', 'history:reset'],
+  ({ data }) => {
+    button.disabled = !data.canUndo
+  }
+)
+```
+
+## Your own changes
+
+A change that you make on the Konva node itself isn't seen by the history. Wrap it, and pass every node that it changes:
+
+```ts
+const { node } = shape
+
+editor.history.create(node, () => {
+  node.setAttrs({ opacity: 0.5 })
+})
+```
+
+## Jump and clear
+
+```ts
+editor.history.getStep() // the current step, or -1 at the start
+editor.history.jump(-1) // back to the start
+editor.history.clear() // forget all steps and keep the design
+```

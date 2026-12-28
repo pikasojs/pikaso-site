@@ -1,0 +1,82 @@
+---
+title: Save and load
+description: Save a design as JSON, load it again, control where its images come from, and see what the JSON contains.
+---
+
+```ts
+const design = editor.export.toJson()
+
+await editor.load(design)
+```
+
+The JSON is a plain object. Store it in your database, as text or as JSON. `load()` takes the object or the text.
+
+## Loading
+
+The current design stays on the board until the images and the fonts of the new one are there. If something is wrong, `load()` rejects and the board doesn't change:
+
+```ts
+try {
+  await editor.load(json)
+} catch (error) {
+  console.error(error) // The image could not be loaded: https://…
+}
+```
+
+The history is empty after it. Your event listeners stay.
+
+:::caution[Read these again after loading]
+`load()` and `reset()` make a new board. Don't keep `editor.board`, `editor.selection` or `editor.history` in a variable for longer than one action. Read them from `editor` each time.
+:::
+
+## Images
+
+An image that was inserted by its URL is saved as that URL. An image without one, such as a `File`, is saved inside the JSON, in `images`.
+
+To keep the JSON small, upload those files and replace their entries with URLs:
+
+```ts
+const design = editor.export.toJson()
+
+design.images = await Promise.all(
+  (design.images ?? []).map(async image => {
+    const response = await fetch('/upload', { method: 'POST', body: image })
+
+    return response.text()
+  })
+)
+```
+
+`resolveImage` can check or change each URL before it is requested. The design keeps the old one.
+
+```ts
+await editor.load(json, {
+  resolveImage: url => `https://cdn.example.com/${url}`
+})
+```
+
+:::caution[Designs from users]
+If users can send you their own JSON, only load images that you trust. Throw an error in `resolveImage` for all others, above all on a server.
+:::
+
+## What is in it
+
+|                  |                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------- |
+| `version`        | The version of the format                                                         |
+| `stage`, `layer` | The size and the angle of the board                                               |
+| `background`     | The photo and the color behind the shapes                                         |
+| `shapes`         | Each shape with its `type`, its options in `attrs`, its `filters` and its `group` |
+| `images`         | The images that have no URL                                                       |
+
+Functions can't be saved. Add [custom filters](/docs/custom-filters/) again after loading. A [custom shape](/docs/custom-shapes/) has to be registered before its design is loaded.
+
+A design that was saved with version 3 still loads.
+
+## Add a design to the board
+
+`load()` replaces everything. To add the shapes of a design to the ones that are there, as one step of the history:
+
+```ts
+await editor.import.json(json)
+```

@@ -1,0 +1,67 @@
+---
+title: Filters
+description: Blur, brighten, gray out or tint photos and shapes with 20 filters, CSS filters or your own function.
+---
+
+import Example from '../../../components/Example.astro'
+
+<Example name="filters" height={360} />
+
+Filters work on one shape with `shape.addFilter()`, on the selection with `editor.selection.addFilter()`, and on the background with `editor.board.background.image.addFilter()`. You can add several, one by one or as a list.
+
+```ts
+shape.addFilter([
+  { name: 'Contrast', options: { contrast: 20 } },
+  { name: 'Grayscale' }
+])
+
+shape.removeFilter({ name: 'Grayscale' })
+```
+
+## The filters
+
+| Name                           | Options                                                                |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `Blur`                         | `blurRadius`                                                           |
+| `Brighten`                     | `brightness`, from -1 to 1                                             |
+| `Brightness`                   | `brightness`, like the CSS filter: 1 changes nothing                   |
+| `Contrast`                     | `contrast`, from -100 to 100                                           |
+| `Emboss`                       | `embossStrength`, `embossWhiteLevel`, `embossBlend`, `embossDirection` |
+| `Enhance`                      | `enhance`, from -1 to 1                                                |
+| `Grayscale`, `Invert`, `Sepia` |                                                                        |
+| `HSL`                          | `luminance`                                                            |
+| `HSV`                          | `value`                                                                |
+| `Kaleidoscope`                 | `kaleidoscopePower`, `kaleidoscopeAngle`                               |
+| `Mask`                         | `threshold`                                                            |
+| `Noise`                        | `noise`, from 0 to 1                                                   |
+| `Pixelate`                     | `pixelSize`                                                            |
+| `Posterize`                    | `levels`, from 0 to 1                                                  |
+| `RGB`                          | `red`, `green`, `blue`, from 0 to 255                                  |
+| `RGBA`                         | `red`, `green`, `blue`, `alpha`                                        |
+| `Solarize`                     | `threshold`                                                            |
+| `Threshold`                    | `threshold`, from 0 to 1                                               |
+
+## CSS filters
+
+These are faster, except in Safari:
+
+```ts
+shape.addFilter({ css: 'blur(20px)' })
+shape.removeFilter({ css: 'blur(20px)' })
+```
+
+`blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` work everywhere. Other CSS filters don't work in Safari and Node, or together with the filters above.
+
+## Room for a blur
+
+A filter draws inside the edges of the shape, so a blur is cut off there. Give it some room:
+
+```ts
+shape.addFilter({
+  name: 'Blur',
+  options: { blurRadius: 20 },
+  padding: 20
+})
+```
+
+You can also write [your own filter](/docs/custom-filters/).

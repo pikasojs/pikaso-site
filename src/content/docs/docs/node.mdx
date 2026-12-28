@@ -1,0 +1,67 @@
+---
+title: Node
+description: Draw designs, fill templates and export images on a server with the same code as in the browser.
+---
+
+The editor also runs in Node, without a page. Install `canvas` next to it:
+
+```sh
+npm install pikaso konva canvas
+```
+
+```ts
+import { writeFile } from 'node:fs/promises'
+
+import Pikaso from 'pikaso'
+
+const editor = new Pikaso({ width: 1080, height: 1350 })
+
+await editor.load(json)
+await editor.fillTemplate({ city: 'Lisbon' })
+
+const blob = await editor.export.toBlob()
+
+await writeFile('lisbon.png', Buffer.from(await blob.arrayBuffer()))
+```
+
+There is no container, so the board needs a `width` and a `height`.
+
+## Fonts
+
+A server doesn't read your CSS. Register each font file before you load a design:
+
+```ts
+import { registerFont } from 'canvas'
+
+registerFont('fonts/Gabarito-Bold.ttf', {
+  family: 'Gabarito',
+  weight: 'bold'
+})
+```
+
+## Images
+
+Images are loaded from their URLs. `load()` doesn't read local files unless you allow it, because a design from a user could point to any file of the server:
+
+```ts
+await editor.load(json, {
+  resolveImage: url => `./public${url}`
+})
+```
+
+## Servers that are bundled
+
+Some frameworks, such as Next.js, put Pikaso into the code of your server. They take the browser version then, which loads but can't draw. Import the part that draws first:
+
+```ts
+import 'konva/canvas-backend'
+import { Pikaso } from 'pikaso'
+```
+
+## With require
+
+```js
+const { Pikaso } = require('pikaso')
+```
+
+This needs a version of Node that can `require` ES modules, because Konva is one: 20.19, 22.12 or later.

@@ -1,0 +1,66 @@
+---
+title: Selection and keyboard
+description: Select shapes from your code or with the mouse, act on all of them at once, and see every keyboard shortcut.
+---
+
+import Example from '../../../components/Example.astro'
+
+<Example name="selection" height={260} />
+
+A method of `editor.selection` works on everything that is selected, and is one step of the history.
+
+|                                                  |                                        |
+| ------------------------------------------------ | -------------------------------------- |
+| `list`                                           | The selected shapes                    |
+| `multi(shapes)`                                  | Selects these shapes and nothing else  |
+| `add(shape)`, `deselect(shape)`, `toggle(shape)` | Changes the selection by one shape     |
+| `find(test)`                                     | Selects all shapes that pass a test    |
+| `selectAll()`, `deselectAll()`                   |                                        |
+| `duplicate()`, `delete()`                        |                                        |
+| `moveX(distance)`, `moveY(distance)`             | Moves the shapes                       |
+| `bringToFront()`, `sendToBack()` …               | Changes the [layers](/docs/layers/)    |
+| `addFilter()`, `removeFilter()`                  | Changes the [filters](/docs/filters/)  |
+| `group(name)`                                    | Makes a [group](/docs/groups/) of them |
+
+## With the mouse
+
+|                        |                                                                        |
+| ---------------------- | ---------------------------------------------------------------------- |
+| Click                  | Selects a shape                                                        |
+| Shift + click          | Adds it to the selection                                               |
+| Ctrl + click           | Adds it or takes it out                                                |
+| Drag on an empty place | Selects everything in that area                                        |
+| Double click           | Edits a [text](/docs/text/#editing), or opens a [group](/docs/groups/) |
+| Alt while resizing     | Resizes from the center                                                |
+
+## With the keyboard
+
+|                           |                       |
+| ------------------------- | --------------------- |
+| Backspace, Delete         | Deletes the selection |
+| Arrow keys                | Move it by 5 pixels   |
+| Escape                    | Deselects             |
+| Ctrl+Z, Cmd+Z             | Undo                  |
+| Ctrl+Shift+Z, Cmd+Shift+Z | Redo                  |
+
+You can change the keys in the [settings](/docs/settings/#keys). They do nothing while someone types in a field of your page.
+
+## Follow the selection
+
+This is how a panel next to the board knows what to show:
+
+```ts
+editor.on('selection:change', ({ shapes }) => {
+  console.log(shapes.map(shape => shape.type))
+})
+```
+
+## A board that only shows a design
+
+```ts
+import type { Settings } from 'pikaso'
+
+const settings: Settings = {
+  selection: { interactive: false }
+}
+```

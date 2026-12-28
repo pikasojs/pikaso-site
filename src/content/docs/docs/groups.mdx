@@ -1,0 +1,49 @@
+---
+title: Groups
+description: Keep shapes together so they move and resize as one, open a group to edit one part, and clip it to a frame.
+---
+
+import Example from '../../../components/Example.astro'
+
+The shapes of a group move, resize and rotate as one. Double-click the card to open the group and edit one part of it. A click outside closes it again.
+
+<Example name="groups" height={300} />
+
+`attach()` makes the group if it doesn't exist yet. Give each group its own name.
+
+|                               |                                                       |
+| ----------------------------- | ----------------------------------------------------- |
+| `groups.attach(shapes, name)` | Adds shapes to a group                                |
+| `groups.detach(shapes, name)` | Takes shapes out of a group                           |
+| `groups.ungroup(name)`        | Splits the group and keeps its shapes                 |
+| `groups.delete(name)`         | Deletes the group with its shapes                     |
+| `groups.find(name)`           | Returns the group: its `container` and its `children` |
+| `groups.list`                 | All groups                                            |
+
+They are in `editor.board.groups`. The `container` is a shape like any other, so it takes `select()`, `update()`, `duplicate()` and so on.
+
+To group what the user has selected:
+
+```ts
+editor.selection.group('card')
+```
+
+## Keep a part in its place
+
+A shape that can't be selected also stays in its place when the group is open:
+
+```ts
+shape.isSelectable = false
+```
+
+## Clip a group
+
+A group can hide everything outside of a frame:
+
+```ts
+const { container } = editor.board.groups.attach([image], 'frame')
+
+container.update({ clip: { x: 50, y: 50, width: 300, height: 200 } })
+```
+
+The selection still surrounds the whole group, with the hidden parts.

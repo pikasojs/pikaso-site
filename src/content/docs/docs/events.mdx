@@ -1,0 +1,106 @@
+---
+title: Events
+description: Listen to changes of the board, the selection, shapes, text and the history, with typed content for each event.
+---
+
+`on()` takes one name, a list of names, or `*` for all events. It returns a function that stops listening.
+
+```ts
+const stop = editor.on('selection:change', ({ shapes }) => {
+  console.log(shapes.length)
+})
+
+stop()
+```
+
+The listeners stay after `load()` and `reset()`.
+
+TypeScript knows what each event brings. With `*`, check the name first:
+
+```ts
+editor.on('*', event => {
+  if (event.name === 'group:create') {
+    console.log(event.data.groupName)
+  }
+})
+```
+
+A listener that is written on its own gets its type from `ListenerCallback`:
+
+```ts
+import type { ListenerCallback } from 'pikaso'
+
+const onZoom: ListenerCallback<'board:zoom'> = ({ data }) => {
+  console.log(data.scale)
+}
+
+editor.on('board:zoom', onZoom)
+```
+
+## Know when to save
+
+Every change of the design is a step of the history, so these three are enough:
+
+```ts
+editor.on(['history:create', 'history:undo', 'history:redo'], () => {
+  localStorage.setItem('design', JSON.stringify(editor.export.toJson()))
+})
+```
+
+## All events
+
+### Board
+
+| Event                                       | Brings                                       |
+| ------------------------------------------- | -------------------------------------------- |
+| `board:zoom`                                | `data`: `scale`, `x`, `y`                    |
+| `board:rescale`                             | `data`: `transform`                          |
+| `board:change-active-drawing`               | `data`: `type`, or `null` when drawing stops |
+| `crop`                                      | `data`: `rect`, `options`                    |
+| `rotation:transform`, `rotation:straighten` |                                              |
+
+### Shapes
+
+These bring the `shapes`.
+
+| Event                                                             | Also brings          |
+| ----------------------------------------------------------------- | -------------------- |
+| `shape:create`, `shape:delete`, `shape:undelete`, `shape:destroy` |                      |
+| `shape:dragstart`, `shape:dragmove`, `shape:dragend`              |                      |
+| `shape:rotate`, `flip:x`, `flip:y`                                |                      |
+| `shape:selectable`                                                | `data`: `selectable` |
+| `filter:add`, `filter:remove`                                     | `data`: `filters`    |
+
+### Selection
+
+These bring the `shapes`.
+
+| Event                                                                       | Also brings             |
+| --------------------------------------------------------------------------- | ----------------------- |
+| `selection:change`, `selection:delete`                                      |                         |
+| `selection:move`                                                            | `data`: `axis`, `value` |
+| `selection:dragstart`, `selection:dragmove`, `selection:dragend`            |                         |
+| `selection:transformstart`, `selection:transform`, `selection:transformend` |                         |
+
+### Text
+
+These bring the `shapes`.
+
+| Event                                   | Also brings              |
+| --------------------------------------- | ------------------------ |
+| `text:editstart`, `text:editend`        |                          |
+| `text:select`                           | `data`: `range`, `style` |
+| `text:update-text`, `label:update-text` | `data`: `text`           |
+
+### Groups
+
+| Event                                                                              | Brings                            |
+| ---------------------------------------------------------------------------------- | --------------------------------- |
+| `group:create`, `group:delete`, `group:undelete`, `group:destroy`, `group:ungroup` | `data`: `groupName`               |
+| `group:attach`, `group:detach`                                                     | `shapes`, and `data`: `groupName` |
+
+### History
+
+| Event                                                             | Brings                                                    |
+| ----------------------------------------------------------------- | --------------------------------------------------------- |
+| `history:create`, `history:undo`, `history:redo`, `history:reset` | `data`: `step`, `total`, `canUndo`, `canRedo`, `canReset` |

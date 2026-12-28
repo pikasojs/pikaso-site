@@ -1,0 +1,61 @@
+---
+title: Images
+description: Insert photos from a URL or a file, crop them without losing the hidden part, round their corners and replace them.
+---
+
+import Example from '../../../components/Example.astro'
+
+```ts
+const photo = await editor.shapes.image.insert('/images/surf.webp', {
+  x: 40,
+  y: 40,
+  width: 480,
+  height: 320
+})
+```
+
+The first argument is a URL, a `File`, or a Konva image. The promise rejects if the image can't be loaded.
+
+## Cropping
+
+Pikaso keeps the whole photo, so a crop can be changed at any time, also after the design was saved and loaded. Drag the edges, then click next to the photo to finish. A double click starts again.
+
+<Example name="image-crop" height={360} />
+
+`crop()` takes an area of the photo as you see it on the board. `startCropping()` lets the user do it, until the photo is deselected or you call `stopCropping()`.
+
+To crop the whole board, see [board](/docs/board/#cropping).
+
+## Round photos
+
+```ts
+const face = await editor.shapes.image.insert('/images/singer.webp', {
+  width: 200,
+  height: 200,
+  cornerRadius: 100
+})
+```
+
+`width` and `height` stretch a photo that has other proportions. Insert it in its own proportions and crop it, or pass Konva's `crop` with the area in pixels of the file.
+
+## Replace a photo
+
+The new photo fills the frame of the old one. The place, the angle, the corners and the filters stay.
+
+```ts
+await image.setImage('/images/pizza.webp')
+```
+
+## Images of other domains
+
+A browser doesn't let a page export a canvas with an image of another domain, unless that domain allows it. Pikaso therefore asks for images with `crossOrigin: 'anonymous'`, and the other server has to answer with an `Access-Control-Allow-Origin` header.
+
+If you only want to show such an image and never export it, turn that off:
+
+```ts
+import type { Settings } from 'pikaso'
+
+const settings: Settings = {
+  image: { crossOrigin: null }
+}
+```

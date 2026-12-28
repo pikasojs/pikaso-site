@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Gabarito;
+  font-weight: 400 900;
+  src: url(/fonts/gabarito.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: Hanken;
+  font-weight: 100 900;
+  src: url(/fonts/hanken-grotesk.woff2) format('woff2');
+}
+
+:root {
+  --light-color-text: #2a033a;
+  --light-color-text-aside: #65526e;
+  --light-color-background: #fff;
+  --light-color-background-secondary: #f6f4f8;
+  --light-color-accent: #ddd6e3;
+  --light-color-link: #0b5bd0;
+  --dark-color-text: #efe6f3;
+  --dark-color-text-aside: #cfbdd8;
+  --dark-color-background: #1d0129;
+  --dark-color-background-secondary: #2a033a;
+  --dark-color-accent: #55336a;
+  --dark-color-link: #a9caff;
+}
+
+body {
+  font-family: Hanken, 'Helvetica Neue', Arial, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Gabarito, sans-serif;
+}
+
+.tsd-page-toolbar {
+  --color-text: #fff;
+  --color-link: #fff;
+  background: #2a033a;
+}

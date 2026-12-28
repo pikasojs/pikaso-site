@@ -1,0 +1,67 @@
+---
+import { navigation, site } from '../../site'
+import Install from '../Install.astro'
+---
+
+<footer>
+  <div class="wide end">
+    <h2>Add it to your app today.</h2>
+    <Install />
+  </div>
+  <div class="wide links">
+    <span>Pikaso, MIT license. Built on Konva.</span>
+    {navigation.map(({ label, href }) => (
+      <a href={href}>{label}</a>
+    ))}
+    <a href={site.npm}>npm</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: 130px;
+    background: var(--coral);
+    --install: var(--ink);
+    --install-text: #fff;
+    --install-hover: var(--ink-raised);
+    --docs-line: var(--ink);
+  }
+
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 60px;
+    align-items: end;
+    justify-content: space-between;
+    padding: 92px 0;
+  }
+
+  h2 {
+    max-width: 9em;
+    font-size: clamp(44px, 7.4vw, 108px);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    padding: 24px 0 34px;
+    border-top: 1.5px solid #2a033a40;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .links span {
+    margin-right: auto;
+  }
+
+  @media (max-width: 900px) {
+    footer {
+      margin-top: 80px;
+    }
+
+    .end {
+      padding: 64px 0;
+    }
+  }
+</style>

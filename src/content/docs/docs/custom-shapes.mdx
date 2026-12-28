@@ -1,0 +1,101 @@
+---
+title: Custom shapes
+description: Add your own kind of shape that people can draw, edit, save and undo like the built-in ones.
+---
+
+A shape has two classes: a model, which is the shape on the board, and a drawer, which makes it. This is a heart.
+
+## 1. The model
+
+```ts
+// file: heart-model.ts
+import { ShapeModel } from 'pikaso'
+
+import type { Konva } from 'pikaso'
+
+export class HeartModel extends ShapeModel<Konva.Path, Konva.PathConfig> {
+  public get type() {
+    return 'heart'
+  }
+}
+```
+
+The `type` is saved with the design. It has to be the name that you register the shape with in step 3.
+
+## 2. The drawer
+
+```ts
+// file: heart-drawer.ts
+import { getPointsDistance, Konva, ShapeDrawer } from 'pikaso'
+
+import { HeartModel } from './heart-model'
+
+import type { Board } from 'pikaso'
+
+const HEART =
+  'M12 21.6C6 16 1 11.3 1 7.2 1 3.4 4 2 6.3 2 7.6 2 10.4 2.5 12 6.5 13.6 2.5 16.5 2 17.7 2 20.3 2 23 3.6 23 7.2 23 11.3 18 15.8 12 21.6z'
+
+export class HeartDrawer extends ShapeDrawer<
+  Konva.Path,
+  Partial<Konva.PathConfig>
+> {
+  public node: Konva.Path | null = null
+
+  constructor(board: Board) {
+    super(board, 'Heart')
+  }
+
+  protected createShape(config: Partial<Konva.PathConfig>) {
+    this.node = new Konva.Path({ fill: '#ff6545', ...config, data: HEART })
+
+    return new HeartModel(this.board, this.node)
+  }
+
+  // the next two are only needed to draw it with the mouse
+  protected onStartDrawing() {
+    super.onStartDrawing()
+
+    if (this.isDrawing) {
+      this.createShape({ ...this.startPoint, scale: { x: 0, y: 0 } })
+    }
+  }
+
+  protected onDrawing(event: Konva.KonvaEventObject<MouseEvent>) {
+    super.onDrawing(event)
+
+    if (!this.node) {
+      return
+    }
+
+    const point = this.board.getPointerPosition()
+    const scale = getPointsDistance(point, this.startPoint) / 24
+
+    this.node.scale({ x: scale, y: scale })
+  }
+}
+```
+
+## 3. Register it
+
+```ts
+import Pikaso from 'pikaso'
+
+import { HeartDrawer } from './heart-drawer'
+
+import type { BaseShapes } from 'pikaso'
+
+interface Shapes extends BaseShapes {
+  heart: HeartDrawer
+}
+
+const editor = new Pikaso<Shapes>(
+  { container: document.getElementById('board') as HTMLDivElement },
+  board => ({ heart: new HeartDrawer(board) })
+)
+
+editor.shapes.heart.insert({ x: 100, y: 100, scale: { x: 6, y: 6 } })
+```
+
+It can be selected, saved, loaded and undone like any other shape, and `editor.shapes.heart.draw({})` lets the user draw it.
+
+If you only need one SVG path without your own class, `editor.shapes.svg.insert({ data })` is enough.

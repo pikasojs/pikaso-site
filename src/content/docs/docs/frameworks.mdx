@@ -1,0 +1,105 @@
+---
+title: Frameworks
+description: Use Pikaso with React, Vue, Svelte or plain JavaScript, and load it safely in an app that renders on the server.
+---
+
+The rule is the same everywhere: create the editor once its container is on the page, and destroy it when the container goes away.
+
+## React
+
+There is a hook that does both:
+
+```sh
+npm install pikaso-react-hook pikaso konva
+```
+
+```tsx
+import usePikaso from 'pikaso-react-hook'
+
+export function Board() {
+  const [ref, editor] = usePikaso()
+
+  const addCircle = () => {
+    editor?.shapes.circle.insert({ x: 200, y: 200, radius: 50, fill: 'tomato' })
+  }
+
+  return (
+    <>
+      <div ref={ref} style={{ width: 720, height: 440 }} />
+      <button onClick={addCircle}>Add a circle</button>
+    </>
+  )
+}
+```
+
+`editor` is `null` until it is created. The hook takes the same [settings](/docs/settings/) as Pikaso, and only loads it in the browser.
+
+## Vue
+
+```vue
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
+
+import type Pikaso from 'pikaso'
+
+const container = useTemplateRef<HTMLDivElement>('container')
+const editor = shallowRef<Pikaso>()
+
+onMounted(async () => {
+  const { Pikaso } = await import('pikaso')
+
+  if (container.value) {
+    editor.value = new Pikaso({ container: container.value })
+  }
+})
+
+onBeforeUnmount(() => editor.value?.destroy())
+</script>
+
+<template>
+  <div ref="container" style="width: 720px; height: 440px" />
+</template>
+```
+
+Keep the editor in a `shallowRef`, not in a `ref`. A `ref` wraps everything inside of it, which breaks Konva.
+
+## Svelte
+
+```svelte
+<script lang="ts">
+  import { onMount } from 'svelte'
+
+  import type Pikaso from 'pikaso'
+
+  let container: HTMLDivElement
+  let editor: Pikaso | undefined
+
+  onMount(() => {
+    import('pikaso').then(({ Pikaso }) => {
+      if (container) {
+        editor = new Pikaso({ container })
+      }
+    })
+
+    return () => editor?.destroy()
+  })
+</script>
+
+<div bind:this={container} style="width: 720px; height: 440px"></div>
+```
+
+## Apps that render on the server
+
+On a server, `import 'pikaso'` loads the Node version, which needs the `canvas` package. An editor on a page doesn't need it, so load Pikaso in the browser only, with `await import('pikaso')`, like in the examples above.
+
+To draw images on the server, see [Node](/docs/node/).
+
+## When the page changes its size
+
+A board that is larger than its container shrinks to fit. Tell it when the container has a new size:
+
+```ts
+const observer = new ResizeObserver(() => editor.rescale())
+
+observer.observe(document.getElementById('board') as HTMLDivElement)
+```

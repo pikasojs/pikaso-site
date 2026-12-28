@@ -1,0 +1,74 @@
+---
+import { site } from '../site'
+---
+
+<div class="go">
+  <button class="install" data-copy={site.install}>
+    <code>{site.install}</code>
+    <span aria-live="polite">Copy</span>
+  </button>
+  <a class="docs" href="/docs/">
+    Read the docs
+  </a>
+</div>
+
+<style>
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .install,
+  .docs {
+    padding: 17px 16px;
+    border: 0;
+    border-radius: 10px;
+    font: 600 15.5px/1 var(--text);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .install {
+    background: var(--install, var(--coral));
+    color: var(--install-text, var(--ink));
+  }
+
+  .install:hover {
+    background: var(--install-hover, var(--coral-light));
+  }
+
+  .install code {
+    font: 500 15px/1 var(--mono);
+  }
+
+  .install span {
+    margin-left: 14px;
+    font-weight: 700;
+  }
+
+  .docs {
+    box-shadow: inset 0 0 0 1.5px var(--docs-line, #7d5a8c);
+  }
+
+  .docs:hover {
+    background: #ffffff18;
+  }
+</style>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-copy]')
+    .forEach(button => {
+      const label = button.querySelector('span')!
+
+      button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '')
+
+        label.textContent = 'Copied'
+        setTimeout(() => {
+          label.textContent = 'Copy'
+        }, 1500)
+      })
+    })
+</script>

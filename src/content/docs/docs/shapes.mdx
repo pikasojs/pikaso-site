@@ -1,0 +1,83 @@
+---
+title: Shapes
+description: Insert rectangles, circles, polygons, lines, arrows and SVG paths, and change, animate, copy, lock or delete them.
+---
+
+import Example from '../../../components/Example.astro'
+
+<Example name="shapes" />
+
+`insert()` takes the options of the Konva shape with the same name, such as `fill`, `stroke`, `opacity`, `rotation` and the shadow options.
+
+| Shape      | Needs                          | Konva options                                                       |
+| ---------- | ------------------------------ | ------------------------------------------------------------------- |
+| `rect`     | `width`, `height`              | [Rect](https://konvajs.org/api/Konva.Rect.html)                     |
+| `circle`   | `radius`                       | [Circle](https://konvajs.org/api/Konva.Circle.html)                 |
+| `ellipse`  | `radiusX`, `radiusY`           | [Ellipse](https://konvajs.org/api/Konva.Ellipse.html)               |
+| `triangle` | `radius`                       | [RegularPolygon](https://konvajs.org/api/Konva.RegularPolygon.html) |
+| `polygon`  | `sides`, `radius`              | [RegularPolygon](https://konvajs.org/api/Konva.RegularPolygon.html) |
+| `line`     | `points`                       | [Line](https://konvajs.org/api/Konva.Line.html)                     |
+| `arrow`    | `points`                       | [Arrow](https://konvajs.org/api/Konva.Arrow.html)                   |
+| `svg`      | `data`, the `d` of an SVG path | [Path](https://konvajs.org/api/Konva.Path.html)                     |
+
+Circles, ellipses, triangles and polygons are placed by their center. The others are placed by their top left corner.
+
+[Text and labels](/docs/text/) and [images](/docs/images/) have their own pages.
+
+## Change a shape
+
+`update()` changes any of the options, and can be undone:
+
+```ts
+shape.update({ fill: '#1a73f0', opacity: 0.8 })
+```
+
+`to()` does the same with an animation. The `duration` is in seconds:
+
+```ts
+await shape.to({ x: 300, rotation: 45, duration: 0.4 })
+```
+
+## Give it an id
+
+Shapes have no id of their own. Set one to find a shape again, also after the design is saved and loaded:
+
+```ts
+editor.shapes.rect.insert({ id: 'cover', width: 200, height: 100 })
+
+const cover = editor.board.find('cover')
+```
+
+## Copy, hide and delete
+
+```ts
+const copy = shape.duplicate({ x: 100, y: 100 })
+
+shape.hide()
+shape.show()
+
+shape.delete()
+shape.undelete()
+```
+
+A deleted shape can come back with undo. `shape.destroy()` removes it for good, together with its steps in the history.
+
+## Lock a shape
+
+A shape that can't be selected stays where it is. It is still part of the exported image and the JSON.
+
+```ts
+shape.isSelectable = false
+```
+
+## Listen to a shape
+
+`shape.node` is the Konva object, which has the events of the mouse and of touch:
+
+```ts
+image.node.on('click tap', () => {
+  console.log(image.x(), image.y())
+})
+```
+
+Shapes that are made by drawing on the board are on [the next page](/docs/drawing/), and your own kinds of shapes on [custom shapes](/docs/custom-shapes/).

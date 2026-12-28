@@ -1,0 +1,31 @@
+---
+title: Custom filters
+description: Write a function that changes the pixels of a photo and use it like a built-in filter.
+---
+
+import Example from '../../../components/Example.astro'
+
+A filter is a function that changes the pixels it gets. This one draws a photo with two colors:
+
+<Example name="custom-filter" height={360} />
+
+`data` has four numbers for each pixel: red, green, blue and alpha, from 0 to 255.
+
+To remove the filter, pass the same function again:
+
+```ts
+const invert = ({ data }: ImageData) => {
+  for (let index = 0; index < data.length; index += 4) {
+    data[index] = 255 - data[index]
+    data[index + 1] = 255 - data[index + 1]
+    data[index + 2] = 255 - data[index + 2]
+  }
+}
+
+shape.addFilter({ customFn: invert })
+shape.removeFilter({ customFn: invert })
+```
+
+A function can't be saved in the JSON of a design, so add the filter again after `load()`.
+
+If the filter draws outside of the shape, such as an outline, give it room with `padding`, like [a blur](/docs/filters/#room-for-a-blur).

@@ -1,0 +1,65 @@
+:root {
+  --sl-font: Hanken;
+  --sl-content-width: 46rem;
+  --sl-text-h1: 3rem;
+  --sl-text-h2: 1.9rem;
+  --sl-text-h3: 1.4rem;
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #efe6f3;
+  --sl-color-gray-2: #cfbdd8;
+  --sl-color-gray-3: #a98db6;
+  --sl-color-gray-4: #6b4a7b;
+  --sl-color-gray-5: #43215380;
+  --sl-color-gray-6: #300a40;
+  --sl-color-black: #1d0129;
+  --sl-color-accent-low: #16305e;
+  --sl-color-accent: #1a73f0;
+  --sl-color-accent-high: #a9caff;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #2a033a;
+  --sl-color-gray-1: #3a1649;
+  --sl-color-gray-2: #4b3855;
+  --sl-color-gray-3: #65526e;
+  --sl-color-gray-4: #8f7c98;
+  --sl-color-gray-5: #ddd6e3;
+  --sl-color-gray-6: #edeaf1;
+  --sl-color-gray-7: #f6f4f8;
+  --sl-color-black: #fff;
+  --sl-color-accent-low: #dfeaff;
+  --sl-color-accent: #0b5bd0;
+  --sl-color-accent-high: #0b3f8f;
+}
+
+/* the header is dark in both themes, like the one of the home page */
+.page > .header {
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #fff;
+  --sl-color-gray-2: #e6d9ec;
+  --sl-color-gray-3: #cfbdd8;
+  --sl-color-gray-5: #7d5a8c;
+  --sl-color-gray-6: #3d1450;
+  --sl-color-black: #3d1450;
+  --sl-color-text: #e6d9ec;
+  --sl-color-text-accent: #fff;
+  --sl-color-hairline: #55336a;
+  border: 0;
+  background: var(--ink);
+}
+
+.site-title {
+  font: 800 1.5rem/1 var(--display);
+}
+
+.site-title img {
+  height: 1.6rem;
+}
+
+h1,
+.sl-markdown-content :is(h2, h3) {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}

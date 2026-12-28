@@ -1,0 +1,28 @@
+---
+title: Snapping
+description: Show guide lines while a shape is dragged and let it snap to the edges and centers of the others.
+---
+
+import Example from '../../../components/Example.astro'
+
+Drag the small card along the square. It snaps to the edges and the centers of the other shapes and of the board.
+
+<Example name="snapping" height={300} />
+
+Several selected shapes and groups snap as one.
+
+`setOptions()` takes the options of a [Konva line](https://konvajs.org/api/Konva.Line.html). `setOffset()` sets how close a shape has to come:
+
+```ts
+editor.snapGrid.setOffset(10)
+```
+
+You can also turn it on from the start:
+
+```ts
+import type { Settings } from 'pikaso'
+
+const settings: Settings = {
+  snapToGrid: { stroke: '#1a73f0', strokeWidth: 1.5 }
+}
+```

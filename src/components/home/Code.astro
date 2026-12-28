@@ -1,0 +1,84 @@
+---
+import { Code } from 'astro:components'
+
+const code = `import Pikaso from 'pikaso'
+
+const editor = new Pikaso({
+  container: document.getElementById('board')
+})
+
+await editor.shapes.image.insert('/pizza.jpg')
+
+editor.shapes.text.insert({
+  text: '2 for 1 Tuesday',
+  x: 40,
+  y: 40,
+  fontSize: 64
+})
+
+editor.export.toImage()`
+---
+
+<section class="wide">
+  <div class="code">
+    <div class="words">
+      <h2>Your first editor in a few lines</h2>
+      <p>
+        This gives your users a photo and a text they can move, resize, edit and
+        undo. It works <a href="/docs/frameworks/">with any framework</a>, and
+        there is a hook for React.
+      </p>
+    </div>
+    <Code code={code} lang="ts" theme="css-variables" />
+  </div>
+</section>
+
+<style>
+  .code {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    background: #fff;
+    --astro-code-foreground: #f1e6f5;
+    --astro-code-background: var(--ink-deep);
+    --astro-code-token-constant: #f1e6f5;
+    --astro-code-token-string: #ff9a82;
+    --astro-code-token-string-expression: #ff9a82;
+    --astro-code-token-keyword: #8fb8ff;
+    --astro-code-token-function: #f1e6f5;
+    --astro-code-token-parameter: #f1e6f5;
+    --astro-code-token-punctuation: #c9b3d3;
+    --astro-code-token-comment: #a98bb6;
+    --astro-code-token-link: #ff9a82;
+  }
+
+  .words {
+    align-self: center;
+    padding: clamp(28px, 4vw, 60px);
+  }
+
+  h2 {
+    font-size: clamp(34px, 3.8vw, 54px);
+  }
+
+  p {
+    max-width: 27em;
+    margin-top: 18px;
+    color: #4b3855;
+  }
+
+  .code :global(pre) {
+    margin: 0;
+    padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 44px);
+    font: 15.5px/1.75 var(--mono);
+  }
+
+  @media (max-width: 900px) {
+    .code {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .code :global(pre) {
+      font-size: 13px;
+    }
+  }
+</style>

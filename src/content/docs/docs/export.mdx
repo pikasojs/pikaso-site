@@ -1,0 +1,68 @@
+---
+title: Export images
+description: Export the board as PNG, JPEG or WebP in any resolution, upload it, download it or put it in a PDF.
+---
+
+`toImage()` returns a data URL, which works as the `src` of an image. `toBlob()` returns a `Blob`, which is smaller and better to upload.
+
+```ts
+const url = editor.export.toImage()
+
+const blob = await editor.export.toBlob({
+  mimeType: 'image/jpeg',
+  quality: 0.9,
+  pixelRatio: 2
+})
+```
+
+| Option                      | Default         |                                                                       |
+| --------------------------- | --------------- | --------------------------------------------------------------------- |
+| `pixelRatio`                | `1`             | 2 makes the image twice as wide and twice as high as the board        |
+| `mimeType`                  | `'image/png'`   | Also `'image/jpeg'`, and `'image/webp'` where the browser can make it |
+| `quality`                   |                 | From 0 to 1, for JPEG and WebP                                        |
+| `x`, `y`, `width`, `height` | the whole board | The area to export                                                    |
+
+Handles, snap lines and the zoom are never in the image. A format that the browser doesn't know becomes a PNG, so check `blob.type` if it matters.
+
+Both fail if the image is too large. How large it can be depends on the browser.
+
+## Upload
+
+```ts
+const body = await editor.export.toBlob()
+
+await fetch('/upload', { method: 'POST', body })
+```
+
+## Download
+
+```ts
+const link = document.createElement('a')
+
+link.download = 'design.png'
+link.href = editor.export.toImage({ pixelRatio: 2 })
+link.click()
+```
+
+## PDF
+
+Pikaso doesn't make PDF files, but a library such as [jsPDF](https://github.com/parallax/jsPDF) can put the image in one:
+
+```js
+const { width, height } = editor.board.stage.size()
+
+const pdf = new jsPDF({
+  orientation: width > height ? 'landscape' : 'portrait',
+  unit: 'px',
+  format: [width, height]
+})
+
+const image = editor.export.toImage({ pixelRatio: 2 })
+
+pdf.addImage(image, 'PNG', 0, 0, width, height)
+pdf.save('design.pdf')
+```
+
+## "The canvas is tainted"
+
+An export fails with a security error if the board has an image of a domain that doesn't allow it. See [images of other domains](/docs/images/#images-of-other-domains).

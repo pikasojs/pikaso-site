@@ -1,0 +1,80 @@
+@font-face {
+  font-family: Gabarito;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(/fonts/gabarito.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: Hanken;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/hanken-grotesk.woff2) format('woff2');
+}
+
+/* the fonts of the designs, loaded only when a board draws them */
+@font-face {
+  font-family: Syne;
+  font-weight: 400 800;
+  src: url(/fonts/syne.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: League;
+  src: url(/fonts/league.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: Gilda;
+  src: url(/fonts/gilda.woff2) format('woff2');
+}
+
+:root {
+  --ink: #2a033a;
+  --ink-deep: #1d0129;
+  --ink-raised: #4a1560;
+  --ink-text: #e6d9ec;
+  --ink-line: #55336a;
+  --muted: #65526e;
+  --blue: #1a73f0;
+  --blue-on-ink: #6ea8ff;
+  --coral: #ff6545;
+  --coral-light: #ff8167;
+  --desk: #edeaf1;
+  --desk-dots: radial-gradient(#cdc5d5 1.1px, transparent 1.3px) 0 0 / 24px 24px;
+  --line: #ddd6e3;
+  --display: Gabarito, ui-rounded, 'Arial Rounded MT Bold', sans-serif;
+  --text: Hanken, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* a board, on the home page and in the docs */
+[data-board] {
+  position: relative;
+  width: 100%;
+  background: #fff;
+}
+
+[data-board] > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+[data-board][data-ready] > img {
+  visibility: hidden;
+}
+
+[data-board][data-asleep]::after {
+  content: 'Tap to edit';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: #1d0129d9;
+  color: #fff;
+  font: 600 13px/1 var(--text);
+  pointer-events: none;
+}

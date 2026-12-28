@@ -1,0 +1,37 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro'
+
+import { site } from '../site'
+
+const { entry, id } = Astro.locals.starlightRoute
+const { title, description } = entry.data
+const url = new URL(Astro.url.pathname, site.url).href
+const name = id === 'docs' ? 'index' : id.replace('docs/', '')
+const image = `${site.url}/og/docs/${name}.jpg`
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  url,
+  image,
+  isPartOf: { '@id': `${site.url}/#website` },
+  about: { '@id': `${site.url}/#software` }
+}
+---
+
+<Default />
+{id !== '404' && (
+  <>
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="alternate" type="text/markdown" href={`/docs/${name}.md`} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </>
+)}

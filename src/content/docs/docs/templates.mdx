@@ -1,0 +1,43 @@
+---
+title: Templates
+description: Make one design, give its texts and photos an id, and fill it with data to make as many images as you need.
+---
+
+import Example from '../../../components/Example.astro'
+
+A template is a design whose texts and photos have an `id`. `fillTemplate()` puts your data in them.
+
+<Example name="template" />
+
+A text with [`maxFontSize`](/docs/text/#fit-a-text-into-its-box) shrinks to fit its box. A new photo fills the frame of the old one.
+
+It waits for the images and the fonts, and is one step of the history. It rejects and changes nothing if:
+
+- an `id` doesn't exist or is used twice
+- an image or a font can't be loaded
+- a text doesn't fit its box, even with its smallest font size
+
+## Many images from one design
+
+```ts
+const rows = [
+  { city: 'Lisbon', date: 'Fri 12 June' },
+  { city: 'Oslo', date: 'Fri 26 June' }
+]
+
+await editor.load(json)
+
+for (const row of rows) {
+  await editor.fillTemplate(row)
+
+  const blob = await editor.export.toBlob({ mimeType: 'image/jpeg' })
+
+  console.log(row.city, blob.size)
+}
+```
+
+The same code runs [in Node](/docs/node/).
+
+:::caution[Data from users]
+If the values come from users, check the image URLs before you pass them on.
+:::

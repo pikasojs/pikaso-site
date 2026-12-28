@@ -1,0 +1,373 @@
+---
+import { designs } from '../../designs'
+
+const [first] = designs
+const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
+---
+
+<section
+  class="wide"
+  id="editor"
+  aria-label="A small design editor built with Pikaso"
+>
+  <div class="editor" data-panels>
+    <div class="bar">
+      <b>Your app</b>
+      <button data-do="undo" disabled>
+        Undo
+      </button>
+      <button data-do="redo" disabled>
+        Redo
+      </button>
+      <button class="save" data-do="save">
+        Save PNG
+      </button>
+    </div>
+
+    <div class="designs">
+      {designs.map(({ id, name }) => (
+        <button
+          data-do="open"
+          data-design={id}
+          aria-pressed={id === first.id ? 'true' : 'false'}
+        >
+          <img
+            src={`/designs/${id}-small.webp`}
+            alt=""
+            width="240"
+            height="300"
+          />
+          {name}
+        </button>
+      ))}
+    </div>
+
+    <div class="floor">
+      <div class="stage" data-board>
+        <img
+          src={`/designs/${first.id}.webp`}
+          alt="A poster for a pizza night, open in the editor"
+          width="960"
+          height="1200"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <aside>
+      <h2>Layers</h2>
+      <ul data-layers>
+        {layers.map(name => (
+          <li>
+            <button>{name}</button>
+          </li>
+        ))}
+      </ul>
+
+      <h2 data-chosen>Settings</h2>
+      <p data-for="none">Click anything on the design to change it.</p>
+      <div class="set" data-for="text" hidden>
+        <button data-do="bold">Bold</button>
+        <button data-do="italic">Italic</button>
+        <button data-do="underline">Underline</button>
+      </div>
+      <div class="set" data-for="image" hidden>
+        <button data-do="crop">Crop</button>
+        <button data-do="gray">Black and white</button>
+        <button data-do="flip">Flip</button>
+      </div>
+      <div class="set" data-for="color" data-colors hidden></div>
+      <div class="set" data-for="any" hidden>
+        <button data-do="duplicate">Duplicate</button>
+        <button data-do="front">To front</button>
+        <button data-do="delete">Delete</button>
+      </div>
+    </aside>
+
+    <div class="cursor" data-cursor aria-hidden="true" hidden>
+      <svg width="24" height="26" viewBox="0 0 24 26">
+        <path
+          d="M2 2l19 9-8.500 2.500L8 22z"
+          fill="#1a73f0"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="under">
+    <span>
+      This is a live editor. The panels are plain HTML, the design is Pikaso.
+    </span>
+    <button data-demo hidden>
+      Stop the demo
+    </button>
+  </div>
+</section>
+
+<style>
+  .editor {
+    position: relative;
+    display: grid;
+    grid-template: 56px 1fr / 148px minmax(0, 1fr) 272px;
+    margin-top: -400px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 30px 80px -20px #1d012966,
+      0 0 0 1px #2a033a14;
+  }
+
+  /* some of the buttons are made by the script */
+  .editor :global(button) {
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .editor :global(button:hover) {
+    background: var(--desk);
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 12px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar b {
+    margin-right: auto;
+    font: 800 18px/1 var(--display);
+  }
+
+  .bar .save {
+    margin-left: 8px;
+    padding: 11px 16px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .bar .save:hover {
+    background: var(--ink-raised);
+  }
+
+  .designs {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 14px;
+    border-right: 1px solid var(--line);
+  }
+
+  .designs button {
+    padding: 5px;
+    text-align: left;
+    font-size: 13.5px;
+  }
+
+  .designs img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 7px;
+  }
+
+  .designs button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .floor {
+    display: grid;
+    place-items: center;
+    padding: 26px;
+    overflow: hidden;
+    background: var(--desk) var(--desk-dots);
+  }
+
+  .stage {
+    max-width: 480px;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 10px 40px -10px #2a033a55;
+  }
+
+  aside {
+    padding: 18px 16px;
+    border-left: 1px solid var(--line);
+    font-size: 15px;
+  }
+
+  aside h2 {
+    margin: 0 0 10px 4px;
+    font: 700 15px/1.2 var(--text);
+    letter-spacing: 0;
+  }
+
+  aside h2:not(:first-child) {
+    margin-top: 24px;
+  }
+
+  aside p {
+    padding: 0 4px;
+    color: var(--muted);
+  }
+
+  ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul :global(button) {
+    width: 100%;
+    text-align: left;
+    font-weight: 500;
+  }
+
+  ul :global(button[aria-pressed='true']) {
+    background: #dfeaff;
+    color: #0b4fb8;
+    font-weight: 700;
+  }
+
+  .set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .set + .set {
+    margin-top: 10px;
+  }
+
+  .set :global(button) {
+    background: var(--desk);
+  }
+
+  .set :global(button:hover) {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .set :global(.dot),
+  .set :global(.dot:hover) {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: inset 0 0 0 1px #0002;
+  }
+
+  .set :global(.dot:hover) {
+    scale: 1.12;
+  }
+
+  .cursor {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .cursor svg {
+    display: block;
+    transform-origin: 0 0;
+    transition: scale 0.12s;
+  }
+
+  .cursor[data-pressed] svg {
+    scale: 0.84;
+  }
+
+  .cursor span {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    padding: 7px 10px;
+    border-radius: 4px 12px 12px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 18px 4px 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .under button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .editor {
+      grid-template: auto / minmax(0, 1fr);
+    }
+
+    .bar {
+      height: 54px;
+    }
+
+    .designs {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 10px;
+      border: 0;
+    }
+
+    .designs button {
+      font-size: 13px;
+    }
+
+    .floor {
+      padding: 14px;
+    }
+
+    aside {
+      border: 0;
+    }
+
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { whenNear } from '../../scripts/board'
+
+  const root = document.querySelector<HTMLElement>('#editor')!
+
+  whenNear(root, async () => {
+    const { startEditor } = await import('../../scripts/editor')
+
+    startEditor(root)
+  })
+</script>

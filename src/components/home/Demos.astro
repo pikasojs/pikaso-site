@@ -1,0 +1,229 @@
+---
+const features = [
+  ['Resize and rotate', '/docs/selection/'],
+  ['Undo and redo', '/docs/undo/'],
+  ['Layers', '/docs/layers/'],
+  ['Groups', '/docs/groups/'],
+  ['Snap lines', '/docs/snapping/'],
+  ['Round crops', '/docs/images/'],
+  ['Labels', '/docs/text/'],
+  ['Arrows and lines', '/docs/shapes/'],
+  ['Freehand drawing', '/docs/drawing/'],
+  ['SVG shapes', '/docs/shapes/'],
+  ['Filters', '/docs/filters/'],
+  ['Zoom and pan', '/docs/zoom/'],
+  ['Keyboard shortcuts', '/docs/selection/'],
+  ['Save as JSON', '/docs/json/'],
+  ['Export as PNG or JPEG', '/docs/export/'],
+  ['Rendering in Node', '/docs/node/']
+]
+---
+
+<section class="desk wide">
+  <article class="crop" data-demo="crop">
+    <div class="sheet">
+      <span>Surf photo</span>
+      <div data-board style="aspect-ratio: 800 / 533"></div>
+    </div>
+    <div class="buttons">
+      <button data-do="crop">Crop</button>
+      <button data-do="gray">Black and white</button>
+      <button data-do="flip">Flip</button>
+      <button data-do="undo">Undo</button>
+    </div>
+    <h2>Crop today, change it next month</h2>
+    <p>
+      Pikaso keeps the whole photo with the design. Open it again later and the
+      hidden part is still there, so nobody has to find the original.
+    </p>
+  </article>
+
+  <article class="text" data-demo="text">
+    <div class="sheet">
+      <span>Menu</span>
+      <div
+        data-board
+        style="aspect-ratio: 560 / 520; background: #f6ead6"
+      ></div>
+    </div>
+    <div class="buttons">
+      <button data-do="bold">Bold</button>
+      <button data-do="italic">Italic</button>
+      <button data-do="underline">Underline</button>
+      <button data-do="undo">Undo</button>
+    </div>
+    <h2>Type right on the design</h2>
+    <p>
+      Double-click a text to edit it in its place. Select a few letters to give
+      only those another style.
+    </p>
+  </article>
+
+  <article class="block" data-demo="block">
+    <div class="sheet">
+      <span>Menu items</span>
+      <div
+        data-board
+        style="aspect-ratio: 680 / 470; background: #0f7a4f"
+      ></div>
+    </div>
+    <h2>Blocks that stay together</h2>
+    <p>
+      Drag a card and it snaps into line with the one beside it. Double-click it
+      to change only the price.
+    </p>
+  </article>
+
+  <div class="more">
+    <h2>All of this is already done</h2>
+    <ul>
+      {features.map(([name, href]) => (
+        <li>
+          <a href={href}>{name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .desk {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 96px 40px;
+    padding: 130px 0;
+  }
+
+  article {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  article h2 {
+    margin-top: 8px;
+    font-size: clamp(30px, 3.2vw, 46px);
+  }
+
+  p {
+    max-width: 31em;
+    color: #4b3855;
+  }
+
+  .crop {
+    grid-column: 1 / 8;
+  }
+
+  .text {
+    grid-column: 8 / 13;
+  }
+
+  .block {
+    grid-column: 1 / 7;
+  }
+
+  .more {
+    grid-column: 7 / 13;
+    align-self: center;
+  }
+
+  .sheet {
+    position: relative;
+  }
+
+  .sheet > span {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    padding-bottom: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid transparent;
+    pointer-events: none;
+  }
+
+  .sheet:hover::after {
+    border-color: var(--blue);
+  }
+
+  .sheet:hover > span {
+    color: #0b5bd0;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  button {
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  button:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  ul {
+    columns: 2;
+    column-gap: 32px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    font: 700 clamp(19px, 1.75vw, 25px) / 1.2 var(--display);
+  }
+
+  li {
+    break-inside: avoid;
+    border-top: 1.5px solid #cfc6d6;
+  }
+
+  li a {
+    display: block;
+    padding: 9px 0;
+    text-decoration: none;
+  }
+
+  li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  @media (max-width: 900px) {
+    .desk {
+      display: flex;
+      flex-direction: column;
+      gap: 76px;
+      padding: 90px 0;
+    }
+  }
+</style>
+
+<script>
+  import { whenNear } from '../../scripts/board'
+
+  document
+    .querySelectorAll<HTMLElement>('article[data-demo]')
+    .forEach(article =>
+      whenNear(article, async () => {
+        const { startDemo } = await import('../../scripts/demos')
+
+        startDemo(article)
+      })
+    )
+</script>

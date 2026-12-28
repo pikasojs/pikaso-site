@@ -1,0 +1,26 @@
+{
+  "name": "Pikaso API",
+  "entryPoints": ["node_modules/pikaso/esm/index.all.d.ts"],
+  "tsconfig": "typedoc.tsconfig.json",
+  "out": "public/api",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "excludeExternals": false,
+  "externalPattern": [
+    "**/node_modules/konva/**",
+    "**/node_modules/typescript/**"
+  ],
+  "disableSources": true,
+  "hideGenerator": true,
+  "hostedBaseUrl": "https://pikaso.app/api/",
+  "favicon": "public/favicon.svg",
+  "customCss": "src/styles/api.css",
+  "navigationLinks": {
+    "Home": "/",
+    "Docs": "/docs/",
+    "GitHub": "https://github.com/pikasojs/pikaso"
+  },
+  "validation": { "notExported": false, "invalidLink": false }
+}

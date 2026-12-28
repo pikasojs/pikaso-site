@@ -1,0 +1,34 @@
+---
+title: Introduction
+description: Pikaso is a TypeScript library that puts a design editor in your app. See what it does, what it leaves to you, and where to start.
+---
+
+import Example from '../../../components/Example.astro'
+
+Pikaso puts a design editor in your app. Your users get a board where they can move, resize, rotate, crop and edit things. You get a small API to add those things, save them and turn them into images.
+
+This is a real board. Drag the pizza, or double-click the title and type.
+
+<Example name="quick-start" height={440} />
+
+## What Pikaso does
+
+- **Things on the board**: [shapes](/docs/shapes/), [text and labels](/docs/text/), [images](/docs/images/), [freehand drawing](/docs/drawing/) and [groups](/docs/groups/).
+- **Editing**: [selection and keyboard](/docs/selection/), [layers](/docs/layers/), [snapping](/docs/snapping/), [rotate and flip](/docs/rotation/), [zoom](/docs/zoom/), and [undo](/docs/undo/) for all of it.
+- **Results**: [save and load as JSON](/docs/json/), [fill templates with data](/docs/templates/), and [export images](/docs/export/), in the browser or [in Node](/docs/node/).
+
+## What it leaves to you
+
+Pikaso draws the board and nothing around it. The toolbar, the panels and the buttons are yours, in your own framework and your own style. They call the editor and listen to its [events](/docs/events/).
+
+## Pikaso and Konva
+
+Pikaso is built on [Konva](https://konvajs.org), a library for drawing on a canvas. Konva gives you shapes, dragging and handles. Pikaso adds what an editor needs on top: undo, text editing, cropping, groups, snapping, templates, and saving and loading.
+
+You can always reach the Konva object of a shape with `shape.node`, so nothing that Konva can do is out of reach.
+
+## Where to start
+
+1. [Install Pikaso](/docs/installation/)
+2. [Make your first editor](/docs/quick-start/)
+3. Coming from version 3? Read [what changed in version 4](/docs/upgrade/).

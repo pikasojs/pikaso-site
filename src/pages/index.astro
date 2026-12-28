@@ -1,0 +1,59 @@
+---
+import Code from '../components/home/Code.astro'
+import Demos from '../components/home/Demos.astro'
+import Editor from '../components/home/Editor.astro'
+import Footer from '../components/home/Footer.astro'
+import Header from '../components/home/Header.astro'
+import Tour from '../components/home/Tour.astro'
+import Page from '../layouts/Page.astro'
+import { oldRoutes } from '../redirects'
+import { site } from '../site'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.description
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${site.url}/#software`,
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.description,
+      image: `${site.url}/og/index.jpg`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      license: 'https://opensource.org/license/mit',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      sameAs: [site.github, site.npm]
+    }
+  ]
+}
+---
+
+<Page title={site.title} description={site.description} jsonLd={jsonLd}>
+  <script slot="head" is:inline define:vars={{ oldRoutes }}>
+    // the previous site had all its pages behind a hash
+    const hash = location.hash.slice(1)
+    const route = Object.keys(oldRoutes).find(
+      path => hash === path || hash.startsWith(`${path}/`)
+    )
+
+    if (route) {
+      location.replace(oldRoutes[route])
+    }
+  </script>
+  <Header />
+  <main>
+    <Editor />
+    <Tour />
+    <Demos />
+    <Code />
+  </main>
+  <Footer />
+</Page>

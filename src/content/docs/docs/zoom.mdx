@@ -1,0 +1,42 @@
+---
+title: Zoom and pan
+description: Zoom to a scale, around the pointer or to the selection, and move the view.
+---
+
+import Example from '../../../components/Example.astro'
+
+<Example name="zoom" />
+
+|                      |                                                        |
+| -------------------- | ------------------------------------------------------ |
+| `zoom.to(scale)`     | Zooms to a scale. 1 is the normal size                 |
+| `zoom.by(ratio)`     | Zooms in or out from where it is now                   |
+| `zoom.pan({ x, y })` | Moves the view                                         |
+| `zoom.fit(shapes)`   | Shows these shapes as large as possible, or all shapes |
+| `zoom.reset()`       | Goes back to the normal view                           |
+
+The zoom only changes the view. It isn't part of the history, the exported image or the JSON. It pauses while the board is being cropped.
+
+## Zoom with the mouse wheel
+
+`to()` and `by()` take a point that stays in its place:
+
+```ts
+const { stage } = editor.board
+
+stage.on('wheel', ({ evt }) => {
+  evt.preventDefault()
+
+  editor.zoom.by(evt.deltaY > 0 ? 0.9 : 1.1, stage.getPointerPosition())
+})
+```
+
+This listener belongs to the stage, so add it again after `load()` and `reset()`, which make a new one.
+
+## Show the scale
+
+```ts
+editor.on('board:zoom', ({ data }) => {
+  console.log(`${Math.round(data.scale * 100)}%`)
+})
+```

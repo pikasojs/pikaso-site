@@ -1,0 +1,40 @@
+---
+title: Drawing
+description: Let people draw freehand, or draw rectangles, circles, lines and arrows with the mouse or a finger.
+---
+
+import Example from '../../../components/Example.astro'
+
+Every shape can also be drawn by the user. Call `draw()` in place of `insert()`, with the same options but without a place and a size.
+
+The pencil is on. Draw on this board, or pick another tool.
+
+<Example name="drawing" />
+
+Drawing stays on after a shape is done, so the user can draw another one. Escape stops it, or your code does:
+
+```ts
+editor.board.setActiveDrawing(null)
+```
+
+Hold Shift to draw a square with `rect`, or a circle with `ellipse`.
+
+## Show which tool is on
+
+```ts
+editor.on('board:change-active-drawing', ({ data }) => {
+  console.log(data.type) // 'Pencil', 'Rect', … or null
+})
+```
+
+## Select a shape once it is drawn
+
+```ts
+import type { Settings } from 'pikaso'
+
+const settings: Settings = {
+  drawing: { autoSelect: true }
+}
+```
+
+While drawing is on, a click on another shape stops it and selects that shape.

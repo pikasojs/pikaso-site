@@ -1,0 +1,33 @@
+---
+title: Rotate and flip
+description: Rotate or straighten the whole board, and flip shapes or everything on the board.
+---
+
+import Example from '../../../components/Example.astro'
+
+<Example name="rotation" />
+
+## The whole board
+
+`transform()` turns the board with everything on it, and changes its size so nothing is cut off. The angle is the new angle of the board.
+
+`straighten()` turns the photo and the shapes inside the board, which keeps its size. Use it for a photo that isn't level.
+
+## One shape
+
+```ts
+shape.rotate(45)
+```
+
+This turns the shape around its center, to this angle.
+
+## Flip
+
+```ts
+shape.flipX()
+shape.flipY()
+
+editor.flip.horizontal(editor.selection.list)
+```
+
+Without shapes, `editor.flip.horizontal()` and `editor.flip.vertical()` flip everything on the board.

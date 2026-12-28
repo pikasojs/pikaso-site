@@ -1,0 +1,30 @@
+---
+title: Layers
+description: Bring shapes to the front or send them to the back, and build a list of layers.
+---
+
+import Example from '../../../components/Example.astro'
+
+A shape that is inserted later lies on top.
+
+<Example name="layers" height={290} />
+
+One shape has the same four methods: `shape.bringToFront()`, `shape.sendToBack()`, `shape.bringForward()` and `shape.sendBackward()`.
+
+Several shapes keep their order among each other. A shape in a group moves inside its group. The background always stays at the back.
+
+## Build a list of layers
+
+```ts
+const getLayers = () =>
+  [...editor.board.activeShapes]
+    .filter(shape => !shape.hasGroup())
+    .sort((one, other) => other.node.zIndex() - one.node.zIndex())
+    .map(shape => shape.node.id() || shape.type)
+
+editor.on(['history:create', 'history:undo', 'history:redo'], () => {
+  console.log(getLayers())
+})
+```
+
+The top layer comes first. Every change is a step of the history, so these three events are enough to keep the list up to date.

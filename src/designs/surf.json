@@ -1,0 +1,154 @@
+{
+  "version": 4,
+  "images": [],
+  "stage": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Stage"
+  },
+  "layer": {
+    "attrs": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 600
+    },
+    "filters": [],
+    "className": "Layer"
+  },
+  "background": {
+    "image": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Image",
+      "zIndex": 0
+    },
+    "overlay": {
+      "attrs": {
+        "x": 0,
+        "y": 0
+      },
+      "filters": [],
+      "className": "Rect",
+      "zIndex": 1
+    }
+  },
+  "shapes": [
+    {
+      "type": "image",
+      "filters": [],
+      "className": "Image",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 600,
+        "id": "Photo",
+        "cropX": 229,
+        "cropWidth": 546,
+        "cropHeight": 682,
+        "url": "/images/surf.webp",
+        "rotation": 0
+      },
+      "zIndex": 2
+    },
+    {
+      "type": "rect",
+      "filters": [],
+      "className": "Rect",
+      "attrs": {
+        "x": 0,
+        "y": 270,
+        "width": 480,
+        "height": 330,
+        "id": "Shade",
+        "fillLinearGradientEndPointY": 330,
+        "fillLinearGradientColorStops": [
+          0,
+          "rgba(6,34,44,0)",
+          0.55,
+          "rgba(6,34,44,.82)"
+        ]
+      },
+      "zIndex": 3
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 28,
+        "y": 370,
+        "id": "Title",
+        "text": "Learn to surf in a weekend",
+        "width": 424,
+        "fontFamily": "Syne",
+        "fontStyle": "800",
+        "fontSize": 52,
+        "lineHeight": 0.98,
+        "letterSpacing": -1.5,
+        "fill": "#ffffff"
+      },
+      "zIndex": 4
+    },
+    {
+      "type": "text",
+      "filters": [],
+      "className": "Text",
+      "attrs": {
+        "x": 30,
+        "y": 546,
+        "id": "When",
+        "text": "4 and 5 July, North Beach",
+        "fontFamily": "Syne",
+        "fontStyle": "700",
+        "fontSize": 23,
+        "fill": "#ffffff"
+      },
+      "zIndex": 5
+    },
+    {
+      "type": "label",
+      "filters": [],
+      "className": "Label",
+      "attrs": {
+        "x": 28,
+        "y": 28,
+        "width": 234.8609161376953,
+        "height": 53,
+        "id": "Price"
+      },
+      "children": [
+        {
+          "attrs": {
+            "fill": "#ffe45c",
+            "cornerRadius": 30,
+            "width": 234.8609161376953,
+            "height": 53
+          },
+          "className": "Tag"
+        },
+        {
+          "attrs": {
+            "text": "€120 with board",
+            "fontFamily": "Syne",
+            "fontStyle": "700",
+            "fontSize": 23,
+            "padding": 15,
+            "fill": "#0b3a4a"
+          },
+          "className": "Text"
+        }
+      ],
+      "zIndex": 6
+    }
+  ]
+}

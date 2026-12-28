@@ -1,0 +1,53 @@
+---
+title: Installation
+description: Install Pikaso and Konva with npm, yarn or pnpm, or load one file from a script tag.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components'
+
+Pikaso needs [Konva](https://konvajs.org) next to it, so install both.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="npm">
+
+```sh
+npm install pikaso konva
+```
+
+  </TabItem>
+  <TabItem label="yarn">
+
+```sh
+yarn add pikaso konva
+```
+
+  </TabItem>
+  <TabItem label="pnpm">
+
+```sh
+pnpm add pikaso konva
+```
+
+  </TabItem>
+</Tabs>
+
+The types are part of the package.
+
+## With a script tag
+
+This file has Konva inside, so it is the only one you need. The class is `Pikaso.Pikaso`.
+
+```html
+<div id="board" style="width: 800px; height: 500px"></div>
+
+<script src="https://unpkg.com/pikaso@4/umd/pikaso.min.js"></script>
+<script>
+  const editor = new Pikaso.Pikaso({
+    container: document.getElementById('board')
+  })
+</script>
+```
+
+## In Node
+
+To draw on a server, also install `canvas`. See [Node](/docs/node/).

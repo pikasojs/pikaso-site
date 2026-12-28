@@ -1,0 +1,109 @@
+---
+title: Text and labels
+description: Add text that people can edit on the board, style a part of it, fit it into a box, and use web fonts.
+---
+
+import Example from '../../../components/Example.astro'
+
+A `text` is only letters. A `label` is a text with a box behind it, which grows with the text.
+
+<Example name="text" />
+
+## Editing
+
+A double click or a double tap edits a text in its place. A click outside saves it as one step of the history. Escape brings back the old text. If someone removes all of the letters, the text is deleted.
+
+| Keys                |                            |
+| ------------------- | -------------------------- |
+| Cmd+B, Cmd+I, Cmd+U | Bold, italic, underline    |
+| Cmd+Shift+X         | Strikethrough              |
+| Cmd+Z, Cmd+Shift+Z  | Undo and redo while typing |
+
+On Windows and Linux it is Ctrl in place of Cmd.
+
+You can also start and stop it from your code:
+
+```ts
+label.startEditing()
+label.stopEditing()
+```
+
+If your app has its own text editor, turn this one off with `text: { editable: false }` in the [settings](/docs/settings/).
+
+## Style a part of a text
+
+`toggleStyle()` knows `bold`, `italic`, `underline` and `strikethrough`. `updateStyle()` also sets a color. Both take the part to change, counted in letters. Without it, they change the whole text.
+
+```ts
+text.toggleStyle('bold', { start: 0, end: 10 })
+text.updateStyle({ fill: '#ff6545' }, { start: 11, end: 17 })
+```
+
+A text can also start with styled parts:
+
+```ts
+editor.shapes.text.insert({
+  text: 'Open house Sunday',
+  fontSize: 40,
+  styles: [{ start: 0, end: 10, fontStyle: 'bold' }]
+})
+```
+
+### Your own style buttons
+
+While a text is edited, both methods change the selected letters. The event `text:select` tells you which styles those letters have. Keep the button from taking the focus, or the edit ends.
+
+```ts
+const button = document.getElementById('bold') as HTMLButtonElement
+
+button.addEventListener('mousedown', event => event.preventDefault())
+button.addEventListener('click', () => text.toggleStyle('bold'))
+
+editor.on('text:select', ({ data }) => {
+  button.classList.toggle('active', data.style.bold)
+})
+```
+
+## Change a text from your code
+
+```ts
+text.update({ text: 'Sold', fontSize: 80 })
+
+label.updateText({ text: 'Sold' })
+label.updateTag({ fill: '#ff6545' })
+```
+
+A new text drops the styles of the old one's parts, unless you pass new `styles`.
+
+## Resizing
+
+The handles on the sides change the width, so the text wraps. The corners change the font size. To stretch a text like a picture, turn that off:
+
+```ts
+text.config.keepScale = false
+editor.selection.reselect()
+```
+
+## Fit a text into its box
+
+With `maxFontSize`, the text gets the largest size that fits its `width` and `height`. It follows every change, and never breaks a word.
+
+<Example name="fit-text" height={260} />
+
+A text with only a `width` stays on its own lines. If you leave out `minFontSize`, it is half of `maxFontSize`. The `text` of a label has the same options.
+
+## Web fonts
+
+Use the `font-family` of your CSS as `fontFamily`:
+
+```css
+@font-face {
+  font-family: Gabarito;
+  font-weight: 400 900;
+  src: url(/fonts/gabarito.woff2) format('woff2');
+}
+```
+
+A text can be inserted before its font has arrived. Pikaso measures and draws it again once the font is there. The page only has to know the font before the text is inserted, from its CSS or with `document.fonts.add()`.
+
+Bold and italic parts need the bold and the italic of the font.

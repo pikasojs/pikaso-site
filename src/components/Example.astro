@@ -1,0 +1,81 @@
+---
+import { Code } from '@astrojs/starlight/components'
+
+import { readExample } from '../examples'
+
+interface Props {
+  name: string
+  height?: number
+}
+
+const width = 720
+const { name, height = 320 } = Astro.props
+const { code, actions } = readExample(name)
+---
+
+<div
+  class="example not-content"
+  data-example={name}
+  data-width={width}
+  data-height={height}
+>
+  <div data-board style={`aspect-ratio: ${width} / ${height}`}></div>
+  {actions.length > 0 && (
+    <div class="actions">
+      <span>Run on this board:</span>
+      {actions.map((action, index) => (
+        <button data-action={index} disabled>
+          {action}
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+<Code code={code} lang="ts" />
+
+<style>
+  .example {
+    margin-top: 1.5rem;
+    box-shadow: 0 0 0 1px var(--sl-color-gray-5);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 10px;
+    border-top: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+    font-size: 14px;
+  }
+
+  .actions span {
+    margin: 0 4px;
+    color: var(--sl-color-gray-2);
+  }
+
+  button {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font: 500 13px/1.2 var(--mono);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+
+  button:disabled {
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import '../scripts/examples'
+</script>

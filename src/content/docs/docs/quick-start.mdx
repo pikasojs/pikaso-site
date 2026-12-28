@@ -1,0 +1,60 @@
+---
+title: Quick start
+description: Make a board, put a photo and a text on it, save it as JSON and export it as an image.
+---
+
+import Example from '../../../components/Example.astro'
+
+## 1. Give it a place
+
+The board takes the size of its container, so the container needs a width and a height.
+
+```html
+<div id="board" style="width: 720px; height: 440px"></div>
+```
+
+## 2. Create the editor
+
+```ts
+import Pikaso from 'pikaso'
+
+const editor = new Pikaso({
+  container: document.getElementById('board') as HTMLDivElement
+})
+```
+
+## 3. Put something on it
+
+<Example name="quick-start" height={440} />
+
+Each `insert()` returns the new shape. Images have to load first, so theirs returns a promise.
+
+## 4. Save it
+
+```ts
+const json = editor.export.toJson()
+
+localStorage.setItem('design', JSON.stringify(json))
+```
+
+And open it again later:
+
+```ts
+await editor.load(localStorage.getItem('design') ?? '')
+```
+
+## 5. Export it
+
+```ts
+const image = editor.export.toImage({ pixelRatio: 2 })
+```
+
+## 6. Clean up
+
+When the editor leaves the page, destroy it. That removes the canvas and all of its listeners.
+
+```ts
+editor.destroy()
+```
+
+Next: put it in [your framework](/docs/frameworks/), or see the [settings](/docs/settings/).
