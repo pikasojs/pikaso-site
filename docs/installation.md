@@ -29,7 +29,7 @@ The types are part of the package, and there is no CSS to load.
 Give the board a container with a size, and put something on it:
 
 ```html
-
+<div id="board" style="width: 720px; height: 440px"></div>
 ```
 
 ```ts
@@ -53,6 +53,7 @@ You should see a circle that you can drag. If you don't:
 This file has Konva inside, so it is the only one you need. `Pikaso` is a global variable then.
 
 ```html
+<div id="board" style="width: 800px; height: 500px"></div>
 
 <script src="https://unpkg.com/pikaso@4/umd/pikaso.min.js"></script>
 <script>

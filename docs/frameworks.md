@@ -22,7 +22,7 @@ export function Board() {
 
   return (
     <>
-      
+      <div ref={ref} style={{ width: 720, height: 440 }} />
       <button onClick={addCircle}>Add a circle</button>
     </>
   )
@@ -54,7 +54,7 @@ onBeforeUnmount(() => editor.value?.destroy())
 </script>
 
 <template>
-  
+  <div ref="container" style="width: 720px; height: 440px" />
 </template>
 ```
 
@@ -82,6 +82,7 @@ Keep the editor in a `shallowRef`, not in a `ref`. A `ref` wraps everything insi
   })
 </script>
 
+<div bind:this={container} style="width: 720px; height: 440px"></div>
 ```
 
 ## Apps that render on the server

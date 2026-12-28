@@ -65,6 +65,8 @@ design.images = await Promise.all(
 )
 ```
 
+Without a server, keep the files in IndexedDB. An entry of `images` can be any text, such as your own `photo:12`. [`resolveImage`](#change-the-urls-while-loading) gets it when you load the design, and returns a URL for the file.
+
 ### Change the URLs while loading
 
 `resolveImage` gets each URL before it is requested, and returns the one to load. Use it for signed URLs, or when your files have moved. The design keeps the old URL.

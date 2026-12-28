@@ -77,21 +77,23 @@ If the board is rotated, `fixed` is ignored and the user moves the frame.
 
 ### All options
 
-| Option                  | Default                              |                                                                                 |
-| ----------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| `aspectRatio`           | `1`                                  | The width of the frame divided by its height                                    |
-| `keepRatio`             | `true`                               | Whether the frame keeps this ratio. A round frame always does                   |
-| `width`, `height`       |                                      | The size of the frame at the start                                              |
-| `marginRatio`           | `1.1`                                | Without a size, the frame is as wide as the board divided by this               |
-| `x`, `y`                | the center                           | The place of the frame. For a round one, the place of its center                |
-| `minWidth`, `minHeight` | `100`                                | The smallest size that the user can give the frame                              |
-| `fixed`                 | `false`                              | The frame stands still, and the user moves the photo                            |
-| `circular`              | `false`                              | A round frame                                                                   |
-| `radius`                |                                      | The size of a round frame at the start, in place of `width` and `height`        |
-| `overlay`               | `{ color: '#262626', opacity: 0.5 }` | The shade outside of the frame                                                  |
-| `guides`                | 3 lines each way                     | The lines in the frame: `show`, `count`, `color`, `width` and `dash`            |
-| `circle`                |                                      | The line of a round frame: `borderStroke`, `borderStrokeWidth` and `borderDash` |
-| `transformer`           |                                      | The line and the handles, with the options of Konva's `Transformer`             |
+| Option                  | Default                              |                                                                                                 |
+| ----------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `aspectRatio`           | `1`                                  | The width of the frame divided by its height                                                    |
+| `keepRatio`             | `true`                               | Whether the frame keeps this ratio. A round frame always does                                   |
+| `width`, `height`       |                                      | The size of the frame at the start                                                              |
+| `marginRatio`           | `1.1`                                | Without a size, the frame is as wide as the board divided by this, or smaller if it is too high |
+| `x`, `y`                | the center                           | The place of the frame. For a round one, the place of its center                                |
+| `minWidth`, `minHeight` | `100`                                | The smallest size that the user can give the frame                                              |
+| `fixed`                 | `false`                              | The frame stands still, and the user moves the photo                                            |
+| `circular`              | `false`                              | A round frame                                                                                   |
+| `radius`                |                                      | The size of a round frame at the start, in place of `width` and `height`                        |
+| `overlay`               | `{ color: '#262626', opacity: 0.5 }` | The shade outside of the frame                                                                  |
+| `guides`                | 3 lines each way                     | The lines in the frame: `show`, `count`, `color`, `width` and `dash`                            |
+| `circle`                |                                      | The line of a round frame: `borderStroke`, `borderStrokeWidth` and `borderDash`                 |
+| `transformer`           |                                      | The line and the handles, with the options of Konva's `Transformer`                             |
+
+The sizes are pixels of the board. On a photo of 4000 pixels that is shown 800 pixels wide, an `anchorSize` of 14 looks like 3, so multiply it by 5.
 
 `count: 2` divides the frame into thirds. A round frame always has two lines, through its center.
 

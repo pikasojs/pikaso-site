@@ -34,7 +34,7 @@ editor.board.background.image.addFilter({
 ```
 
 - **Several filters** work together, in the order in which you add them. Pass a list to add them as one step of the history.
-- **The same filter again** replaces its options, it doesn't add up.
+- **The same filter again** replaces its options, it doesn't add up. A [CSS filter](#css-filters) with another value is a new filter.
 - **`shape.filters`** is the list of what is on a shape, so this removes all of them:
 
 ```ts
@@ -97,6 +97,16 @@ These are faster, except in Safari. They are written like the `filter` of CSS:
 ```ts
 shape.addFilter({ css: 'blur(20px)' })
 shape.removeFilter({ css: 'blur(20px)' })
+```
+
+To change the value, remove the old filter first. Otherwise both are on the shape:
+
+```ts
+const change = (previous: number, next: number) =>
+  editor.history.create(shape.node, () => {
+    shape.removeFilter({ css: `sepia(${previous})` })
+    shape.addFilter({ css: `sepia(${next})` })
+  })
 ```
 
 `blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` work everywhere. Other CSS filters, such as `hue-rotate`, don't work in Safari and Node, or together with the filters above.

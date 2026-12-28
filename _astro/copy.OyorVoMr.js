@@ -1,0 +1,1 @@
+document.querySelectorAll(`[data-copy]`).forEach(e=>{let t=e.querySelector(`[aria-live]`),n=t?.textContent??``;e.addEventListener(`click`,async()=>{if(t){try{await navigator.clipboard.writeText(e.dataset.copy??``),t.textContent=`Copied`}catch{t.textContent=`Not copied`}setTimeout(()=>{t.textContent=n},1500)}})});

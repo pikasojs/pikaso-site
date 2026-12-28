@@ -7,13 +7,15 @@ This page builds a small poster editor: a board, a toolbar, undo, saving and a d
 The board takes the size of its container, so the container needs a width and a height.
 
 ```html
-
+<div id="toolbar">
   <button id="add-text">Add a text</button>
   <button id="delete">Delete</button>
   <button id="undo" disabled>Undo</button>
   <button id="redo" disabled>Redo</button>
   <button id="download">Download</button>
+</div>
 
+<div id="board" style="width: 720px; height: 440px"></div>
 ```
 
 ## 2. Create the editor

@@ -4053,6 +4053,159 @@ If you only need to draw a chart or a game, Konva alone is enough. Pikaso is for
 
 ---
 
+# For agents
+
+Pikaso puts a design editor on a canvas: text, photos, shapes, selection, crop, filters, undo, JSON and export. It has no buttons or panels. Those are the part you build.
+
+This is about version 4. Older code from memory is often version 3, so check it against the guides below.
+
+```sh
+npm install pikaso konva
+```
+
+## Start here
+
+| The task                                     | Do this                                                                                                                                                                                                                                                                                        |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A new editor with a toolbar and layers       | Copy [index.html](https://pikaso.app/agents/index.html.txt), [editor.css](https://pikaso.app/agents/editor.css.txt), [editor.ts](https://pikaso.app/agents/editor.ts.txt) into the app and change them. They run as they are with Vite and TypeScript                                                                                                                                                                                  |
+| A photo editor                               | The photo is the board: `await editor.loadFromFile(file)`, then `editor.history.clear()`. Filters go on `editor.board.background.image`, and a new photo keeps those of the one before. Read [cropping](https://pikaso.app/docs/cropping.md) and [filters](https://pikaso.app/docs/filters.md) |
+| The same in React, Vue or Svelte             | Read [frameworks](https://pikaso.app/docs/frameworks.md), use [editor.ts](https://pikaso.app/agents/editor.ts.txt) as the example for the logic                                                                                                                                                                           |
+| Add Pikaso to a page that has its own design | Follow the design of the page. Take only the parts that you need from `editor.ts`                                                                                                                                                                                                              |
+| A form that fills a template                 | Read [templates](https://pikaso.app/docs/templates.md). `fillTemplate()` rejects if a text doesn't fit its box, so show a message                                                                                                                                                              |
+| An image or a template without a page        | Read [Node](https://pikaso.app/docs/node.md): `npm install canvas`, `new Pikaso({ width, height })`                                                                                                                                                                                            |
+| Upgrade from version 3                       | Read [upgrade](https://pikaso.app/docs/upgrade.md) and check each row of its tables                                                                                                                                                                                                            |
+
+## The basics
+
+```ts
+import Pikaso from 'pikaso'
+
+const container = document.getElementById('board') as HTMLDivElement
+const editor = new Pikaso({ container, width: 1080, height: 1350 })
+
+editor.board.background.fill('#ffffff')
+
+const title = editor.shapes.text.insert({
+  id: 'title',
+  text: 'Open house',
+  x: 80,
+  y: 80,
+  width: 920,
+  height: 200,
+  maxFontSize: 160,
+  fontFamily: 'Gabarito',
+  fill: '#1b1b21'
+})
+
+await editor.shapes.image.insert('/house.jpg', { id: 'photo', x: 80, y: 320 })
+
+title.update({ fill: '#1a73f0' })
+editor.undo()
+
+const json = editor.export.toJson()
+const blob = await editor.export.toBlob({ pixelRatio: 2 })
+
+await editor.load(json)
+```
+
+- The container needs a width and a height in CSS. If the height comes from `aspect-ratio`, add `overflow: hidden`, or the board stretches it. `width` and `height` in the settings are the size of the design.
+- Call `editor.rescale()` when the container changes its size, in a `ResizeObserver`. Then all of the design is visible. Version 4.0.0 also needs it after `load()` and `reset()`.
+- Change shapes with their methods (`update`, `rotate`, `delete`, `updateTag`), not with `shape.node.setAttrs()`. Only the methods make a step for undo.
+- Wrap changes that belong together: `editor.history.create(shapes.map(({ node }) => node), () => { … })`. For a slider or a color input, use `history.begin(shape.node)` and `history.end()`.
+- Redraw your panels on `selection:change`, `history:create`, `history:undo`, `history:redo` and `history:reset`. The board holds the design, not the state of your app.
+
+## Traps
+
+| What goes wrong                                    | Do this                                                                                                                                                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node.getAttr('fill')` is a type error             | `shape.node.attrs.fill`, or check the class first: `shape instanceof TextModel`                                                                                                                                                             |
+| The color of a label doesn't change                | The color is on its box: `label.updateTag({ fill })`. Its text: `label.updateText({ fill })`                                                                                                                                                |
+| A layers panel has the wrong order                 | Neither `board.shapes` nor the JSON is in the order of the layers. Sort by `shape.node.zIndex()`                                                                                                                                            |
+| Deleted shapes are in a list                       | `board.shapes` keeps them for undo. Filter with `!shape.isDeleted`. `board.activeShapes` leaves out the hidden ones too                                                                                                                     |
+| Listeners or `editor.board` are old after `load()` | `load()` and `reset()` make a new board. Read `editor.board` each time, and add listeners on `board.stage` again. Those of `editor.on()` stay                                                                                               |
+| Saving fails with an uploaded photo                | It is inside the JSON, which is too large for `localStorage`. Use IndexedDB, or upload the file and save its URL                                                                                                                            |
+| A headline breaks into two lines                   | Give it `width`, `height` and `maxFontSize`. The letters get smaller until it fits                                                                                                                                                          |
+| An inserted photo is stretched                     | `width` and `height` don't keep its proportions. To fill a frame, insert it with the frame and call `await image.setImage(url)`, which cuts off what doesn't fit                                                                            |
+| The font is wrong in a design or an export         | The JSON has only its name. The page needs the font in its CSS, and Node needs `registerFont()` of `canvas` before the design is loaded                                                                                                     |
+| A JPEG is black, a PNG is transparent              | Fill the board: `editor.board.background.fill('#ffffff')`                                                                                                                                                                                   |
+| A cropped board isn't exported in the real size    | The board keeps about its old size. Take the pixels of the photo: `const { node } = editor.board.background.image`, then `pixelRatio: node.cropWidth() ? node.cropWidth() / node.width() : 1`                                               |
+| The crop handles are tiny on a large photo         | They are measured in pixels of the board. Pass `cropper.start({ transformer: { anchorSize: 14 * scale, borderStrokeWidth: 2 * scale } })`, where `scale` is `stage.width() / stage.content.getBoundingClientRect().width` of `editor.board` |
+| A CSS filter gets stronger with each change        | `{ css: 'sepia(0.6)' }` doesn't replace `{ css: 'sepia(0.2)' }`. Remove the old one first, both in one `history.create()`                                                                                                                   |
+| Escape removes the typed text                      | That is how it cancels. A click outside keeps the text                                                                                                                                                                                      |
+| The server fails with a missing `canvas`           | A page needs Pikaso only in the browser: `await import('pikaso')` in an effect. Call `destroy()` in its cleanup                                                                                                                             |
+
+## Look at the result
+
+Check what people will see, not only that it builds.
+
+An editor: open it in a browser. Add, select, edit, undo, reload and export once.
+
+A design: draw it as a PNG and look at it. In Node, with `npm install canvas`:
+
+```ts
+import { writeFile } from 'node:fs/promises'
+
+import { registerFont } from 'canvas'
+import Pikaso from 'pikaso'
+
+registerFont('fonts/Gabarito-Bold.ttf', { family: 'Gabarito', weight: 'bold' })
+
+const editor = new Pikaso({ width: 1080, height: 1350 })
+
+await editor.load(json, { resolveImage: url => `./public${url}` })
+
+const blob = await editor.export.toBlob()
+
+await writeFile('preview.png', Buffer.from(await blob.arrayBuffer()))
+```
+
+A good design has one headline that is much larger than the rest, two or three colors, the same distance to all edges, and real fonts instead of Arial.
+
+## Guides
+
+Each page as Markdown. Read the one for your task instead of guessing an option:
+
+- Editor: [quick start](https://pikaso.app/docs/quick-start.md), [settings](https://pikaso.app/docs/settings.md), [selection and keyboard](https://pikaso.app/docs/selection.md), [undo](https://pikaso.app/docs/undo.md), [layers](https://pikaso.app/docs/layers.md), [zoom](https://pikaso.app/docs/zoom.md), [snapping](https://pikaso.app/docs/snapping.md), [events](https://pikaso.app/docs/events.md)
+- Photos: [images](https://pikaso.app/docs/images.md), [cropping](https://pikaso.app/docs/cropping.md), [filters](https://pikaso.app/docs/filters.md), [board and background](https://pikaso.app/docs/board.md)
+- Content: [text](https://pikaso.app/docs/text.md), [labels](https://pikaso.app/docs/labels.md), [shapes](https://pikaso.app/docs/shapes.md), [groups](https://pikaso.app/docs/groups.md), [drawing](https://pikaso.app/docs/drawing.md)
+- Data: [save and load](https://pikaso.app/docs/json.md), [templates](https://pikaso.app/docs/templates.md), [export](https://pikaso.app/docs/export.md), [Node](https://pikaso.app/docs/node.md)
+- Everything else: https://pikaso.app/llms.txt
+
+---
+
+# Build with AI
+
+Claude Code, Cursor, Codex and other coding agents can build with Pikaso. They do it better when they know version 4. There are two ways to tell them, and you can use both.
+
+## Install the skill
+
+A skill is a folder with instructions that your agent reads when it needs them. Run this in your project:
+
+```sh
+npx skills add pikasojs/pikaso
+```
+
+Then ask for what you want to build. The skill has the rules of version 4, the usual mistakes, and a small editor that your agent can start from.
+
+## Or copy a prompt
+
+Each prompt says what to build and gives your agent a [page made for agents](https://pikaso.app/docs/agents.md), so it also works without the skill. Change the words to fit your app before you send it.
+
+## Get a better result
+
+- **Say what your app looks like.** An agent copies the look of the page it works on. In an empty project, describe the style or give it a picture.
+- **Say who uses it, and for what.** "Shop owners make price tags for Instagram" leads to better defaults than "a label editor".
+- **Let it look.** Ask your agent to open the editor in a browser, or to export a design as a PNG and look at it.
+- **Bring your fonts and photos.** Without them, a design has the fonts of the computer it was made on.
+
+## For other tools
+
+- [`/llms.txt`](https://pikaso.app/llms.txt) lists all pages of this site as Markdown
+- [`/llms-full.txt`](https://pikaso.app/llms-full.txt) has all of them in one file
+- Add `.md` to the address of a page to get it as Markdown: [`/docs/cropping.md`](https://pikaso.app/docs/cropping.md)
+
+---
+
 # Board and background
 
 The board is the page your users design on. Behind all shapes it has a background with two parts: a photo, and a color on top of it. People can't select or move the background by accident.
@@ -4091,6 +4244,8 @@ await editor.loadFromUrl('/images/surf.webp', { size: 'cover' })
 ```
 
 The promise rejects if the photo can't be loaded, and the board stays as it was. If two photos load at the same time, the one that you asked for last wins.
+
+A new photo is a step of the history and keeps the [filters](https://pikaso.app/docs/filters.md) of the one before. If the photo is where people start, call `editor.history.clear()` after it.
 
 ### How the photo fits
 
@@ -4265,21 +4420,23 @@ If the board is rotated, `fixed` is ignored and the user moves the frame.
 
 ### All options
 
-| Option                  | Default                              |                                                                                 |
-| ----------------------- | ------------------------------------ | ------------------------------------------------------------------------------- |
-| `aspectRatio`           | `1`                                  | The width of the frame divided by its height                                    |
-| `keepRatio`             | `true`                               | Whether the frame keeps this ratio. A round frame always does                   |
-| `width`, `height`       |                                      | The size of the frame at the start                                              |
-| `marginRatio`           | `1.1`                                | Without a size, the frame is as wide as the board divided by this               |
-| `x`, `y`                | the center                           | The place of the frame. For a round one, the place of its center                |
-| `minWidth`, `minHeight` | `100`                                | The smallest size that the user can give the frame                              |
-| `fixed`                 | `false`                              | The frame stands still, and the user moves the photo                            |
-| `circular`              | `false`                              | A round frame                                                                   |
-| `radius`                |                                      | The size of a round frame at the start, in place of `width` and `height`        |
-| `overlay`               | `{ color: '#262626', opacity: 0.5 }` | The shade outside of the frame                                                  |
-| `guides`                | 3 lines each way                     | The lines in the frame: `show`, `count`, `color`, `width` and `dash`            |
-| `circle`                |                                      | The line of a round frame: `borderStroke`, `borderStrokeWidth` and `borderDash` |
-| `transformer`           |                                      | The line and the handles, with the options of Konva's `Transformer`             |
+| Option                  | Default                              |                                                                                                 |
+| ----------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `aspectRatio`           | `1`                                  | The width of the frame divided by its height                                                    |
+| `keepRatio`             | `true`                               | Whether the frame keeps this ratio. A round frame always does                                   |
+| `width`, `height`       |                                      | The size of the frame at the start                                                              |
+| `marginRatio`           | `1.1`                                | Without a size, the frame is as wide as the board divided by this, or smaller if it is too high |
+| `x`, `y`                | the center                           | The place of the frame. For a round one, the place of its center                                |
+| `minWidth`, `minHeight` | `100`                                | The smallest size that the user can give the frame                                              |
+| `fixed`                 | `false`                              | The frame stands still, and the user moves the photo                                            |
+| `circular`              | `false`                              | A round frame                                                                                   |
+| `radius`                |                                      | The size of a round frame at the start, in place of `width` and `height`                        |
+| `overlay`               | `{ color: '#262626', opacity: 0.5 }` | The shade outside of the frame                                                                  |
+| `guides`                | 3 lines each way                     | The lines in the frame: `show`, `count`, `color`, `width` and `dash`                            |
+| `circle`                |                                      | The line of a round frame: `borderStroke`, `borderStrokeWidth` and `borderDash`                 |
+| `transformer`           |                                      | The line and the handles, with the options of Konva's `Transformer`                             |
+
+The sizes are pixels of the board. On a photo of 4000 pixels that is shown 800 pixels wide, an `anchorSize` of 14 looks like 3, so multiply it by 5.
 
 `count: 2` divides the frame into thirds. A round frame always has two lines, through its center.
 
@@ -5031,7 +5188,7 @@ editor.board.background.image.addFilter({
 ```
 
 - **Several filters** work together, in the order in which you add them. Pass a list to add them as one step of the history.
-- **The same filter again** replaces its options, it doesn't add up.
+- **The same filter again** replaces its options, it doesn't add up. A [CSS filter](#css-filters) with another value is a new filter.
 - **`shape.filters`** is the list of what is on a shape, so this removes all of them:
 
 ```ts
@@ -5096,6 +5253,16 @@ shape.addFilter({ css: 'blur(20px)' })
 shape.removeFilter({ css: 'blur(20px)' })
 ```
 
+To change the value, remove the old filter first. Otherwise both are on the shape:
+
+```ts
+const change = (previous: number, next: number) =>
+  editor.history.create(shape.node, () => {
+    shape.removeFilter({ css: `sepia(${previous})` })
+    shape.addFilter({ css: `sepia(${next})` })
+  })
+```
+
 `blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` work everywhere. Other CSS filters, such as `hue-rotate`, don't work in Safari and Node, or together with the filters above.
 
 ## Room for a blur
@@ -5143,7 +5310,7 @@ export function Board() {
 
   return (
     <>
-      
+      <div ref={ref} style={{ width: 720, height: 440 }} />
       <button onClick={addCircle}>Add a circle</button>
     </>
   )
@@ -5175,7 +5342,7 @@ onBeforeUnmount(() => editor.value?.destroy())
 </script>
 
 <template>
-  
+  <div ref="container" style="width: 720px; height: 440px" />
 </template>
 ```
 
@@ -5203,6 +5370,7 @@ Keep the editor in a `shallowRef`, not in a `ref`. A `ref` wraps everything insi
   })
 </script>
 
+<div bind:this={container} style="width: 720px; height: 440px"></div>
 ```
 
 ## Apps that render on the server
@@ -5536,7 +5704,7 @@ The types are part of the package, and there is no CSS to load.
 Give the board a container with a size, and put something on it:
 
 ```html
-
+<div id="board" style="width: 720px; height: 440px"></div>
 ```
 
 ```ts
@@ -5560,6 +5728,7 @@ You should see a circle that you can drag. If you don't:
 This file has Konva inside, so it is the only one you need. `Pikaso` is a global variable then.
 
 ```html
+<div id="board" style="width: 800px; height: 500px"></div>
 
 <script src="https://unpkg.com/pikaso@4/umd/pikaso.min.js"></script>
 <script>
@@ -5645,6 +5814,8 @@ design.images = await Promise.all(
   })
 )
 ```
+
+Without a server, keep the files in IndexedDB. An entry of `images` can be any text, such as your own `photo:12`. [`resolveImage`](#change-the-urls-while-loading) gets it when you load the design, and returns a URL for the file.
 
 ### Change the URLs while loading
 
@@ -5786,20 +5957,26 @@ Set all three. With a direction alone, there is no pointer to see.
 
 With a pointer, `x` and `y` are the place of its tip and no longer the top left corner of the box. That is handy for a marker: put the label on the thing that it points to, and the box finds its own place.
 
-It also means that the box moves if you change the direction later. This keeps the letters, and with them the box, where they are:
+It also means that the box moves if you change the direction later. This keeps the letters, and with them the box, where they are, in one step of the history:
 
 ```ts
-const before = label.textNode.getClientRect()
+const nodes = [label.node, label.tagNode, label.textNode]
 
-label.updateTag({ pointerDirection: 'left' })
+editor.history.create(nodes, () => {
+  const before = label.textNode.getClientRect()
 
-const after = label.textNode.getClientRect()
+  label.updateTag({ pointerDirection: 'left' })
 
-label.update({
-  x: label.x() + before.x - after.x,
-  y: label.y() + before.y - after.y
+  const after = label.textNode.getClientRect()
+
+  label.update({
+    x: label.x() + before.x - after.x,
+    y: label.y() + before.y - after.y
+  })
 })
 ```
+
+If the pointer goes from the top or the bottom to a side, swap `pointerWidth` and `pointerHeight` too. Then it keeps its shape.
 
 ## The size of the box
 
@@ -6058,13 +6235,15 @@ This page builds a small poster editor: a board, a toolbar, undo, saving and a d
 The board takes the size of its container, so the container needs a width and a height.
 
 ```html
-
+<div id="toolbar">
   <button id="add-text">Add a text</button>
   <button id="delete">Delete</button>
   <button id="undo" disabled>Undo</button>
   <button id="redo" disabled>Redo</button>
   <button id="download">Download</button>
+</div>
 
+<div id="board" style="width: 720px; height: 440px"></div>
 ```
 
 ## 2. Create the editor

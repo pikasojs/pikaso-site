@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/editor.Dc6M4bI6.js","_astro/board.LdlWvuRv.js","_astro/designs.BPMJh3Nm.js"])))=>i.map(i=>d[i]);
+import{s as e}from"./board.LdlWvuRv.js";import{t}from"./preload-helper.DujfdzVc.js";var n=document.querySelector(`#editor`);e(n,async()=>{let{startEditor:e}=await t(async()=>{let{startEditor:e}=await import(`./editor.Dc6M4bI6.js`);return{startEditor:e}},__vite__mapDeps([0,1,2]));e(n)});

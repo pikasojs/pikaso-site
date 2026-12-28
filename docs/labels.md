@@ -76,20 +76,26 @@ Set all three. With a direction alone, there is no pointer to see.
 
 With a pointer, `x` and `y` are the place of its tip and no longer the top left corner of the box. That is handy for a marker: put the label on the thing that it points to, and the box finds its own place.
 
-It also means that the box moves if you change the direction later. This keeps the letters, and with them the box, where they are:
+It also means that the box moves if you change the direction later. This keeps the letters, and with them the box, where they are, in one step of the history:
 
 ```ts
-const before = label.textNode.getClientRect()
+const nodes = [label.node, label.tagNode, label.textNode]
 
-label.updateTag({ pointerDirection: 'left' })
+editor.history.create(nodes, () => {
+  const before = label.textNode.getClientRect()
 
-const after = label.textNode.getClientRect()
+  label.updateTag({ pointerDirection: 'left' })
 
-label.update({
-  x: label.x() + before.x - after.x,
-  y: label.y() + before.y - after.y
+  const after = label.textNode.getClientRect()
+
+  label.update({
+    x: label.x() + before.x - after.x,
+    y: label.y() + before.y - after.y
+  })
 })
 ```
+
+If the pointer goes from the top or the bottom to a side, swap `pointerWidth` and `pointerHeight` too. Then it keeps its shape.
 
 ## The size of the box
 
