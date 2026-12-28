@@ -181,5 +181,23 @@ export async function checkHome(page, server) {
     }
   }
 
+  const menu = page.locator('[data-demo=text] [data-board]')
+  const box = await menu.boundingBox()
+  const scale = box.width / 560
+  const cut = (y, height) =>
+    page.screenshot({
+      clip: { x: box.x, y: box.y + y * scale, width: box.width, height }
+    })
+
+  await page.mouse.click(box.x + 120 * scale, box.y + 390 * scale)
+  await page.waitForTimeout(200)
+
+  const [title, row] = [await cut(0, 250), await cut(370, 36)]
+
+  await page.locator('[data-demo=text] [data-do=bold]').click()
+  await page.waitForTimeout(200)
+  expect(title.equals(await cut(0, 250)), 'bold changes another text')
+  expect(!row.equals(await cut(370, 36)), 'bold skips the selected text')
+
   return problems
 }

@@ -1,4 +1,4 @@
-import { ImageModel } from 'pikaso'
+import { ImageModel, TextModel } from 'pikaso'
 
 import {
   connectButtons,
@@ -8,7 +8,7 @@ import {
   whenNear
 } from './board'
 
-import type { TextModel } from 'pikaso'
+import type { TextConfig } from 'pikaso'
 
 const font = { fontFamily: 'Gabarito', fontStyle: '800' }
 
@@ -45,39 +45,62 @@ async function startTextDemo(root: HTMLElement, stage: HTMLElement) {
   const editor = createBoard(stage, { width: 560, height: 520 })
   const { shapes, history } = editor
 
-  const write = (text: string, y: number, fontSize: number, align = 'left') =>
+  const write = (text: string, config: Partial<TextConfig>) =>
     shapes.text.insert({
       text,
-      align,
-      fontSize,
       x: 44,
-      y,
-      width: 472,
+      width: 400,
+      fontSize: 27,
       fontFamily: 'Gilda',
       lineHeight: 1.12,
-      fill: '#3b2415'
+      fill: '#3b2415',
+      ...config
     }) as TextModel
 
   editor.board.background.fill('#f6ead6')
 
-  const title = write('Fresh pasta, made at six every morning.', 48, 66)
+  const title = write('Fresh pasta, made at six every morning.', {
+    y: 48,
+    width: 472,
+    fontSize: 66
+  })
   const range = { start: 13, end: 24 }
 
   title.updateStyle({ fill: '#c2391b' }, range)
   title.toggleStyle('italic', range)
 
-  write('Tagliatelle, ragù and parmesan', 376, 27)
-  write('14', 376, 27, 'right')
-  write('Ravioli, ricotta and lemon', 426, 27)
-  write('13', 426, 27, 'right')
+  const price = { x: 456, width: 60, align: 'right' }
 
+  write('Tagliatelle, ragù and parmesan', { y: 376 })
+  write('14', { ...price, y: 376 })
+  write('Ravioli, ricotta and lemon', { y: 426 })
+  write('13', { ...price, y: 426 })
+
+  const toggleStyle = (name: 'bold' | 'italic' | 'underline') => () =>
+    editor.selection.list.forEach(shape => {
+      if (shape instanceof TextModel) {
+        shape.toggleStyle(name)
+      }
+    })
+
+  const styleButtons = root.querySelectorAll<HTMLButtonElement>(
+    'button:not([data-do=undo])'
+  )
+
+  const update = () =>
+    styleButtons.forEach(button => {
+      button.disabled = editor.selection.list.length === 0
+    })
+
+  editor.on('selection:change', update)
   editor.selection.deselectAll()
   history.clear()
+  update()
 
   connectButtons(root, {
-    bold: () => title.toggleStyle('bold'),
-    italic: () => title.toggleStyle('italic'),
-    underline: () => title.toggleStyle('underline'),
+    bold: toggleStyle('bold'),
+    italic: toggleStyle('italic'),
+    underline: toggleStyle('underline'),
     undo: () => editor.undo()
   })
 
