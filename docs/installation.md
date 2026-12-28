@@ -48,6 +48,14 @@ You should see a circle that you can drag. If you don't:
 - **An error about `canvas`.** The code runs on a server, or in a test without a browser. See [apps that render on the server](https://pikaso.app/docs/frameworks.md).
 - **A warning about several Konva instances.** Your app has two versions of Konva. `npm ls konva` shows where they come from.
 
+## With a coding agent
+
+Claude Code, Cursor, Codex and other agents learn Pikaso 4 from the [agent skill](https://pikaso.app/docs/ai.md):
+
+```sh
+npx skills add pikasojs/pikaso
+```
+
 ## With a script tag
 
 This file has Konva inside, so it is the only one you need. `Pikaso` is a global variable then.

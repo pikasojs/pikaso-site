@@ -70,5 +70,5 @@ If you only need to draw a chart or a game, Konva alone is enough. Pikaso is for
 ## Where to start
 
 1. [Install Pikaso](https://pikaso.app/docs/installation.md)
-2. [Make your first editor](https://pikaso.app/docs/quick-start.md)
+2. [Make your first editor](https://pikaso.app/docs/quick-start.md), or [install the skill](https://pikaso.app/docs/ai.md) and let your coding agent do it
 3. Coming from version 3? Read [what changed in version 4](https://pikaso.app/docs/upgrade.md).

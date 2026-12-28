@@ -8,7 +8,7 @@ Install it with `npm install pikaso konva`. It is built on Konva, written in Typ
 
 - [Introduction](https://pikaso.app/docs/index.md): Pikaso is a TypeScript library that puts a design editor in your app. See what it does, what it leaves to you, and where to start.
 - [For agents](https://pikaso.app/docs/agents.md): Everything a coding agent needs to build with Pikaso 4 - how to start, a finished starter editor, the usual mistakes and the guides.
-- [Build with AI](https://pikaso.app/docs/ai.md): Teach your coding agent Pikaso 4 with one command, or copy a tested prompt for an editor, a cropper, templates and more.
+- [Agent skill and prompts](https://pikaso.app/docs/ai.md): Teach your coding agent Pikaso 4 with one command, or copy a prompt for an editor, a cropper, templates and more.
 - [Board and background](https://pikaso.app/docs/board.md): Set the color or the photo behind a design, choose how the photo fits, and find, measure and empty the board.
 - [Cropping](https://pikaso.app/docs/cropping.md): Crop the whole board or one photo, with a free, fixed or round frame, zoom, guides and your own ratios.
 - [Custom filters](https://pikaso.app/docs/custom-filters.md): Write a function that changes the pixels of a photo and use it like a built-in filter.

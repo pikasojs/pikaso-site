@@ -1,4 +1,4 @@
-# Build with AI
+# Agent skill and prompts
 
 Claude Code, Cursor, Codex and other coding agents can build with Pikaso. They do it better when they know version 4. There are two ways to tell them, and you can use both.
 
@@ -10,7 +10,34 @@ A skill is a folder with instructions that your agent reads when it needs them. 
 npx skills add pikasojs/pikaso
 ```
 
-Then ask for what you want to build. The skill has the rules of version 4, the usual mistakes, and a small editor that your agent can start from.
+The command asks which agents you use, and puts the skill where they look for it. Then ask for what you want to build, in your own words:
+
+> Add a photo cropper to the profile page with Pikaso.
+
+Your agent finds the skill by itself when the task is about Pikaso or a design editor.
+
+### What is in it
+
+| Part           | What it does for your agent                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Where to start | The right way in for an editor, a photo editor, a form with a template, an image without a page, and the upgrade from version 3 |
+| The basics     | A short example, and the rules for undo, sizes and events                                                                       |
+| Traps          | What usually goes wrong, and what to do instead                                                                                 |
+| A small editor | Text, photos, shapes, layers, undo, saving and a PNG, to copy and change                                                        |
+| Links          | The guides of this site as Markdown, so it reads only the one that it needs                                                     |
+
+You can read [the skill](https://github.com/pikasojs/pikaso/tree/master/skills/pikaso) on GitHub before you install it, or the same text [on this site](https://pikaso.app/docs/agents.md).
+
+### More commands
+
+| What you want                    | Command                                                    |
+| -------------------------------- | ---------------------------------------------------------- |
+| For all your projects            | `npx skills add pikasojs/pikaso --global`                  |
+| For one agent, without questions | `npx skills add pikasojs/pikaso --agent claude-code --yes` |
+| Get the latest version           | `npx skills update pikaso`                                 |
+| Remove it                        | `npx skills remove pikaso`                                 |
+
+The skill is in the npm package too, in `node_modules/pikaso/skills/pikaso`, from version 4.0.1.
 
 ## Or copy a prompt
 
