@@ -1,0 +1,86 @@
+---
+import ClassQuiz from '../../assets/classquiz.svg'
+import Rechat from '../../assets/rechat.svg'
+import Voomero from '../../assets/voomero.svg'
+
+const companies = [
+  { name: 'Rechat', href: 'https://rechat.com', Logo: Rechat, height: 31 },
+  { name: 'Voomero', href: 'https://voomero.com', Logo: Voomero, height: 27 },
+  {
+    name: 'ClassQuiz',
+    href: 'https://classquiz.de',
+    Logo: ClassQuiz,
+    height: 41
+  }
+]
+---
+
+<section class="wide">
+  <h2>Used by</h2>
+  <ul>
+    {companies.map(({ name, href, Logo, height }) => (
+      <li>
+        <a href={href} aria-label={name}>
+          <Logo aria-hidden="true" style={`--height: ${height}px`} />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 72px;
+    align-items: baseline;
+    margin-top: 96px;
+    padding: 36px 0;
+    border-block: 1.5px solid var(--line);
+  }
+
+  h2 {
+    margin-right: auto;
+    font-size: clamp(26px, 2.4vw, 34px);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 72px;
+    align-items: baseline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+  }
+
+  svg {
+    display: block;
+    width: auto;
+    height: var(--height);
+    /* the box ends at the baseline of the letters, and some go below it */
+    overflow: visible;
+  }
+
+  a:hover {
+    color: #0b5bd0;
+  }
+
+  @media (max-width: 900px) {
+    section {
+      margin-top: 64px;
+    }
+
+    ul {
+      gap: 34px 40px;
+    }
+
+    svg {
+      height: calc(var(--height) * 0.85);
+    }
+  }
+</style>
