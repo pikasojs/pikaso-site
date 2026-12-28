@@ -7,6 +7,7 @@ import { preview as startPreview } from 'astro'
 import { chromium } from 'playwright'
 
 import { oldRoutes } from '../src/redirects.ts'
+import { checkFeatures } from './check-features.mjs'
 import { checkHome } from './check-home.mjs'
 
 const origin = 'https://pikaso.app'
@@ -112,6 +113,7 @@ try {
   }
 
   problems.push(...(await checkHome(page, server)))
+  problems.push(...(await checkFeatures(page, server)))
 
   const withBoards = [...pages].filter(([, html]) =>
     /<div[^>]*data-board/.test(html)

@@ -1,0 +1,369 @@
+---
+import Feature from './Feature.astro'
+import { filters, firstFilter } from '../../filters'
+
+const shapes = [
+  ['free', 'Free'],
+  ['square', '1:1'],
+  ['post', '4:5'],
+  ['story', '9:16'],
+  ['wide', '16:9'],
+  ['circle', 'Circle']
+]
+const lines = ['#ff2d6f', '#1a73f0', '#12a150']
+---
+
+<Feature
+  name="crop"
+  title="Crop for every format"
+  docs="/docs/board/#cropping"
+  width={640}
+  height={640}
+>
+  <p slot="text">
+    A post, a story or an avatar. Your users move the frame, or the frame stays
+    still and they move the photo behind it. The ratio, the guides and the shade
+    are yours to set.
+  </p>
+  <Fragment slot="controls">
+    <div class="row" role="group" aria-label="Shape">
+      <span>Shape</span>
+      <div class="choices">
+        {shapes.map(([value, label]) => (
+          <button
+            data-shape={value}
+            aria-pressed={value === 'post' ? 'true' : 'false'}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Move">
+      <span>Move</span>
+      <div class="choices">
+        <button data-fixed="false" aria-pressed="true">
+          The frame
+        </button>
+        <button data-fixed="true" aria-pressed="false">
+          The photo
+        </button>
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Guides">
+      <span>Guides</span>
+      <div class="choices">
+        <button data-guides="0" aria-pressed="false">
+          Off
+        </button>
+        <button data-guides="2" aria-pressed="true">
+          3 × 3
+        </button>
+        <button data-guides="5" aria-pressed="false">
+          6 × 6
+        </button>
+      </div>
+    </div>
+    <label class="row">
+      Shade
+      <input
+        type="range"
+        name="shade"
+        min="0"
+        max="0.9"
+        step="0.1"
+        value="0.6"
+      />
+    </label>
+    <label class="row" data-zoom hidden>
+      Zoom
+      <input type="range" name="zoom" min="1" max="3" step="0.05" value="1.5" />
+    </label>
+  </Fragment>
+  <div class="result">
+    <canvas data-result width="240" height="240"></canvas>
+    <div>
+      <b data-size></b>
+      <span data-note></span>
+    </div>
+    <button class="main" data-crop>
+      Crop
+    </button>
+  </div>
+</Feature>
+
+<Feature
+  name="snap"
+  title="Everything lines up"
+  docs="/docs/snapping/"
+  width={800}
+  height={560}
+>
+  <p slot="text">
+    Drag a photo and it snaps to the edges and the centers of the others. You
+    choose how close is close enough, and how the lines look.
+  </p>
+  <Fragment slot="controls">
+    <div class="row" role="group" aria-label="Snapping">
+      <span>Snapping</span>
+      <div class="choices">
+        <button data-snap="true" aria-pressed="true">
+          On
+        </button>
+        <button data-snap="false" aria-pressed="false">
+          Off
+        </button>
+      </div>
+    </div>
+    <label class="row">
+      Distance
+      <input type="range" name="offset" min="2" max="40" step="1" value="12" />
+    </label>
+    <div class="row" role="group" aria-label="Lines">
+      <span>Lines</span>
+      <div class="choices">
+        {lines.map((color, index) => (
+          <button
+            data-color={color}
+            style={`--color: ${color}`}
+            aria-label={`Use the color ${color}`}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          />
+        ))}
+        <button data-dash="false" aria-pressed="true">
+          Solid
+        </button>
+        <button data-dash="true" aria-pressed="false">
+          Dashed
+        </button>
+      </div>
+    </div>
+  </Fragment>
+</Feature>
+
+<Feature
+  name="size"
+  title="The exact size, as you drag"
+  docs="/docs/settings/#size-tag"
+  width={800}
+  height={560}
+>
+  <p slot="text">
+    A small tag follows every shape while it is drawn or resized. Give it the
+    look of your app, or leave it off.
+  </p>
+  <Fragment slot="controls">
+    <div class="row" role="group" aria-label="Tag">
+      <span>Tag</span>
+      <div class="choices">
+        <button data-look="yellow" aria-pressed="true">
+          Yellow
+        </button>
+        <button data-look="dark" aria-pressed="false">
+          Dark
+        </button>
+        <button data-look="pill" aria-pressed="false">
+          White pill
+        </button>
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Draw">
+      <span>Draw</span>
+      <div class="choices">
+        <button data-draw="rect">A box</button>
+        <button data-draw="circle">A circle</button>
+        <button data-draw="triangle">A triangle</button>
+      </div>
+    </div>
+  </Fragment>
+</Feature>
+
+<Feature
+  name="filters"
+  title="Twenty filters, and your own"
+  docs="/docs/filters/"
+  width={750}
+  height={600}
+>
+  <p slot="text">
+    They work on photos, on shapes and on the background, and you can combine
+    them. If one is missing, write it: a filter is a function that gets the
+    pixels.
+  </p>
+  <Fragment slot="controls">
+    <div class="strip" role="group" aria-label="Filter">
+      {filters.map(({ id, name }) => (
+        <button
+          data-filter={id}
+          aria-pressed={id === firstFilter ? 'true' : 'false'}
+        >
+          <img
+            src={`/filters/${id}.webp`}
+            alt=""
+            width="150"
+            height="120"
+            loading="lazy"
+          />
+          {name}
+        </button>
+      ))}
+    </div>
+    <label class="row" data-strength>
+      Strength
+      <input type="range" name="strength" min="0" max="1" step="0.01" />
+    </label>
+  </Fragment>
+</Feature>
+
+<style is:global>
+  .feature.crop {
+    --back: #efb507;
+    --front: var(--ink);
+    --button: #ffffff70;
+    --button-hover: #ffffffb0;
+    --on: var(--ink);
+    --on-text: #fff;
+    margin-top: 0;
+  }
+
+  .feature.snap {
+    --back: none;
+    --front: var(--ink);
+    --button: #fff;
+    --button-hover: #dcd4e3;
+    --on: var(--ink);
+    --on-text: #fff;
+  }
+
+  .feature.size {
+    --back:
+      linear-gradient(#ffffff14 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, #ffffff14 1px, transparent 1px) 0 0 / 28px 28px,
+      #1450f5;
+    --front: #fff;
+    --button: #ffffff26;
+    --button-hover: #ffffff40;
+    --on: #ffe03b;
+    --on-text: var(--ink);
+  }
+
+  .feature.filters {
+    --back: var(--ink);
+    --front: #fff;
+    --button: transparent;
+    --button-hover: #ffffff1c;
+    --on: #fff;
+    --on-text: var(--ink);
+  }
+
+  .feature.filters pre {
+    background: #000;
+  }
+
+  /* the drawn frame of the blueprint is the page itself */
+  .feature.size [data-board] {
+    background: none;
+    outline: 1.5px dashed #ffffff80;
+  }
+
+  .feature.crop [data-board] {
+    background: none;
+  }
+
+  .feature.filters [data-board] {
+    background: #000;
+  }
+
+  @media (min-width: 901px) {
+    /* the board is on the other side */
+    .feature:is(.snap, .filters) .wide {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .feature:is(.snap, .filters) .show {
+      grid-column: 1;
+    }
+
+    .feature:is(.snap, .filters) .words {
+      grid-area: 1 / 2;
+    }
+
+    /* the strip is long, so the code goes below the photo */
+    .feature.filters .show {
+      grid-row: 1;
+    }
+
+    .feature.filters .words {
+      grid-row: 1 / 3;
+    }
+
+    .feature:is(.snap, .size) .show {
+      align-content: center;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .feature.filters .strip button {
+      font-size: 12px;
+    }
+  }
+
+  .feature .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .feature .strip button {
+    padding: 5px 5px 9px;
+    text-align: left;
+    font-size: 13.5px;
+  }
+
+  .feature .strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+    border-radius: 5px;
+  }
+
+  .feature .row:has(input:disabled) {
+    opacity: 0.4;
+  }
+
+  .feature .result {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 18px;
+    align-items: center;
+    width: min(100%, 620px);
+    min-height: 96px;
+    margin-inline: auto;
+    font-size: 16px;
+  }
+
+  .feature .result canvas {
+    max-width: 96px;
+    max-height: 96px;
+    justify-self: center;
+    box-shadow: 0 4px 16px #0004;
+  }
+
+  .feature .result b {
+    display: block;
+    font: 800 24px/1.2 var(--display);
+  }
+</style>
+
+<script>
+  import { whenNear } from '../../scripts/board'
+
+  document.querySelectorAll<HTMLElement>('[data-feature]').forEach(section =>
+    whenNear(section, async () => {
+      const { startFeature } = await import('../../scripts/features')
+
+      startFeature(section)
+    })
+  )
+</script>

@@ -4,13 +4,13 @@ const features = [
   ['Undo and redo', '/docs/undo/'],
   ['Layers', '/docs/layers/'],
   ['Groups', '/docs/groups/'],
-  ['Snap lines', '/docs/snapping/'],
-  ['Round crops', '/docs/images/'],
+  ['Rotate and flip', '/docs/rotation/'],
+  ['Rounded photos', '/docs/images/'],
   ['Labels', '/docs/text/'],
   ['Arrows and lines', '/docs/shapes/'],
   ['Freehand drawing', '/docs/drawing/'],
   ['SVG shapes', '/docs/shapes/'],
-  ['Filters', '/docs/filters/'],
+  ['Templates', '/docs/templates/'],
   ['Zoom and pan', '/docs/zoom/'],
   ['Keyboard shortcuts', '/docs/selection/'],
   ['Save as JSON', '/docs/json/'],
@@ -20,24 +20,6 @@ const features = [
 ---
 
 <section class="desk wide">
-  <article class="crop" data-demo="crop">
-    <div class="sheet">
-      <span>Surf photo</span>
-      <div data-board style="aspect-ratio: 800 / 533"></div>
-    </div>
-    <div class="buttons">
-      <button data-do="crop">Crop</button>
-      <button data-do="gray">Black and white</button>
-      <button data-do="flip">Flip</button>
-      <button data-do="undo">Undo</button>
-    </div>
-    <h2>Crop today, change it next month</h2>
-    <p>
-      Pikaso keeps the whole photo with the design. Open it again later and the
-      hidden part is still there, so nobody has to find the original.
-    </p>
-  </article>
-
   <article class="text" data-demo="text">
     <div class="sheet">
       <span>Menu</span>
@@ -110,21 +92,16 @@ const features = [
     color: #4b3855;
   }
 
-  .crop {
-    grid-column: 1 / 8;
-  }
-
   .text {
-    grid-column: 8 / 13;
+    grid-column: 1 / 6;
   }
 
   .block {
-    grid-column: 1 / 7;
+    grid-column: 6 / 13;
   }
 
   .more {
-    grid-column: 7 / 13;
-    align-self: center;
+    grid-column: 1 / -1;
   }
 
   .sheet {
@@ -179,7 +156,7 @@ const features = [
   }
 
   ul {
-    columns: 2;
+    columns: 4 240px;
     column-gap: 32px;
     margin: 26px 0 0;
     padding: 0;

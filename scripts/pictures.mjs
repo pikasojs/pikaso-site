@@ -27,10 +27,43 @@ const pictures = await page.evaluate(async () => {
   return list
 })
 
+// the previews of the filters on the home page
+const previews = await page.evaluate(async () => {
+  const { filters } = await import('/src/filters.ts')
+  const { createBoard } = await import('/src/scripts/board.ts')
+  const element = document.createElement('div')
+
+  element.style.cssText = 'position:relative;width:750px;height:600px'
+  document.body.append(element)
+
+  const editor = createBoard(element, { width: 750, height: 600 })
+  const { image } = editor.board.background
+  const list = []
+
+  await editor.loadFromUrl('/images/dog.webp', { size: 'cover' })
+
+  for (const { id, range, create } of filters) {
+    const filter = create?.(range?.value ?? 1)
+
+    if (filter) {
+      image.addFilter(filter)
+    }
+
+    list.push({ id, source: editor.export.toImage() })
+
+    if (filter) {
+      image.removeFilter(filter)
+    }
+  }
+
+  return list
+})
+
 const read = source => sharp(Buffer.from(source.split(',')[1], 'base64'))
 
 // the cards show one of these pictures, so they are saved first
 await mkdir('public/designs', { recursive: true })
+await mkdir('public/filters', { recursive: true })
 await mkdir('public/og/docs', { recursive: true })
 
 for (const { name, source } of pictures) {
@@ -39,6 +72,13 @@ for (const { name, source } of pictures) {
   await picture.toFile(`public/designs/${name}.webp`)
 
   await picture.resize(240).toFile(`public/designs/${name}-small.webp`)
+}
+
+for (const { id, source } of previews) {
+  await read(source)
+    .resize(300)
+    .webp({ quality: 74 })
+    .toFile(`public/filters/${id}.webp`)
 }
 
 const titles = { index: 'Put a design editor in your app' }

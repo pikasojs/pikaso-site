@@ -1,4 +1,4 @@
-import { ImageModel, TextModel } from 'pikaso'
+import { TextModel } from 'pikaso'
 
 import {
   connectButtons,
@@ -11,35 +11,6 @@ import {
 import type { TextConfig } from 'pikaso'
 
 const font = { fontFamily: 'Gabarito', fontStyle: '800' }
-
-async function startCropDemo(root: HTMLElement, stage: HTMLElement) {
-  const editor = createBoard(stage, { width: 800, height: 533 })
-
-  const photo = (await editor.shapes.image.insert('/images/surf.webp', {
-    x: 0,
-    y: 0,
-    width: 800,
-    height: 533
-  })) as ImageModel
-
-  photo.crop({ x: 250, y: 50, width: 330, height: 330 })
-  editor.history.clear()
-
-  connectButtons(root, {
-    crop: () => {
-      photo.isCropping ? photo.stopCropping() : photo.startCropping()
-    },
-    gray: () => {
-      photo.filters.length > 0
-        ? photo.removeFilter({ name: 'Grayscale' })
-        : photo.addFilter({ name: 'Grayscale' })
-    },
-    flip: () => photo.flipX(),
-    undo: () => editor.undo()
-  })
-
-  return () => photo.startCropping()
-}
 
 async function startTextDemo(root: HTMLElement, stage: HTMLElement) {
   const editor = createBoard(stage, { width: 560, height: 520 })
@@ -185,7 +156,6 @@ const demos: Record<
   string,
   (root: HTMLElement, stage: HTMLElement) => Promise<() => unknown>
 > = {
-  crop: startCropDemo,
   text: startTextDemo,
   block: startBlockDemo
 }

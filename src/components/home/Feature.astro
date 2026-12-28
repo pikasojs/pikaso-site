@@ -1,0 +1,229 @@
+---
+interface Props {
+  name: string
+  title: string
+  docs: string
+  width: number
+  height: number
+}
+
+const { name, title, docs, width, height } = Astro.props
+---
+
+<section class={`feature ${name}`} data-feature={name}>
+  <div class="wide">
+    <div class="words">
+      <h2>{title}</h2>
+      <slot name="text" />
+      <div class="controls">
+        <slot name="controls" />
+      </div>
+    </div>
+    <div class="show">
+      <div class="floor">
+        <div
+          class="stage"
+          data-board
+          style={`--width: ${width}; --height: ${height}`}
+        ></div>
+      </div>
+      <slot />
+    </div>
+    <div class="code">
+      <pre data-code></pre>
+      <a href={docs}>Read the docs</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature {
+    padding: 104px 0;
+    background: var(--back);
+    color: var(--front);
+  }
+
+  .wide {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    gap: 32px 64px;
+  }
+
+  .show {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .words {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .words :global(p) {
+    max-width: 31em;
+  }
+
+  .floor {
+    display: grid;
+    place-items: center;
+  }
+
+  .stage {
+    --tallest: 620px;
+    width: min(100%, var(--tallest) * var(--width) / var(--height));
+    aspect-ratio: var(--width) / var(--height);
+  }
+
+  .controls {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .controls :global(.row) {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+    align-items: center;
+    min-height: 40px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .feature :global(.choices) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .feature :global(button) {
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--button);
+    color: var(--front);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .feature :global(button:hover) {
+    background: var(--button-hover);
+  }
+
+  .feature :global(button[aria-pressed='true']),
+  .feature :global(button.main) {
+    background: var(--on);
+    color: var(--on-text);
+  }
+
+  .feature :global(button[data-color]) {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: inset 0 0 0 1px #0003;
+  }
+
+  .feature :global(button[data-color][aria-pressed='true']) {
+    outline: 2.5px solid var(--front);
+    outline-offset: 2.5px;
+  }
+
+  .feature :global(input[type='range']) {
+    width: 100%;
+    max-width: 320px;
+    margin: 0;
+    accent-color: var(--on);
+  }
+
+  .code {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .code a {
+    justify-self: start;
+    font-size: 16px;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  pre {
+    min-height: 13.6em;
+    margin: 0;
+    padding: 20px 22px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--ink-deep);
+    color: #f1e6f5;
+    font: 14px/1.7 var(--mono);
+  }
+
+  pre :global(b) {
+    color: #ff9a82;
+    font-weight: 400;
+  }
+
+  /* moves a shape by itself until somebody takes over */
+  .stage :global(.hand) {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform-origin: 0 0;
+  }
+
+  @media (max-width: 900px) {
+    .feature {
+      padding: 64px 0;
+    }
+
+    .wide {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* the title, the board, its controls, the code */
+    .words {
+      display: contents;
+    }
+
+    .words > :global(*) {
+      order: -2;
+    }
+
+    .show {
+      order: -1;
+      display: grid;
+    }
+
+    .words > .controls {
+      order: 0;
+      margin: 0;
+    }
+
+    .code {
+      order: 1;
+    }
+
+    .stage {
+      --tallest: 420px;
+    }
+
+    pre {
+      padding: 18px;
+      font-size: 13px;
+    }
+  }
+</style>
