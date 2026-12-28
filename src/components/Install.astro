@@ -57,18 +57,5 @@ import { site } from '../site'
 </style>
 
 <script>
-  document
-    .querySelectorAll<HTMLButtonElement>('[data-copy]')
-    .forEach(button => {
-      const label = button.querySelector('span')!
-
-      button.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '')
-
-        label.textContent = 'Copied'
-        setTimeout(() => {
-          label.textContent = 'Copy'
-        }, 1500)
-      })
-    })
+  import '../scripts/copy'
 </script>

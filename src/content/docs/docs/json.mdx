@@ -3,6 +3,8 @@ title: Save and load
 description: Save a design as JSON, load it again, control where its images come from, and see what the JSON contains.
 ---
 
+import Prompt from '../../../components/Prompt.astro'
+
 A design is saved as JSON, so people can close it and go on later. It has everything on the board, and every shape can still be edited after loading.
 
 ```ts
@@ -10,6 +12,8 @@ const design = editor.export.toJson()
 
 await editor.load(design)
 ```
+
+<Prompt name="data" />
 
 ## Saving
 
@@ -67,6 +71,8 @@ design.images = await Promise.all(
   })
 )
 ```
+
+Without a server, keep the files in IndexedDB. An entry of `images` can be any text, such as your own `photo:12`. [`resolveImage`](#change-the-urls-while-loading) gets it when you load the design, and returns a URL for the file.
 
 ### Change the URLs while loading
 

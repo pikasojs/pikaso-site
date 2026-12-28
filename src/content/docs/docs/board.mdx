@@ -40,6 +40,8 @@ await editor.loadFromUrl('/images/surf.webp', { size: 'cover' })
 
 The promise rejects if the photo can't be loaded, and the board stays as it was. If two photos load at the same time, the one that you asked for last wins.
 
+A new photo is a step of the history and keeps the [filters](/docs/filters/) of the one before. If the photo is where people start, call `editor.history.clear()` after it.
+
 ### How the photo fits
 
 | `size`    | The board             | The photo                                        | Use it for                   |

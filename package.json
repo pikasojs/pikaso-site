@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "check": "prettier --check . && astro check && node scripts/check-samples.mjs",
     "test": "node scripts/check-site.mjs",
-    "api": "node scripts/api.mjs",
+    "api": "node scripts/api.mjs && node scripts/agents.mjs",
     "pictures": "node scripts/pictures.mjs",
     "deploy": "npm run check && npm run build && npm test && gh-pages --dist dist --nojekyll"
   },

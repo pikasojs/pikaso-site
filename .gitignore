@@ -5,3 +5,5 @@ dist
 .vscode
 public/api
 src/content/docs/api
+public/agents
+src/content/docs/docs/agents.mdx

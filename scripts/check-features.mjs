@@ -162,7 +162,8 @@ export async function checkFeatures(page, server) {
 
     const near = await snap.board.screenshot()
 
-    await drag(snap.board, [640, 160], [640, 163])
+    // Konva ignores a move of less than 3 pixels
+    await drag(snap.board, [640, 160], [640, 154])
 
     return isAlike(near, await snap.board.screenshot())
   }

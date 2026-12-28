@@ -1,6 +1,6 @@
 // Checks the types of all TypeScript samples in the docs
 import { execFileSync } from 'node:child_process'
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 import { compilerOptions, globals } from './samples.mjs'
 
@@ -10,6 +10,9 @@ const output = 'node_modules/.samples'
 await rm(output, { recursive: true, force: true })
 await mkdir(output, { recursive: true })
 await writeFile(`${output}/globals.d.ts`, globals)
+
+// the starter editor for agents
+await cp('public/agents/editor.ts.txt', `${output}/editor.ts`)
 
 let total = 0
 

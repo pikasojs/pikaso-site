@@ -1,0 +1,73 @@
+---
+import CopyPrompt from './CopyPrompt.astro'
+import { prompts } from '../prompts'
+
+import type { PromptName } from '../prompts'
+
+interface Props {
+  name: PromptName
+}
+
+const { name } = Astro.props
+const { title, text } = prompts[name]
+const [task] = text.split('\n\n')
+---
+
+<aside class="prompt not-content" aria-label={`Prompt: ${title}`}>
+  <div>
+    <strong>{title}</strong>
+    <p>{task}</p>
+  </div>
+  <CopyPrompt name={name} />
+</aside>
+
+<style>
+  .prompt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 24px;
+    align-items: start;
+    margin-block: 1.5rem;
+    padding: 18px 20px;
+    border: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-6);
+  }
+
+  strong {
+    color: var(--sl-color-white);
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .prompt :global(button) {
+    min-width: 116px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sl-color-accent);
+    color: #fff;
+    font: 600 14px/1.2 var(--text);
+    cursor: pointer;
+  }
+
+  .prompt :global(button:focus-visible) {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 40rem) {
+    .prompt {
+      grid-template-columns: 1fr;
+    }
+
+    .prompt :global(button) {
+      justify-self: start;
+    }
+  }
+</style>

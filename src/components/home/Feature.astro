@@ -1,13 +1,18 @@
 ---
+import CopyPrompt from '../CopyPrompt.astro'
+
+import type { PromptName } from '../../prompts'
+
 interface Props {
   name: string
   title: string
   docs: string
+  prompt?: PromptName
   width: number
   height: number
 }
 
-const { name, title, docs, width, height } = Astro.props
+const { name, title, docs, prompt, width, height } = Astro.props
 ---
 
 <section class={`feature ${name}`} data-feature={name}>
@@ -31,7 +36,10 @@ const { name, title, docs, width, height } = Astro.props
     </div>
     <div class="code">
       <pre data-code></pre>
-      <a href={docs}>Read the docs</a>
+      <div class="links">
+        <a href={docs}>Read the docs</a>
+        {prompt && <CopyPrompt name={prompt} />}
+      </div>
     </div>
   </div>
 </section>
@@ -161,8 +169,16 @@ const { name, title, docs, width, height } = Astro.props
     min-width: 0;
   }
 
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+  }
+
   .code a {
-    justify-self: start;
     font-size: 16px;
     font-weight: 600;
     text-underline-offset: 4px;

@@ -1,0 +1,23 @@
+---
+import { prompts } from '../prompts'
+
+import type { PromptName } from '../prompts'
+
+interface Props {
+  name: PromptName
+}
+
+const { title, text } = prompts[Astro.props.name]
+---
+
+<button
+  type="button"
+  data-copy={text}
+  title={`For your coding agent: ${title.toLowerCase()}`}
+>
+  <span aria-live="polite">Copy prompt</span>
+</button>
+
+<script>
+  import '../scripts/copy'
+</script>

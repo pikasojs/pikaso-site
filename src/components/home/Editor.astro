@@ -1,5 +1,6 @@
 ---
 import Tool from './Tool.astro'
+import CopyPrompt from '../CopyPrompt.astro'
 import { designs } from '../../designs'
 import { getLayerIcon } from '../../icons'
 
@@ -150,9 +151,12 @@ const layers = first.json.shapes
     <span>
       This is a live editor. The panels are plain HTML, the design is Pikaso.
     </span>
-    <button data-demo hidden>
-      Play the demo
-    </button>
+    <div>
+      <button data-demo hidden>
+        Play the demo
+      </button>
+      <CopyPrompt name="editor" />
+    </div>
   </div>
 </section>
 
@@ -491,7 +495,12 @@ const layers = first.json.shapes
     font-size: 16px;
   }
 
-  .under button {
+  .under div {
+    display: flex;
+    gap: 24px;
+  }
+
+  .under :global(button) {
     padding: 0;
     border: 0;
     background: none;

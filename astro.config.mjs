@@ -47,6 +47,7 @@ export default defineConfig({
             )
           ]
         },
+        { label: 'Build with AI', items: pages('ai', 'agents') },
         {
           label: 'On the board',
           items: pages(

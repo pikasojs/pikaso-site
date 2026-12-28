@@ -1,4 +1,5 @@
 ---
+import CopyPrompt from '../CopyPrompt.astro'
 import { homes } from '../../designs'
 
 const [first] = homes
@@ -36,6 +37,7 @@ editor.export.toImage()`
         Save a design once as a template. After that your users only type the
         details, and Pikaso puts them in place. It runs on a server too, so a
         list of 500 homes becomes 500 posts. Try it below.
+        <CopyPrompt name="template" />
       </p>
     </div>
 
@@ -128,6 +130,21 @@ editor.export.toImage()`
   p {
     color: var(--ink-text);
     font-size: 18.5px;
+  }
+
+  p :global(button) {
+    display: block;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #ffffff1c;
+    color: #fff;
+    font: 600 15px/1 var(--text);
+  }
+
+  p :global(button:hover) {
+    background: #ffffff33;
   }
 
   h3 {

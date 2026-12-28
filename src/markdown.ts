@@ -16,24 +16,28 @@ export interface MarkdownPage {
  * examples in it
  */
 function toMarkdown(source: string) {
-  return source
-    .replace(/^import .* from '(\.\.\/|@astrojs).*'\n/gm, '')
-    .replace(
-      /<Example\s+name="([^"]+)"[^>]*\/>/g,
-      (_, name: string) => `\`\`\`ts\n${readExample(name).code}\n\`\`\``
-    )
-    .replace(/^ *<TabItem label="([^"]+)">$/gm, '$1:')
-    .replace(/^ *<\/?(Tabs|TabItem)[^>]*>\n/gm, '')
-    .replace(/^:::\w+\[(.+)\]$/gm, '**$1**\n')
-    .replace(/^:::\n/gm, '')
-    .replace(/<\/?(span|div)[^>]*>/g, '')
-    .replace(
-      /\]\(\/((?:docs|api)\/[\w-]+)\/(#[\w-]+)?\)/g,
-      `](${site.url}/$1.md)`
-    )
-    .replace(/\]\(\//g, `](${site.url}/`)
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()
+  return (
+    source
+      .replace(/^import .* from '(\.\.\/|@astrojs).*'\n/gm, '')
+      .replace(
+        /<Example\s+name="([^"]+)"[^>]*\/>/g,
+        (_, name: string) => `\`\`\`ts\n${readExample(name).code}\n\`\`\``
+      )
+      .replace(/^<Prompt name="\w+" \/>\n/gm, '')
+      .replace(/^ *<TabItem label="([^"]+)">$/gm, '$1:')
+      .replace(/^ *<\/?(Tabs|TabItem)[^>]*>\n/gm, '')
+      .replace(/^:::\w+\[(.+)\]$/gm, '**$1**\n')
+      .replace(/^:::\n/gm, '')
+      // the tags around the text, not the ones in the code
+      .replace(/(```[\s\S]*?```)|<\/?(?:span|div)[^>]*>/g, '$1')
+      .replace(
+        /\]\(\/((?:docs|api)\/[\w-]+)\/(#[\w-]+)?\)/g,
+        `](${site.url}/$1.md)`
+      )
+      .replace(/\]\(\//g, `](${site.url}/`)
+      .replace(/\n{3,}/g, '\n\n')
+      .trim()
+  )
 }
 
 /**

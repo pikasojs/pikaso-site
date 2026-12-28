@@ -130,9 +130,12 @@ export async function startSpeed(section: HTMLElement, stage: HTMLElement) {
     editor.selection.deselectAll()
     measure('undone', () => editor.undo())
   })
-  editor.on(['history:create', 'history:undo', 'history:redo'], () => {
-    undo.disabled = editor.history.getStep() < 0
-  })
+  editor.on(
+    ['history:create', 'history:undo', 'history:redo', 'history:reset'],
+    () => {
+      undo.disabled = editor.history.getStep() < 0
+    }
+  )
 
   // shortcut: no marquee over many dots, when Pikaso drags thousands at once
   editor.on('selection:change', () => {
