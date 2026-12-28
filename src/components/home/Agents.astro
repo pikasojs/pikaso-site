@@ -1,0 +1,129 @@
+---
+import { prompts } from '../../prompts'
+import { site } from '../../site'
+import CopyPrompt from '../CopyPrompt.astro'
+
+const [task] = prompts.editor.text.split('\n\n')
+---
+
+<section class="wide">
+  <div class="words">
+    <h2>Let your coding agent build it</h2>
+    <p>
+      Pikaso has a skill for Claude Code, Cursor, Codex and other agents. It
+      teaches them version 4 and the usual mistakes, and gives them a small
+      editor to start from.
+    </p>
+    <a href="/docs/ai/">About the skill, and more prompts</a>
+  </div>
+  <ol>
+    <li>
+      <h3>Install the skill in your project</h3>
+      <code>{site.skill}</code>
+      <button type="button" data-copy={site.skill}>
+        <span aria-live="polite">Copy</span>
+      </button>
+    </li>
+    <li>
+      <h3>Ask for what you need</h3>
+      <p>{task}</p>
+      <CopyPrompt name="editor" />
+    </li>
+  </ol>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 40px 64px;
+    align-items: center;
+    margin-top: 120px;
+  }
+
+  h2 {
+    font-size: clamp(36px, 4.4vw, 64px);
+  }
+
+  .words p {
+    max-width: 27em;
+    margin: 20px 0;
+    color: #4b3855;
+  }
+
+  a {
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    border-radius: 14px;
+    background: var(--ink-deep);
+    color: #f1e6f5;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 24px;
+    align-items: end;
+    padding: 28px clamp(20px, 2.6vw, 36px);
+  }
+
+  li + li {
+    border-top: 1px solid var(--ink-line);
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    font: 700 18px/1.3 var(--text);
+    letter-spacing: 0;
+  }
+
+  code {
+    align-self: center;
+    color: #ff9a82;
+    font: 500 clamp(14px, 1.3vw, 18px) / 1.5 var(--mono);
+  }
+
+  li p {
+    color: var(--ink-text);
+    font-size: 16px;
+  }
+
+  li :global(button) {
+    min-width: 116px;
+    padding: 13px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--coral);
+    color: var(--ink-deep);
+    font: 700 15px/1 var(--text);
+  }
+
+  li :global(button:hover) {
+    background: var(--coral-light);
+  }
+
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 80px;
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li :global(button) {
+      justify-self: start;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/copy'
+</script>
