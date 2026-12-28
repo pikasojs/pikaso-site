@@ -1,6 +1,7 @@
 import { ImageModel, LabelModel, TextModel } from 'pikaso'
 
 import { designs } from '../designs'
+import { getIcon, getLayerIcon } from '../icons'
 import {
   connectButtons,
   createBoard,
@@ -9,8 +10,9 @@ import {
   whenNear
 } from './board'
 import { DemoCursor } from './demo-cursor'
+import { getStyle, isLine } from './shape-style'
 
-import type { ShapeModel } from 'pikaso'
+import type { SelectedTextStyle, ShapeModel, TextStyleName } from 'pikaso'
 
 import type { Design } from '../designs'
 
@@ -27,6 +29,8 @@ export async function startEditor(root: HTMLElement) {
 
   const stage = find('[data-board]')
   let design = designs[0]
+  // the style of the letters that are selected while a text is edited
+  let letters: SelectedTextStyle | undefined
   const editor = createBoard(stage, design)
 
   // loading a design gives the editor a new selection and history,
@@ -61,12 +65,14 @@ export async function startEditor(root: HTMLElement) {
         shape.updateTag({ fill })
       } else if (shape instanceof TextModel) {
         shape.updateStyle({ fill })
+      } else if (isLine(shape)) {
+        shape.update({ stroke: fill })
       } else {
         shape.update({ fill, fillPriority: 'color' })
       }
     })
 
-  const toggleStyle = (name: 'bold' | 'italic' | 'underline') =>
+  const toggleStyle = (name: TextStyleName) =>
     eachSelected(shape => {
       if (shape instanceof TextModel || shape instanceof LabelModel) {
         shape.toggleStyle(name)
@@ -103,15 +109,33 @@ export async function startEditor(root: HTMLElement) {
     find<HTMLButtonElement>('[data-do=undo]').disabled = step < 0
     find<HTMLButtonElement>('[data-do=redo]').disabled =
       step >= editor.history.getList().length - 1
-    find('[data-do=crop]').textContent =
-      isImage && shape.isCropping ? 'Done' : 'Crop'
 
-    find('[data-colors]').replaceChildren(...design.colors.map(createDot))
-    find('[data-layers]').replaceChildren(
-      ...[...editor.board.activeShapes]
-        .sort((one, other) => other.node.zIndex() - one.node.zIndex())
-        .map(createLayer)
+    const layers = editor.board.shapes
+      .filter(({ isDeleted }) => !isDeleted)
+      .sort((one, other) => other.node.zIndex() - one.node.zIndex())
+    const isTop = list.length === 1 && shape === layers[0]
+    const isBottom = list.length === 1 && shape === layers.at(-1)
+
+    find<HTMLButtonElement>('[data-do=front]').disabled = isTop
+    find<HTMLButtonElement>('[data-do=forward]').disabled = isTop
+    find<HTMLButtonElement>('[data-do=back]').disabled = isBottom
+    find<HTMLButtonElement>('[data-do=backward]').disabled = isBottom
+
+    const style = shape && getStyle(shape, letters)
+
+    setPressed('bold', style?.bold)
+    setPressed('italic', style?.italic)
+    setPressed('underline', style?.underline)
+    setPressed('strikethrough', style?.strikethrough)
+    setPressed('crop', isImage && shape.isCropping)
+    find('[data-do=crop]').title =
+      isImage && shape.isCropping ? 'Finish the crop' : 'Crop'
+    setPressed('gray', isImage && shape.filters.length > 0)
+
+    find('[data-colors]').replaceChildren(
+      ...design.colors.map(color => createDot(color, color === style?.fill))
     )
+    showLayers(layers)
 
     root
       .querySelectorAll<HTMLElement>('[data-design]')
@@ -123,13 +147,29 @@ export async function startEditor(root: HTMLElement) {
       )
   }
 
-  const createDot = (color: string) => {
+  const setPressed = (name: string, isPressed = false) =>
+    find(`[data-do=${name}]`).setAttribute('aria-pressed', String(isPressed))
+
+  // the rows are made again, so the focus moves to the same button of the list
+  const showLayers = (layers: ShapeModel[]) => {
+    const rows = find('[data-layers]')
+    const getButtons = () => [...rows.querySelectorAll('button')]
+    const focused = getButtons().findIndex(
+      button => button === document.activeElement
+    )
+
+    rows.replaceChildren(...layers.map(createLayer))
+    getButtons()[focused]?.focus()
+  }
+
+  const createDot = (color: string, isPressed: boolean) => {
     const button = document.createElement('button')
 
     button.className = 'dot'
     button.dataset.color = color
     button.style.setProperty('--color', color)
     button.setAttribute('aria-label', `Use the color ${color}`)
+    button.setAttribute('aria-pressed', String(isPressed))
     button.addEventListener('click', () => setColor(color))
 
     return button
@@ -138,15 +178,37 @@ export async function startEditor(root: HTMLElement) {
   const createLayer = (shape: ShapeModel) => {
     const row = document.createElement('li')
     const button = document.createElement('button')
-
+    const eye = document.createElement('button')
+    const { isVisible } = shape
     const isSelected = editor.selection.list.includes(shape)
 
-    button.textContent = getName(shape)
+    row.toggleAttribute('data-selected', isSelected)
+    row.toggleAttribute('data-hidden', !isVisible)
+
+    button.innerHTML = getLayerIcon(shape.type)
+    button.append(getName(shape))
+    button.disabled = !isVisible
     button.setAttribute('aria-pressed', String(isSelected))
-    button.addEventListener('click', () =>
-      isSelected ? shape.deselect() : shape.select()
+    // like on the board, a key adds the layer to the selected ones
+    button.addEventListener('click', ({ shiftKey, metaKey, ctrlKey }) => {
+      const { selection } = editor
+      const isAlone = isSelected && selection.list.length === 1
+
+      if (shiftKey || metaKey || ctrlKey) {
+        selection.toggle(shape)
+      } else {
+        selection.multi(isAlone ? [] : [shape])
+      }
+    })
+
+    eye.className = 'eye'
+    eye.innerHTML = getIcon(isVisible ? 'shown' : 'hidden')
+    eye.title = isVisible ? 'Hide' : 'Show'
+    eye.setAttribute('aria-label', `${eye.title} ${getName(shape)}`)
+    eye.addEventListener('click', () =>
+      isVisible ? shape.hide() : shape.show()
     )
-    row.append(button)
+    row.append(button, eye)
 
     return row
   }
@@ -157,6 +219,7 @@ export async function startEditor(root: HTMLElement) {
     bold: toggleStyle('bold'),
     italic: toggleStyle('italic'),
     underline: toggleStyle('underline'),
+    strikethrough: toggleStyle('strikethrough'),
     crop: () => {
       const [shape] = editor.selection.list
 
@@ -172,6 +235,9 @@ export async function startEditor(root: HTMLElement) {
     ),
     flip: () => editor.flip.horizontal(editor.selection.list),
     duplicate: () => editor.selection.duplicate(),
+    back: () => editor.selection.sendToBack(),
+    backward: () => editor.selection.sendBackward(),
+    forward: () => editor.selection.bringForward(),
     front: () => editor.selection.bringToFront(),
     delete: () => editor.selection.delete(),
     open: button => open(button.dataset.design ?? ''),
@@ -189,6 +255,14 @@ export async function startEditor(root: HTMLElement) {
     ['selection:change', 'history:create', 'history:undo', 'history:redo'],
     update
   )
+  editor.on('text:select', ({ data }) => {
+    letters = data.style
+    update()
+  })
+  editor.on('text:editend', () => {
+    letters = undefined
+    update()
+  })
 
   await open(design.id)
   enableSnapping(editor)

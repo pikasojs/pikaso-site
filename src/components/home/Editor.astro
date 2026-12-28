@@ -1,8 +1,12 @@
 ---
+import Tool from './Tool.astro'
 import { designs } from '../../designs'
+import { getLayerIcon } from '../../icons'
 
 const [first] = designs
-const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
+const layers = first.json.shapes
+  .map(({ attrs, type }) => ({ name: String(attrs.id), type: String(type) }))
+  .reverse()
 ---
 
 <section
@@ -61,30 +65,70 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
     <aside>
       <h2>Layers</h2>
       <ul data-layers>
-        {layers.map(name => (
+        {layers.map(({ name, type }) => (
           <li>
-            <button>{name}</button>
+            <button>
+              <Fragment set:html={getLayerIcon(type)} />
+              {name}
+            </button>
           </li>
         ))}
       </ul>
 
-      <h2 data-chosen>Settings</h2>
-      <p data-for="none">Click anything on the design to change it.</p>
-      <div class="set" data-for="text" hidden>
-        <button data-do="bold">Bold</button>
-        <button data-do="italic">Italic</button>
-        <button data-do="underline">Underline</button>
-      </div>
-      <div class="set" data-for="image" hidden>
-        <button data-do="crop">Crop</button>
-        <button data-do="gray">Black and white</button>
-        <button data-do="flip">Flip</button>
-      </div>
-      <div class="set" data-for="color" data-colors hidden></div>
-      <div class="set" data-for="any" hidden>
-        <button data-do="duplicate">Duplicate</button>
-        <button data-do="front">To front</button>
-        <button data-do="delete">Delete</button>
+      <div class="settings">
+        <div class="title">
+          <h2 data-chosen>Settings</h2>
+          <div class="tools" data-for="any" hidden>
+            <Tool action="duplicate" title="Duplicate" />
+            <Tool action="delete" title="Delete" />
+          </div>
+        </div>
+        <p data-for="none">
+          Click anything on the design to change it. Double-click a text to
+          write.
+        </p>
+        <div class="row" data-for="text" role="group" aria-label="Style" hidden>
+          <span>Style</span>
+          <div class="tools">
+            <Tool action="bold" title="Bold" />
+            <Tool action="italic" title="Italic" />
+            <Tool action="underline" title="Underline" />
+            <Tool action="strikethrough" title="Strikethrough" />
+          </div>
+        </div>
+        <div
+          class="row"
+          data-for="image"
+          role="group"
+          aria-label="Photo"
+          hidden
+        >
+          <span>Photo</span>
+          <div class="tools">
+            <Tool action="crop" title="Crop" />
+            <Tool action="gray" title="Black and white" />
+            <Tool action="flip" title="Flip" />
+          </div>
+        </div>
+        <div
+          class="row"
+          data-for="color"
+          role="group"
+          aria-label="Color"
+          hidden
+        >
+          <span>Color</span>
+          <div class="colors" data-colors></div>
+        </div>
+        <div class="row" data-for="any" role="group" aria-label="Order" hidden>
+          <span>Order</span>
+          <div class="tools">
+            <Tool action="back" title="To the back" />
+            <Tool action="backward" title="One step back" />
+            <Tool action="forward" title="One step forward" />
+            <Tool action="front" title="To the front" />
+          </div>
+        </div>
       </div>
     </aside>
 
@@ -212,81 +256,187 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
   }
 
   aside {
-    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    padding-top: 18px;
     border-left: 1px solid var(--line);
     font-size: 15px;
   }
 
   aside h2 {
-    margin: 0 0 10px 4px;
+    margin: 0;
     font: 700 15px/1.2 var(--text);
     letter-spacing: 0;
   }
 
-  aside h2:not(:first-child) {
-    margin-top: 24px;
+  aside > h2 {
+    padding: 0 20px 10px;
   }
 
   aside p {
-    padding: 0 4px;
     color: var(--muted);
   }
 
-  /* a longer list scrolls, so the page doesn't move with the selection */
+  /* takes the rest of the height, so a long list scrolls */
   ul {
     display: grid;
+    flex: 1 1 0;
     gap: 2px;
-    max-height: 372px;
+    align-content: start;
+    min-height: 0;
     margin: 0;
-    padding: 0;
+    padding: 0 12px;
     overflow-y: auto;
     list-style: none;
   }
 
-  .editor ul :global(button) {
-    width: 100%;
-    padding-block: 6px;
+  /* the script makes the rows again after each change */
+  ul :global(li) {
+    display: flex;
+    border-radius: 8px;
+  }
+
+  ul :global(li:hover) {
+    background: var(--desk);
+  }
+
+  ul :global(li[data-selected]) {
+    background: #dfeaff;
+    color: #0b4fb8;
+  }
+
+  .editor ul :global(button),
+  .editor ul :global(button:hover) {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    padding: 6px 8px;
+    background: none;
     text-align: left;
     font-weight: 500;
   }
 
-  ul :global(button[aria-pressed='true']) {
-    background: #dfeaff;
-    color: #0b4fb8;
+  .editor ul :global(li[data-selected] button) {
     font-weight: 700;
   }
 
-  .set {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  ul :global(svg) {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    opacity: 0.6;
   }
 
-  .set + .set {
+  .editor ul :global(.eye) {
+    flex: none;
+  }
+
+  ul :global(li[data-hidden]) {
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    ul :global(li:not(:hover, :focus-within, [data-hidden]) .eye) {
+      opacity: 0;
+    }
+  }
+
+  ul :global(.eye:hover svg) {
+    opacity: 1;
+  }
+
+  /* as tall as the settings of a text, so the list above stays as it is */
+  .settings {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-height: 197px;
     margin-top: 10px;
+    padding: 12px 16px 16px 20px;
+    border-top: 1px solid var(--line);
   }
 
-  .set :global(button) {
+  .title,
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .title .tools {
+    background: none;
+  }
+
+  .row {
+    grid-template-columns: 52px 1fr;
+  }
+
+  .row > span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .tools {
+    display: flex;
+    gap: 2px;
+    border-radius: 9px;
     background: var(--desk);
   }
 
-  .set :global(button:hover) {
-    background: var(--ink);
-    color: #fff;
+  .tools :global(button) {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
   }
 
-  .set :global(.dot),
-  .set :global(.dot:hover) {
-    width: 34px;
-    height: 34px;
+  .tools :global(button:hover) {
+    background: var(--line);
+  }
+
+  .tools :global(button:disabled) {
+    background: none;
+    opacity: 0.3;
+  }
+
+  .tools :global(button[aria-pressed='true']) {
+    background: #cfe0ff;
+    color: #0b4fb8;
+  }
+
+  .tools :global([data-do='delete']:hover) {
+    background: #ffe3df;
+    color: #b3200e;
+  }
+
+  .colors {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+
+  .colors :global(.dot),
+  .colors :global(.dot:hover) {
+    width: 26px;
+    height: 26px;
     padding: 0;
     border-radius: 50%;
     background: var(--color);
-    box-shadow: inset 0 0 0 1px #0002;
+    box-shadow: inset 0 0 0 1px #0003;
   }
 
-  .set :global(.dot:hover) {
+  .colors :global(.dot:hover) {
     scale: 1.12;
+  }
+
+  .colors :global(.dot[aria-pressed='true']) {
+    outline: 2.5px solid var(--blue);
+    outline-offset: 2.5px;
   }
 
   .cursor {
@@ -305,6 +455,13 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
 
   .cursor[data-pressed] svg {
     scale: 0.84;
+  }
+
+  /* at the right edge the words are on the other side */
+  .cursor[data-turned] span {
+    right: 6px;
+    left: auto;
+    border-radius: 12px 4px 12px 12px;
   }
 
   .cursor span {
@@ -384,13 +541,22 @@ const layers = first.json.shapes.map(({ attrs }) => String(attrs.id)).reverse()
       white-space: nowrap;
     }
 
+    /* the settings come first, close to the board */
     aside {
+      padding: 0 0 14px;
       border: 0;
     }
 
+    .settings {
+      order: -1;
+      margin: 0 0 14px;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
     ul {
+      flex: none;
       grid-template-columns: 1fr 1fr;
-      max-height: none;
     }
   }
 </style>

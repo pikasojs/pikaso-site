@@ -1,0 +1,14 @@
+---
+import { getIcon, type IconName } from '../../icons'
+
+interface Props {
+  action: IconName
+  title: string
+}
+
+const { action, title } = Astro.props
+---
+
+<button data-do={action} title={title} aria-label={title}>
+  <Fragment set:html={getIcon(action)} />
+</button>

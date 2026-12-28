@@ -70,6 +70,37 @@ export async function checkHome(page, server) {
     'a selection moves the page'
   )
 
+  const isPressed = async name =>
+    (await button(name).getAttribute('aria-pressed')) === 'true'
+
+  expect(await isPressed('bold'), 'the panel does not show that a text is bold')
+  await button('bold').click()
+  expect(!(await isPressed('bold')), 'the panel does not follow a style')
+  await button('front').click()
+  expect(await button('front').isDisabled(), 'a top layer can go up')
+  expect(
+    (await layers.first().textContent()).trim() === 'Headline',
+    'the list does not follow the order'
+  )
+
+  const total = await layers.count()
+
+  await editor.getByRole('button', { name: 'Hide Cat' }).click()
+  expect((await layers.count()) === total, 'a hidden layer leaves the list')
+  await editor.getByRole('button', { name: 'Show Cat' }).click()
+  expect(
+    await editor.getByRole('button', { name: 'Hide Cat' }).count(),
+    'a hidden layer does not come back'
+  )
+
+  // the handle for rotating a sticker must not cover the next one
+  await click(402, 397)
+  await click(372, 449)
+  expect(
+    (await chosen.textContent()) === 'Standup',
+    'the handle of a sticker covers the next one'
+  )
+
   await open('thumbnail')
   await click(560, 90)
   expect(
@@ -94,6 +125,17 @@ export async function checkHome(page, server) {
     (await chosen.textContent()) === 'Big price',
     'a click on a layer selects nothing'
   )
+  await layers.getByText('Versus').click()
+  expect(
+    (await chosen.textContent()) === 'Versus',
+    'a click on another layer keeps the first one selected'
+  )
+  await layers.getByText('Big price').click({ modifiers: ['Shift'] })
+  expect(
+    (await chosen.textContent()) === '2 layers',
+    'a click with Shift does not add a layer'
+  )
+  await layers.getByText('Big price').click()
 
   await editor.locator('[data-color="#ffffff"]').click()
   expect(await isUndoable(), 'a color is not a step of the history')
@@ -110,7 +152,7 @@ export async function checkHome(page, server) {
   await open('story')
   await click(240, 260)
   await button('crop').click()
-  expect((await button('crop').textContent()) === 'Done', 'no cropping')
+  expect(await isPressed('crop'), 'no cropping')
 
   const [x, y] = await point(357, 320)
 

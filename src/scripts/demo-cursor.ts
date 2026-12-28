@@ -124,7 +124,7 @@ export class DemoCursor {
     await this.type('Punch line', '', 'meetings.', 'Mondays.', run)
 
     this.say('Delete a layer')
-    await this.click(this.getPoint(362, 498), run)
+    await this.click(this.getPoint(352, 503), run)
     await this.click(this.getMiddle('[data-do=delete]'), run)
   }
 
@@ -306,6 +306,7 @@ export class DemoCursor {
     const { x, y } = this.position
 
     this.cursor.style.translate = `${x}px ${y}px`
+    this.cursor.toggleAttribute('data-turned', x > this.root.offsetWidth - 170)
   }
 
   private press() {
