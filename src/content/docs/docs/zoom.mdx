@@ -5,21 +5,26 @@ description: Zoom to a scale, around the pointer or to the selection, and move t
 
 import Example from '../../../components/Example.astro'
 
+Zoom in to place something exactly, and pan to get to another part of the board.
+
 <Example name="zoom" />
 
-|                      |                                                        |
-| -------------------- | ------------------------------------------------------ |
-| `zoom.to(scale)`     | Zooms to a scale. 1 is the normal size                 |
-| `zoom.by(ratio)`     | Zooms in or out from where it is now                   |
-| `zoom.pan({ x, y })` | Moves the view                                         |
-| `zoom.fit(shapes)`   | Shows these shapes as large as possible, or all shapes |
-| `zoom.reset()`       | Goes back to the normal view                           |
+The zoom only changes the view. It isn't part of the history, the exported image or the JSON.
 
-The zoom only changes the view. It isn't part of the history, the exported image or the JSON. It pauses while the board is being cropped.
+|                          |                                                        |
+| ------------------------ | ------------------------------------------------------ |
+| `zoom.to(scale, point?)` | Zooms to a scale. 1 is the normal size                 |
+| `zoom.by(ratio, point?)` | Zooms in or out from where it is now                   |
+| `zoom.pan({ x, y })`     | Moves the view                                         |
+| `zoom.fit(shapes?)`      | Shows these shapes as large as possible, or all shapes |
+| `zoom.reset()`           | Goes back to the normal view                           |
+| `zoom.scale`             | The scale now                                          |
+
+They are in `editor.zoom`. The `point` stays in its place while the board grows around it. Without one, that is the center.
 
 ## Zoom with the mouse wheel
 
-`to()` and `by()` take a point that stays in its place:
+This works as in most design tools: the wheel, or two fingers on a trackpad, moves the view. With Ctrl or Cmd, or a pinch on the trackpad, it zooms around the pointer.
 
 ```ts
 const { stage } = editor.board
@@ -27,16 +32,56 @@ const { stage } = editor.board
 stage.on('wheel', ({ evt }) => {
   evt.preventDefault()
 
-  editor.zoom.by(evt.deltaY > 0 ? 0.9 : 1.1, stage.getPointerPosition())
+  if (evt.ctrlKey || evt.metaKey) {
+    editor.zoom.by(evt.deltaY > 0 ? 0.95 : 1.05, stage.getPointerPosition())
+    return
+  }
+
+  editor.zoom.pan({ x: -evt.deltaX, y: -evt.deltaY })
 })
 ```
 
+:::caution
 This listener belongs to the stage, so add it again after `load()` and `reset()`, which make a new one.
+:::
 
-## Show the scale
+## Buttons and a percentage
+
+There is no smallest or largest scale. Set your own:
 
 ```ts
+const zoomTo = (scale: number) =>
+  editor.zoom.to(Math.min(Math.max(scale, 0.25), 8))
+
+const zoomIn = document.getElementById('zoom-in') as HTMLButtonElement
+
+zoomIn.addEventListener('click', () => zoomTo(editor.zoom.scale * 1.25))
+```
+
+`board:zoom` comes with every change of the view:
+
+```ts
+const label = document.getElementById('zoom-scale') as HTMLElement
+
 editor.on('board:zoom', ({ data }) => {
-  console.log(`${Math.round(data.scale * 100)}%`)
+  label.textContent = `${Math.round(data.scale * 100)}%`
 })
 ```
+
+## Zoom to the selection
+
+`fit()` leaves no space around the shapes. Zoom out a little to get some:
+
+```ts
+editor.zoom.fit(editor.selection.list)
+editor.zoom.by(0.9)
+```
+
+Without shapes, `fit()` does nothing.
+
+## Good to know
+
+- The handles, the [size tag](/docs/size-tag/) and the snap lines keep their size on the screen.
+- While the [board is being cropped](/docs/cropping/), the zoom goes back to the normal view and stays off.
+- A loaded design starts with the normal view.
+- To show a large design in a small container, use [`rescale()`](/docs/settings/#a-design-that-is-larger-than-its-container) instead. 100% is then the whole board.

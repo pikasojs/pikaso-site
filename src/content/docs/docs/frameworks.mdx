@@ -96,10 +96,21 @@ To draw images on the server, see [Node](/docs/node/).
 
 ## When the page changes its size
 
-A board that is larger than its container shrinks to fit. Tell it when the container has a new size:
+`rescale()` shows a board that is larger than its container smaller, so all of it fits. Call it once after creating the editor, and each time the container has a new size:
 
 ```ts
 const observer = new ResizeObserver(() => editor.rescale())
 
 observer.observe(document.getElementById('board') as HTMLDivElement)
 ```
+
+A `ResizeObserver` also runs once at the start, so this covers both.
+
+The size of the design doesn't change, only how large it is on the screen. Positions, the export and the JSON stay the same.
+
+## Common mistakes
+
+- **Two editors in one container.** In development, React runs effects twice. The hook handles that. If you create the editor yourself, call `destroy()` in the cleanup of the effect.
+- **The editor in reactive state.** Vue's `ref`, and stores that wrap what you put in them, break Konva. Keep the editor in a plain variable, a `shallowRef` or a React `useRef`.
+- **`editor.board` in a variable.** `load()` and `reset()` make a new board. Read it from `editor` each time.
+- **Shapes as the state of your app.** Let the board be the one place that holds the design. Listen to [events](/docs/events/) to update your panels, and save the [JSON](/docs/json/).

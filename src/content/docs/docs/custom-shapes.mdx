@@ -3,6 +3,8 @@ title: Custom shapes
 description: Add your own kind of shape that people can draw, edit, save and undo like the built-in ones.
 ---
 
+Write your own shape when the built-in ones can't do it: it needs a drawing of its own, its own methods, or a tool that people draw it with. If you only need one SVG path, `editor.shapes.svg.insert({ data })` is enough.
+
 A shape has two classes: a model, which is the shape on the board, and a drawer, which makes it. This is a heart.
 
 ## 1. The model
@@ -96,6 +98,34 @@ const editor = new Pikaso<Shapes>(
 editor.shapes.heart.insert({ x: 100, y: 100, scale: { x: 6, y: 6 } })
 ```
 
-It can be selected, saved, loaded and undone like any other shape, and `editor.shapes.heart.draw({})` lets the user draw it.
+The heart can be selected, resized, saved, loaded and undone like any other shape. Without the last two methods of the drawer, it can still be inserted, but not drawn. With them, this lets people draw it:
 
-If you only need one SVG path without your own class, `editor.shapes.svg.insert({ data })` is enough.
+```js
+editor.shapes.heart.draw({})
+```
+
+## Its own methods
+
+Add them to the model. Change the shape with `this.update()`, so each call is a step of the [history](/docs/undo/):
+
+```ts
+import { ShapeModel } from 'pikaso'
+
+import type { Konva } from 'pikaso'
+
+export class HeartModel extends ShapeModel<Konva.Path, Konva.PathConfig> {
+  public get type() {
+    return 'heart'
+  }
+
+  public breakUp() {
+    this.update({ fill: '#8a8494', dash: [2, 1], stroke: '#2a033a' })
+  }
+}
+```
+
+## Good to know
+
+- **Register it everywhere.** A page or a [server](/docs/node/) that loads a design with a heart needs the same registration, or the design can't be loaded.
+- **Only the options of the node are saved.** A field of your class is gone after loading. Keep such a value on the node, with `this.update({ mood: 'happy' })` and `this.node.getAttr('mood')`.
+- **Any Konva shape works.** For a drawing that no SVG path can describe, use a [`Konva.Shape`](https://konvajs.org/api/Konva.Shape.html) with a `sceneFunc`. Take `Konva` from `pikaso`, so both use the same copy.

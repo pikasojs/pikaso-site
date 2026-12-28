@@ -3,11 +3,17 @@ title: Node
 description: Draw designs, fill templates and export images on a server with the same code as in the browser.
 ---
 
-The editor also runs in Node, without a page. Install `canvas` next to it:
+The editor also runs in Node, without a page or a browser. Use it to make images on a server: from a [template](/docs/templates/), for a preview of a saved design, or for a file that is larger than a phone can make.
+
+## Install
+
+`canvas` does the drawing. Install it next to Pikaso:
 
 ```sh
 npm install pikaso konva canvas
 ```
+
+## An image from a template
 
 ```ts
 import { writeFile } from 'node:fs/promises'
@@ -22,9 +28,13 @@ await editor.fillTemplate({ city: 'Lisbon' })
 const blob = await editor.export.toBlob()
 
 await writeFile('lisbon.png', Buffer.from(await blob.arrayBuffer()))
+
+editor.destroy()
 ```
 
-There is no container, so the board needs a `width` and a `height`.
+There is no container, so the board needs a `width` and a `height`. `load()` then gives it the size of the design.
+
+An editor has one board. If your server makes several images at the same time, create an editor for each one, and `destroy()` it at the end.
 
 ## Fonts
 
@@ -39,7 +49,11 @@ registerFont('fonts/Gabarito-Bold.ttf', {
 })
 ```
 
+`family` is the name that the design uses as `fontFamily`. With a missing font, the server draws the text in another one, and it may break its lines in other places.
+
 ## Images
+
+PNG, JPEG, GIF and SVG work. `canvas` can't read WebP, so convert those files first, or let your image server do it in `resolveImage`.
 
 Images are loaded from their URLs. `load()` doesn't read local files unless you allow it, because a design from a user could point to any file of the server:
 
@@ -48,6 +62,18 @@ await editor.load(json, {
   resolveImage: url => `./public${url}`
 })
 ```
+
+`editor.shapes.image.insert()` reads a local path directly, because there it is your code that chooses it.
+
+:::caution[Designs from users]
+Check each URL in `resolveImage`. Otherwise a design can make your server request addresses in your own network. There is [an example](/docs/json/#change-the-urls-while-loading).
+:::
+
+## What is different from the browser
+
+- There is no user, so drawing, text editing and the keyboard do nothing.
+- The export makes PNG and JPEG. WebP becomes a PNG.
+- CSS filters other than `blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` don't work.
 
 ## Servers that are bundled
 

@@ -21,14 +21,32 @@ const editor = new Pikaso({
 
 ## Board
 
-| Setting                    | Default                   |                                                                                              |
-| -------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
-| `container`                |                           | The element that the board goes in                                                           |
-| `width`, `height`          | the size of the container | The size of the design in pixels. A board that is larger than its container is shown smaller |
-| `containerClassName`       | `'pikaso'`                | The class of the board's element                                                             |
-| `disableCanvasContextMenu` | `true`                    | Turns off the browser's right-click menu on the board                                        |
-| `image.crossOrigin`        | `'anonymous'`             | How [images of other domains](/docs/images/#images-of-other-domains) are requested           |
-| `text.editable`            | `true`                    | Whether a double click [edits a text](/docs/text/#editing)                                   |
+| Setting                    | Default                   |                                                                                                                                |
+| -------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `container`                |                           | The element that the board goes in                                                                                             |
+| `width`, `height`          | the size of the container | The size of the design in pixels. If it is larger than the container, see [below](#a-design-that-is-larger-than-its-container) |
+| `containerClassName`       | `'pikaso'`                | The class of the board's element                                                                                               |
+| `disableCanvasContextMenu` | `true`                    | Turns off the browser's right-click menu on the board                                                                          |
+| `image.crossOrigin`        | `'anonymous'`             | How [images of other domains](/docs/images/#images-of-other-domains) are requested                                             |
+| `text.editable`            | `true`                    | Whether a double click [edits a text](/docs/text/#editing-on-the-board)                                                        |
+
+### A design that is larger than its container
+
+A post of 1080 by 1350 pixels doesn't fit on most screens. Give the board the size of the design, and call `rescale()` once. It shows the whole board as large as fits, and the design keeps its real size for the export and the JSON:
+
+```ts
+import Pikaso from 'pikaso'
+
+const editor = new Pikaso({
+  container: document.getElementById('board') as HTMLDivElement,
+  width: 1080,
+  height: 1350
+})
+
+editor.rescale()
+```
+
+Call it again when the [container changes its size](/docs/frameworks/#when-the-page-changes-its-size). `rescale()` only makes a board smaller, never larger than its real size.
 
 ## Selection
 

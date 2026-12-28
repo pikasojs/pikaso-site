@@ -5,36 +5,90 @@ description: Keep shapes together so they move and resize as one, open a group t
 
 import Example from '../../../components/Example.astro'
 
-The shapes of a group move, resize and rotate as one. Double-click the card to open the group and edit one part of it. A click outside closes it again.
+The shapes of a group move, resize and rotate as one. Use it for things that belong together, such as a price tag or a card with a photo and a name.
+
+Double-click the card to open the group and edit one part of it. A click outside closes it again.
 
 <Example name="groups" height={300} />
 
-`attach()` makes the group if it doesn't exist yet. Give each group its own name.
+## Make a group
 
-|                               |                                                       |
-| ----------------------------- | ----------------------------------------------------- |
-| `groups.attach(shapes, name)` | Adds shapes to a group                                |
-| `groups.detach(shapes, name)` | Takes shapes out of a group                           |
-| `groups.ungroup(name)`        | Splits the group and keeps its shapes                 |
-| `groups.delete(name)`         | Deletes the group with its shapes                     |
-| `groups.find(name)`           | Returns the group: its `container` and its `children` |
-| `groups.list`                 | All groups                                            |
-
-They are in `editor.board.groups`. The `container` is a shape like any other, so it takes `select()`, `update()`, `duplicate()` and so on.
-
-To group what the user has selected:
+Each group has a name. `attach()` makes the group if it doesn't exist yet, and otherwise adds the shapes to it:
 
 ```ts
-editor.selection.group('card')
+const card = editor.shapes.rect.insert({ width: 300, height: 120 })
+const title = editor.shapes.text.insert({ text: 'Pizza', fontSize: 40 })
+
+const { container, children } = editor.board.groups.attach(
+  [card, title],
+  'pizza'
+)
+
+editor.selection.multi([container])
 ```
+
+`container` is the group itself. It is a shape like any other, so it takes `select()`, `update()`, `duplicate()`, `rotate()`, `addFilter()` and `delete()`. `children` are the shapes in it.
+
+|                               |                                                    |
+| ----------------------------- | -------------------------------------------------- |
+| `groups.attach(shapes, name)` | Adds shapes to a group                             |
+| `groups.detach(shapes, name)` | Takes shapes out of a group. An empty group stays  |
+| `groups.ungroup(name)`        | Splits the group. The shapes stay where they are   |
+| `groups.delete(name)`         | Deletes the group with its shapes                  |
+| `groups.find(name)`           | Returns the group, or `undefined`                  |
+| `groups.list`                 | All groups. The name is in `container.node.name()` |
+
+They are in `editor.board.groups`, and each one can be undone.
+
+A shape is in one group at most. `attach()` takes it out of the group that it was in.
+
+## Group and ungroup buttons
+
+People select a few shapes and press a button. Give each group a name of its own, or the shapes join an older group:
+
+```ts
+const name = crypto.randomUUID()
+
+editor.selection.group(name)
+
+const group = editor.board.groups.find(name)
+
+if (group) {
+  editor.selection.multi([group.container])
+}
+```
+
+`selection.group()` leaves the single shapes selected, so the last lines select the group.
+
+To split the groups that are selected:
+
+```ts
+editor.selection.list
+  .filter(shape => shape.type === 'group')
+  .forEach(shape => editor.board.groups.ungroup(shape.node.name()))
+```
+
+## Edit one part
+
+People double-click a group to open it. Then a click selects one part, which can be moved, resized or deleted, and a double click on a text edits it. A click outside closes the group.
+
+Your code doesn't have to open it. Shapes in a group have their `id`, so change them directly:
+
+```ts
+editor.board.find('price')?.update({ fill: '#ff6545' })
+```
+
+The `x` and `y` of a shape in a group count from the origin of the group. As long as nobody has moved the group, that is the corner of the board. For the place on the board, use `shape.node.getClientRect()`.
 
 ## Keep a part in its place
 
-A shape that can't be selected also stays in its place when the group is open:
+A shape that can't be selected also stays in its place when the group is open. Use it for the box behind a card:
 
 ```ts
 shape.isSelectable = false
 ```
+
+On the `container`, it locks the whole group.
 
 ## Clip a group
 
@@ -46,4 +100,11 @@ const { container } = editor.board.groups.attach([image], 'frame')
 container.update({ clip: { x: 50, y: 50, width: 300, height: 200 } })
 ```
 
-The selection still surrounds the whole group, with the hidden parts.
+The exported image and the [JSON](/docs/json/) have the same clip. The selection still surrounds the whole group, with the hidden parts. To cut a single photo, [crop it](/docs/images/#crop) instead.
+
+## Good to know
+
+- `duplicate()` copies the shapes too, and gives the copy a new name.
+- A group with a [filter](/docs/filters/) is drawn as one picture. Remove the filter before you split the group.
+- [Templates](/docs/templates/) fill texts and photos in groups by their `id`, like all others.
+- The [size tag](/docs/size-tag/) and the [snapping](/docs/snapping/) see a group as one shape.

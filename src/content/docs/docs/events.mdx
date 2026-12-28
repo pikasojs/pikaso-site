@@ -3,7 +3,7 @@ title: Events
 description: Listen to changes of the board, the selection, shapes, text and the history, with typed content for each event.
 ---
 
-`on()` takes one name, a list of names, or `*` for all events. It returns a function that stops listening.
+Your toolbar, your panels and your autosave follow the board with events. They come from what people do and from what your code does.
 
 ```ts
 const stop = editor.on('selection:change', ({ shapes }) => {
@@ -13,7 +13,41 @@ const stop = editor.on('selection:change', ({ shapes }) => {
 stop()
 ```
 
-The listeners stay after `load()` and `reset()`.
+`on()` takes one name, a list of names, or `*` for all events. It returns a function that stops listening. The listeners stay after `load()` and `reset()`.
+
+## Which one do I need
+
+| To                                | Listen to                                                              |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| Save the design                   | [`history:create`, `history:undo`, `history:redo`](#know-when-to-save) |
+| Turn undo buttons on and off      | [all four `history` events](/docs/undo/#undo-and-redo-buttons)         |
+| Show a panel for the selection    | [`selection:change`](/docs/selection/#a-panel-for-the-selected-shape)  |
+| Show the position during a drag   | `selection:dragmove`                                                   |
+| Show the size during a resize     | `selection:transform`                                                  |
+| Mark the button of a drawing tool | [`board:change-active-drawing`](/docs/drawing/#buttons-for-the-tools)  |
+| Mark a Bold button                | [`text:select`](/docs/text/#your-own-style-buttons)                    |
+| Show the zoom                     | [`board:zoom`](/docs/zoom/#buttons-and-a-percentage)                   |
+
+There is no event for a change of one option, such as the color of a shape. It is a step of the history, so `history:create` tells you.
+
+## Know when to save
+
+Every change of the design is a step of the history, so three events are enough. Wait a moment, so that a series of changes is saved once:
+
+```ts
+let timer: ReturnType<typeof setTimeout>
+
+const save = () => {
+  localStorage.setItem('design', JSON.stringify(editor.export.toJson()))
+}
+
+editor.on(['history:create', 'history:undo', 'history:redo'], () => {
+  clearTimeout(timer)
+  timer = setTimeout(save, 500)
+})
+```
+
+## Types
 
 TypeScript knows what each event brings. With `*`, check the name first:
 
@@ -24,6 +58,8 @@ editor.on('*', event => {
   }
 })
 ```
+
+This is also the quickest way to see what happens: log `event.name` and use the board.
 
 A listener that is written on its own gets its type from `ListenerCallback`:
 
@@ -37,15 +73,12 @@ const onZoom: ListenerCallback<'board:zoom'> = ({ data }) => {
 editor.on('board:zoom', onZoom)
 ```
 
-## Know when to save
+## Good to know
 
-Every change of the design is a step of the history, so these three are enough:
-
-```ts
-editor.on(['history:create', 'history:undo', 'history:redo'], () => {
-  localStorage.setItem('design', JSON.stringify(editor.export.toJson()))
-})
-```
+- `shape:create` comes when a shape is there, and for a [drawn](/docs/drawing/) one that is at the start of the drag.
+- The events of a drag and a resize come many times a second. Keep their listeners short.
+- A drag with the mouse sends both `shape:dragmove` and `selection:dragmove`.
+- For a click on one shape, listen to [its node](/docs/shapes/#listen-to-a-shape).
 
 ## All events
 

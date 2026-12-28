@@ -5,33 +5,89 @@ description: Select shapes from your code or with the mouse, act on all of them 
 
 import Example from '../../../components/Example.astro'
 
+People select a shape with a click and several with a drag over an empty place. Your buttons and panels work on that selection.
+
 <Example name="selection" height={260} />
 
-A method of `editor.selection` works on everything that is selected, and is one step of the history.
+## Select from your code
 
-|                                                  |                                        |
-| ------------------------------------------------ | -------------------------------------- |
-| `list`                                           | The selected shapes                    |
-| `multi(shapes)`                                  | Selects these shapes and nothing else  |
-| `add(shape)`, `deselect(shape)`, `toggle(shape)` | Changes the selection by one shape     |
-| `find(test)`                                     | Selects all shapes that pass a test    |
-| `selectAll()`, `deselectAll()`                   |                                        |
-| `duplicate()`, `delete()`                        |                                        |
-| `moveX(distance)`, `moveY(distance)`             | Moves the shapes                       |
-| `bringToFront()`, `sendToBack()` …               | Changes the [layers](/docs/layers/)    |
-| `addFilter()`, `removeFilter()`                  | Changes the [filters](/docs/filters/)  |
-| `group(name)`                                    | Makes a [group](/docs/groups/) of them |
+```ts
+editor.selection.multi([shape])
+
+editor.selection.find(({ type }) => type === 'image')
+```
+
+|                                          |                                             |
+| ---------------------------------------- | ------------------------------------------- |
+| `selection.multi(shapes)`                | Selects these shapes and nothing else       |
+| `selection.find(test)`                   | Selects all shapes that pass a test         |
+| `selection.selectAll()`                  | Selects everything that people could select |
+| `selection.add(shape)`, `shape.select()` | Adds one to what is selected                |
+| `selection.toggle(shape)`                | Adds it, or takes it out                    |
+| `selection.deselect(shape)`              | Takes one out                               |
+| `selection.deselectAll()`                | Selects nothing                             |
+
+`selection.list` has the selected shapes. Selecting isn't a step of the [history](/docs/undo/).
+
+## Change what is selected
+
+These methods work on every selected shape, and each is one step of the history:
+
+|                                                                      |                                          |
+| -------------------------------------------------------------------- | ---------------------------------------- |
+| `duplicate()`                                                        | Copies the shapes and selects the copies |
+| `delete()`                                                           | Deletes them                             |
+| `moveX(distance)`, `moveY(distance)`                                 | Moves them, with a short animation       |
+| `bringToFront()`, `bringForward()`, `sendBackward()`, `sendToBack()` | Changes the [layers](/docs/layers/)      |
+| `addFilter()`, `removeFilter()`                                      | Changes the [filters](/docs/filters/)    |
+| `group(name)`                                                        | Makes a [group](/docs/groups/) of them   |
+
+For all other changes, go through the list. `history.create()` makes one step of it:
+
+```ts
+const { list } = editor.selection
+
+editor.history.create(
+  list.map(({ node }) => node),
+  () => list.forEach(shape => shape.update({ opacity: 0.5 }))
+)
+```
+
+## A panel for the selected shape
+
+`selection:change` tells you what is selected now. The list is empty when nothing is:
+
+```ts
+const panel = document.getElementById('text-panel') as HTMLElement
+
+editor.on('selection:change', ({ shapes }) => {
+  panel.hidden = !(shapes.length === 1 && shapes[0].type === 'text')
+})
+```
+
+To work with the methods of one kind of shape, check its class. TypeScript then knows them:
+
+```ts
+import { TextModel } from 'pikaso'
+
+const [selected] = editor.selection.list
+
+if (selected instanceof TextModel) {
+  selected.toggleStyle('bold')
+}
+```
 
 ## With the mouse
 
-|                        |                                                                        |
-| ---------------------- | ---------------------------------------------------------------------- |
-| Click                  | Selects a shape                                                        |
-| Shift + click          | Adds it to the selection                                               |
-| Ctrl + click           | Adds it or takes it out                                                |
-| Drag on an empty place | Selects everything in that area                                        |
-| Double click           | Edits a [text](/docs/text/#editing), or opens a [group](/docs/groups/) |
-| Alt while resizing     | Resizes from the center                                                |
+|                         |                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| Click                   | Selects a shape                                                                                   |
+| Shift + click           | Adds it to the selection                                                                          |
+| Ctrl + click            | Adds it or takes it out                                                                           |
+| Drag on an empty place  | Selects everything that the area touches                                                          |
+| Click on an empty place | Deselects                                                                                         |
+| Double click            | Edits a [text](/docs/text/#editing-on-the-board), or opens a [group](/docs/groups/#edit-one-part) |
+| Alt while resizing      | Resizes from the center                                                                           |
 
 ## With the keyboard
 
@@ -43,19 +99,26 @@ A method of `editor.selection` works on everything that is selected, and is one 
 | Ctrl+Z, Cmd+Z             | Undo                  |
 | Ctrl+Shift+Z, Cmd+Shift+Z | Redo                  |
 
-You can change the keys in the [settings](/docs/settings/#keys). They do nothing while someone types in a field of your page.
+You can change the keys and the distance in the [settings](/docs/settings/#keys). They do nothing while someone types in a field of your page.
 
-## Follow the selection
-
-This is how a panel next to the board knows what to show:
+There are no keys for copy and paste, because your page may have its own. `duplicate()` is one line away:
 
 ```ts
-editor.on('selection:change', ({ shapes }) => {
-  console.log(shapes.map(shape => shape.type))
+window.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'd') {
+    event.preventDefault()
+    editor.selection.duplicate()
+  }
 })
 ```
 
-## A board that only shows a design
+## Shapes that can't be selected
+
+```ts
+shape.isSelectable = false
+```
+
+This [locks one shape](/docs/shapes/#lock-a-shape). For a board that only shows a design, turn off all of it:
 
 ```ts
 import type { Settings } from 'pikaso'
@@ -64,3 +127,18 @@ const settings: Settings = {
   selection: { interactive: false }
 }
 ```
+
+## The handles
+
+Colors and sizes of the border and the handles are in the [settings](/docs/settings/#selection). One shape can have its own handles:
+
+```ts
+shape.config.transformer = {
+  enabledAnchors: ['bottom-right'],
+  rotateEnabled: false
+}
+
+editor.selection.reselect()
+```
+
+This isn't part of the JSON of most shapes, so set it again after `load()`.

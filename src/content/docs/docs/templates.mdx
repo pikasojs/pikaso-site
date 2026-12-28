@@ -5,11 +5,50 @@ description: Make one design, give its texts and photos an id, and fill it with 
 
 import Example from '../../../components/Example.astro'
 
-A template is a design whose texts and photos have an `id`. `fillTemplate()` puts your data in them.
+A template is a design whose texts and photos have an `id`. `fillTemplate()` puts your data in them. Use it for posts of a series, certificates, tickets, or a picture for each product of a shop.
 
 <Example name="template" />
 
-A text with [`maxFontSize`](/docs/text/#fit-a-text-into-its-box) shrinks to fit its box. A new photo fills the frame of the old one.
+## 1. Make the template
+
+Give an `id` to each part that changes. You can do it in your code:
+
+```ts
+editor.shapes.text.insert({
+  id: 'city',
+  text: 'Lisbon',
+  x: 40,
+  y: 40,
+  width: 400,
+  height: 90,
+  maxFontSize: 80,
+  fontFamily: 'Gabarito'
+})
+```
+
+Or let people design it on the board and name the selected shape:
+
+```ts
+editor.selection.list[0]?.update({ id: 'city' })
+```
+
+With [`maxFontSize`](/docs/text/#fit-a-text-into-its-box), a long name gets smaller letters and stays in its box. Then save the design as [JSON](/docs/json/).
+
+## 2. Fill it
+
+```ts
+await editor.fillTemplate({
+  city: 'Oslo',
+  photo: '/images/pool.webp'
+})
+```
+
+| The shape   | Takes             | What stays                                                               |
+| ----------- | ----------------- | ------------------------------------------------------------------------ |
+| Text, label | A string          | The place, the box, the font and the color. Styles of single words don't |
+| Image       | A URL or a `File` | The frame, the angle, the corners and the filters                        |
+
+A new photo fills the frame of the old one, and what doesn't fit is cut off. The [background photo](/docs/board/#change-or-remove-it) works too, once it has an `id`. You only have to pass the parts that change.
 
 It waits for the images and the fonts, and is one step of the history. It rejects and changes nothing if:
 
@@ -17,7 +56,18 @@ It waits for the images and the fonts, and is one step of the history. It reject
 - an image or a font can't be loaded
 - a text doesn't fit its box, even with its smallest font size
 
-## Many images from one design
+The message names the part, such as `The text of "city" does not fit its box`.
+
+### Change something else
+
+`fillTemplate()` changes texts and photos. For a color, or a badge that isn't always there, find the shape:
+
+```ts
+editor.board.find('badge')?.hide()
+editor.board.find('card')?.update({ fill: '#0f7a4f' })
+```
+
+## 3. Many images from one design
 
 ```ts
 const rows = [
@@ -36,7 +86,37 @@ for (const row of rows) {
 }
 ```
 
-The same code runs [in Node](/docs/node/).
+Fill and export one after the other, as here. Two at the same time would share one board.
+
+The same code runs [in Node](/docs/node/), without a page.
+
+## A form for a template
+
+This makes a field for each text that has an `id`:
+
+```ts
+import { LabelModel, TextModel } from 'pikaso'
+
+const form = document.querySelector('form') as HTMLFormElement
+
+editor.board.activeShapes.forEach(shape => {
+  const id = shape.node.id()
+
+  if (!id || !(shape instanceof TextModel || shape instanceof LabelModel)) {
+    return
+  }
+
+  const input = document.createElement('input')
+
+  input.name = id
+  input.value = shape.textNode.text()
+  input.addEventListener('change', () => {
+    editor.fillTemplate({ [id]: input.value }).catch(console.error)
+  })
+
+  form.append(input)
+})
+```
 
 :::caution[Data from users]
 If the values come from users, check the image URLs before you pass them on.

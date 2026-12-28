@@ -5,13 +5,13 @@ description: Write a function that changes the pixels of a photo and use it like
 
 import Example from '../../../components/Example.astro'
 
-A filter is a function that changes the pixels it gets. This one draws a photo with two colors:
+When none of the [20 filters](/docs/filters/#the-filters) does what you want, write a function that changes the pixels itself. This one draws a photo with two colors:
 
 <Example name="custom-filter" height={360} />
 
-`data` has four numbers for each pixel: red, green, blue and alpha, from 0 to 255.
+## Write one
 
-To remove the filter, pass the same function again:
+The function gets the [`ImageData`](https://developer.mozilla.org/en-US/docs/Web/API/ImageData) of the shape and changes it in place. `data` has four numbers for each pixel, one after the other: red, green, blue and alpha, from 0 to 255.
 
 ```ts
 const invert = ({ data }: ImageData) => {
@@ -26,6 +26,56 @@ shape.addFilter({ customFn: invert })
 shape.removeFilter({ customFn: invert })
 ```
 
-A function can't be saved in the JSON of a design, so add the filter again after `load()`.
+To remove the filter, pass the same function again.
 
-If the filter draws outside of the shape, such as an outline, give it room with `padding`, like [a blur](/docs/filters/#room-for-a-blur).
+A pixel with an alpha of 0 is outside of the shape. Leave it alone, or you fill the corners of a round photo.
+
+## A filter with options
+
+Make a function that returns the filter:
+
+```ts
+const tint = (red: number, green: number, blue: number, strength: number) => {
+  return ({ data }: ImageData) => {
+    for (let index = 0; index < data.length; index += 4) {
+      data[index] += (red - data[index]) * strength
+      data[index + 1] += (green - data[index + 1]) * strength
+      data[index + 2] += (blue - data[index + 2]) * strength
+    }
+  }
+}
+
+const sunset = tint(255, 101, 69, 0.3)
+
+image.addFilter({ customFn: sunset })
+```
+
+Each call of `tint()` makes a new function. Keep the one that you added, so that you can remove it. To change the strength, remove the old one and add a new one.
+
+## Use the place of a pixel
+
+`width` and `height` tell you where a pixel is. This makes the photo darker towards the bottom, so a white text on it is easy to read:
+
+```ts
+const shade = ({ data, width, height }: ImageData) => {
+  for (let index = 0; index < data.length; index += 4) {
+    const row = Math.floor(index / 4 / width)
+    const light = 1 - (row / height) * 0.7
+
+    data[index] *= light
+    data[index + 1] *= light
+    data[index + 2] *= light
+  }
+}
+
+image.addFilter({ customFn: shade })
+```
+
+On a sharp screen, the picture has more pixels than the shape is wide. Use parts of `width` and `height`, as here, and not fixed numbers.
+
+## Good to know
+
+- **It isn't saved.** A function can't be part of the [JSON](/docs/json/), so add the filter again after `load()`. Give the shape an `id` to find it.
+- **It has to be fast.** It runs again each time the shape changes. Work with plain numbers, and don't create objects in the loop.
+- **It draws inside the shape.** For an outline or a glow, make room with `padding`, like for [a blur](/docs/filters/#room-for-a-blur).
+- **It works in [Node](/docs/node/)** as well.

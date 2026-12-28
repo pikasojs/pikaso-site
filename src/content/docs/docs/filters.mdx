@@ -5,56 +5,95 @@ description: Blur, brighten, gray out or tint photos and shapes with 20 filters,
 
 import Example from '../../../components/Example.astro'
 
+A filter changes how a shape is drawn and leaves the shape as it is. You can take it off at any time, also after the design was saved and loaded.
+
 <Example name="filters" height={360} />
 
-Filters work on one shape with `shape.addFilter()`, on the selection with `editor.selection.addFilter()`, and on the background with `editor.board.background.image.addFilter()`. You can add several, one by one or as a list.
+## Add and remove
 
 ```ts
-shape.addFilter([
-  { name: 'Contrast', options: { contrast: 20 } },
-  { name: 'Grayscale' }
-])
+shape.addFilter({ name: 'Contrast', options: { contrast: 20 } })
 
-shape.removeFilter({ name: 'Grayscale' })
+shape.removeFilter({ name: 'Contrast' })
+```
+
+The same two methods are on the selection and on the background photo:
+
+```ts
+editor.selection.addFilter({ name: 'Sepia' })
+
+editor.board.background.image.addFilter({
+  name: 'Blur',
+  options: { blurRadius: 12 }
+})
+```
+
+- **Several filters** work together, in the order in which you add them. Pass a list to add them as one step of the history.
+- **The same filter again** replaces its options, it doesn't add up.
+- **`shape.filters`** is the list of what is on a shape, so this removes all of them:
+
+```ts
+shape.removeFilter(shape.filters)
 ```
 
 ## The filters
 
-| Name                           | Options                                                                |
-| ------------------------------ | ---------------------------------------------------------------------- |
-| `Blur`                         | `blurRadius`                                                           |
-| `Brighten`                     | `brightness`, from -1 to 1                                             |
-| `Brightness`                   | `brightness`, like the CSS filter: 1 changes nothing                   |
-| `Contrast`                     | `contrast`, from -100 to 100                                           |
-| `Emboss`                       | `embossStrength`, `embossWhiteLevel`, `embossBlend`, `embossDirection` |
-| `Enhance`                      | `enhance`, from -1 to 1                                                |
-| `Grayscale`, `Invert`, `Sepia` |                                                                        |
-| `HSL`                          | `luminance`                                                            |
-| `HSV`                          | `value`                                                                |
-| `Kaleidoscope`                 | `kaleidoscopePower`, `kaleidoscopeAngle`                               |
-| `Mask`                         | `threshold`                                                            |
-| `Noise`                        | `noise`, from 0 to 1                                                   |
-| `Pixelate`                     | `pixelSize`                                                            |
-| `Posterize`                    | `levels`, from 0 to 1                                                  |
-| `RGB`                          | `red`, `green`, `blue`, from 0 to 255                                  |
-| `RGBA`                         | `red`, `green`, `blue`, `alpha`                                        |
-| `Solarize`                     | `threshold`                                                            |
-| `Threshold`                    | `threshold`, from 0 to 1                                               |
+| Name                           | Options                                                                | Use it for                      |
+| ------------------------------ | ---------------------------------------------------------------------- | ------------------------------- |
+| `Blur`                         | `blurRadius`, in pixels                                                | A calm photo behind a text      |
+| `Brighten`                     | `brightness`, from -1 to 1                                             | Adding light                    |
+| `Brightness`                   | `brightness`, like the CSS filter: 1 changes nothing                   | A darker or lighter photo       |
+| `Contrast`                     | `contrast`, from -100 to 100                                           | A flat photo                    |
+| `Emboss`                       | `embossStrength`, `embossWhiteLevel`, `embossBlend`, `embossDirection` | A relief                        |
+| `Enhance`                      | `enhance`, from -1 to 1                                                | Stronger colors                 |
+| `Grayscale`, `Invert`, `Sepia` |                                                                        | Black and white, negative, old  |
+| `HSL`                          | `luminance`                                                            | Lighter or darker colors        |
+| `HSV`                          | `value`                                                                | Lighter or darker colors        |
+| `Kaleidoscope`                 | `kaleidoscopePower`, `kaleidoscopeAngle`                               | Patterns                        |
+| `Mask`                         | `threshold`                                                            | Hiding a plain background       |
+| `Noise`                        | `noise`, from 0 to 1                                                   | Film grain                      |
+| `Pixelate`                     | `pixelSize`, in pixels                                                 | Hiding a face or a number plate |
+| `Posterize`                    | `levels`, from 0 to 1                                                  | Few colors, like a print        |
+| `RGB`                          | `red`, `green`, `blue`, from 0 to 255                                  | One color                       |
+| `RGBA`                         | `red`, `green`, `blue`, `alpha`                                        | A tint. `alpha` is its strength |
+| `Solarize`                     | `threshold`                                                            | A darkroom effect               |
+| `Threshold`                    | `threshold`, from 0 to 1                                               | Only black and white            |
+
+## A slider
+
+Each `addFilter()` is a step of the history. While someone moves a slider, that would be a lot of them. `begin()` and `end()` make one step of all changes in between:
+
+```ts
+const slider = document.querySelector('input') as HTMLInputElement
+
+slider.addEventListener('pointerdown', () => {
+  editor.history.begin(image.node)
+})
+
+slider.addEventListener('input', () => {
+  image.addFilter({
+    name: 'Contrast',
+    options: { contrast: slider.valueAsNumber }
+  })
+})
+
+slider.addEventListener('change', () => editor.history.end())
+```
 
 ## CSS filters
 
-These are faster, except in Safari:
+These are faster, except in Safari. They are written like the `filter` of CSS:
 
 ```ts
 shape.addFilter({ css: 'blur(20px)' })
 shape.removeFilter({ css: 'blur(20px)' })
 ```
 
-`blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` work everywhere. Other CSS filters don't work in Safari and Node, or together with the filters above.
+`blur`, `brightness`, `contrast`, `grayscale`, `invert` and `sepia` work everywhere. Other CSS filters, such as `hue-rotate`, don't work in Safari and Node, or together with the filters above.
 
 ## Room for a blur
 
-A filter draws inside the edges of the shape, so a blur is cut off there. Give it some room:
+A filter draws inside the edges of the shape, so a blur is cut off there. Give it some room with `padding`:
 
 ```ts
 shape.addFilter({
@@ -64,4 +103,8 @@ shape.addFilter({
 })
 ```
 
-You can also write [your own filter](/docs/custom-filters/).
+## Good to know
+
+- Filters are part of the [JSON](/docs/json/) and of the exported image. [Your own filters](/docs/custom-filters/) are the exception: a function can't be saved.
+- A filter works on pixels, so it takes longer on a large photo. A shape with a filter is drawn once and then kept as a picture, and only a change of the shape or its filters runs the filter again.
+- A photo of [another domain](/docs/images/#images-of-other-domains) needs that domain's permission, or the filter can't read it.

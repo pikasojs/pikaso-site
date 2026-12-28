@@ -27,6 +27,26 @@ Pikaso is built on [Konva](https://konvajs.org), a library for drawing on a canv
 
 You can always reach the Konva object of a shape with `shape.node`, so nothing that Konva can do is out of reach.
 
+If you only need to draw a chart or a game, Konva alone is enough. Pikaso is for the case where people edit what is on the canvas.
+
+## What people build with it
+
+- **Editors for posts, posters and ads**, with [text](/docs/text/), photos and [layers](/docs/layers/)
+- **Photo editors**, with [cropping](/docs/cropping/), [filters](/docs/filters/) and [rotation](/docs/rotation/)
+- **Tools to mark up a picture**, with [arrows and freehand lines](/docs/drawing/)
+- **Images from data**, such as tickets or product pictures, with [templates](/docs/templates/) on a server
+
+## The words in these docs
+
+|            |                                                            |
+| ---------- | ---------------------------------------------------------- |
+| **Editor** | What `new Pikaso()` returns. Everything starts there       |
+| **Board**  | The page that people design on: `editor.board`             |
+| **Shape**  | Anything on the board, also a text, a photo or a group     |
+| **Node**   | The Konva object of a shape: `shape.node`                  |
+| **Step**   | One change that can be undone                              |
+| **Design** | All that is on a board. It is saved as [JSON](/docs/json/) |
+
 ## Where to start
 
 1. [Install Pikaso](/docs/installation/)

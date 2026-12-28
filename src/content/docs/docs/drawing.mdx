@@ -11,21 +11,93 @@ The pencil is on. Draw on this board, or pick another tool.
 
 <Example name="drawing" />
 
-The pencil stays on, so the user can draw one line after another. All other tools stop after one shape. Escape stops drawing too, or your code does:
+## The tools
+
+| Tool                            | What people do                                                      |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `pencil`                        | Draw freehand. It stays on, so they can draw one line after another |
+| `rect`                          | Drag from one corner to the other. Shift makes a square             |
+| `ellipse`                       | Drag from the center. Shift makes a circle                          |
+| `circle`, `triangle`, `polygon` | Drag from the center to set the size                                |
+| `line`, `arrow`                 | Drag from one end to the other                                      |
+| `text`                          | Click where the text should be                                      |
+
+`polygon` needs its `sides`, and `text` its `text`:
+
+```ts
+editor.shapes.polygon.draw({ sides: 6, fill: '#1a73f0' })
+editor.shapes.text.draw({ text: 'New text', fontSize: 40 })
+```
+
+[Labels](/docs/labels/) and [images](/docs/images/) can't be drawn. Insert them instead.
+
+All tools except the pencil stop after one shape. Each shape, and each line of the pencil, is one step of the [history](/docs/undo/).
+
+## Pencil, marker and eraser
+
+They are all the pencil, with other options:
+
+```ts
+// a pencil
+editor.shapes.pencil.draw({ stroke: '#2a033a', strokeWidth: 4 })
+```
+
+```ts
+// a marker
+editor.shapes.pencil.draw({
+  stroke: '#ffd23f',
+  strokeWidth: 28,
+  opacity: 0.5
+})
+```
+
+```ts
+// an eraser
+editor.shapes.pencil.draw({
+  stroke: '#000000',
+  strokeWidth: 30,
+  globalCompositeOperation: 'destination-out'
+})
+```
+
+`lineCap: 'round'` and `lineJoin: 'round'` make the ends and the corners round, and `tension: 0.4` makes the line smoother.
+
+:::note[How the eraser works]
+It draws a line that makes everything under it transparent: the shapes, and the background too. The line is a shape like any other, so it can be undone, and it is part of the JSON. If someone moves it, the hole moves along. Lock it with `isSelectable = false` if you don't want that.
+:::
+
+## Stop drawing
+
+Escape stops it, and so does your code:
 
 ```ts
 editor.board.setActiveDrawing(null)
 ```
 
-Hold Shift to draw a square with `rect`, or a circle with `ellipse`.
+A new `draw()` or `insert()` also stops the current tool. To keep Escape for something else, set `drawing: { keyboard: { cancelOnEscape: false } }` in the [settings](/docs/settings/#drawing-snapping-and-cropping).
 
-## Show which tool is on
+## Buttons for the tools
+
+`board:change-active-drawing` tells you which tool is on, also when it stops by itself:
 
 ```ts
+const pencil = document.getElementById('pencil') as HTMLButtonElement
+
+pencil.addEventListener('click', () => {
+  if (editor.board.activeDrawing === 'Pencil') {
+    editor.board.setActiveDrawing(null)
+    return
+  }
+
+  editor.shapes.pencil.draw({ stroke: '#ff6545', strokeWidth: 8 })
+})
+
 editor.on('board:change-active-drawing', ({ data }) => {
-  console.log(data.type) // 'Pencil', 'Rect', … or null
+  pencil.classList.toggle('active', data.type === 'Pencil')
 })
 ```
+
+The names are `Pencil`, `Rect`, `Circle`, `Arrow` and so on, or `null` when no tool is on.
 
 ## Select a shape once it is drawn
 
@@ -37,4 +109,11 @@ const settings: Settings = {
 }
 ```
 
-While drawing is on, a click on another shape stops it and selects that shape.
+It then has its handles at once, so people can correct the size.
+
+## Good to know
+
+- While a tool is on, shapes on the board can't be selected or moved. People draw over them.
+- A click without a drag adds a shape without a size.
+- With [`measurement`](/docs/size-tag/), a tag shows the size while people draw. The pencil has none.
+- Drawing works while the board is [zoomed](/docs/zoom/). The size is that of the board, not of the screen.
