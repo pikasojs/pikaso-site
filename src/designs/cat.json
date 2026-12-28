@@ -51,7 +51,7 @@
         "y": 0,
         "width": 480,
         "height": 600,
-        "id": "Color",
+        "id": "Background",
         "fill": "#ff5c93"
       },
       "zIndex": 2
@@ -132,7 +132,7 @@
       "attrs": {
         "x": 22,
         "y": 119,
-        "width": 141.5,
+        "width": 141.9679718017578,
         "height": 79.6,
         "id": "Zero",
         "rotation": -4
@@ -142,7 +142,7 @@
           "attrs": {
             "fill": "#160b1c",
             "cornerRadius": 8,
-            "width": 141.5,
+            "width": 141.9679718017578,
             "height": 79.6
           },
           "className": "Tag"
@@ -168,9 +168,9 @@
       "filters": [],
       "className": "Label",
       "attrs": {
-        "x": 340,
+        "x": 344,
         "y": 374,
-        "width": 121.7705078125,
+        "width": 128.2136688232422,
         "height": 43,
         "id": "Quick sync",
         "rotation": 4
@@ -180,7 +180,7 @@
           "attrs": {
             "fill": "#ffffff",
             "cornerRadius": 9,
-            "width": 121.7705078125,
+            "width": 128.2136688232422,
             "height": 43
           },
           "className": "Tag"
@@ -205,9 +205,9 @@
       "filters": [],
       "className": "Label",
       "attrs": {
-        "x": 312,
+        "x": 302,
         "y": 431,
-        "width": 147.466796875,
+        "width": 152.76268005371094,
         "height": 43,
         "id": "Standup",
         "rotation": -3
@@ -217,7 +217,7 @@
           "attrs": {
             "fill": "#ffffff",
             "cornerRadius": 9,
-            "width": 147.466796875,
+            "width": 152.76268005371094,
             "height": 43
           },
           "className": "Tag"
@@ -242,9 +242,9 @@
       "filters": [],
       "className": "Label",
       "attrs": {
-        "x": 254,
-        "y": 478,
-        "width": 199.9462890625,
+        "x": 245,
+        "y": 479,
+        "width": 214.62442016601562,
         "height": 43,
         "id": "Sync",
         "rotation": 2
@@ -254,7 +254,7 @@
           "attrs": {
             "fill": "#ffffff",
             "cornerRadius": 9,
-            "width": 199.9462890625,
+            "width": 214.62442016601562,
             "height": 43
           },
           "className": "Tag"
@@ -298,7 +298,7 @@
       "attrs": {
         "x": 22,
         "y": 534,
-        "width": 261.904296875,
+        "width": 281.8802795410156,
         "height": 45,
         "id": "Button"
       },
@@ -307,7 +307,7 @@
           "attrs": {
             "fill": "#ffe03b",
             "cornerRadius": 22,
-            "width": 261.904296875,
+            "width": 281.8802795410156,
             "height": 45
           },
           "className": "Tag"
