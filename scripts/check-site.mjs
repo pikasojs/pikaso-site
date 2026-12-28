@@ -1,16 +1,15 @@
 // Checks the built site: its links, what search engines read, the old
 // addresses, and every live board. Run it after `npm run build`
-import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { glob, readFile } from 'node:fs/promises'
 
+import { preview as startPreview } from 'astro'
 import { chromium } from 'playwright'
 
 import { oldRoutes } from '../src/redirects.ts'
 import { checkHome } from './check-home.mjs'
 
 const origin = 'https://pikaso.app'
-const server = 'http://localhost:4329'
 const problems = []
 const pages = new Map()
 
@@ -89,22 +88,14 @@ for (const target of Object.values(oldRoutes)) {
   }
 }
 
-const preview = spawn(
-  'node_modules/.bin/astro',
-  ['preview', '--port', new URL(server).port],
-  { stdio: 'ignore' }
-)
+const preview = await startPreview({
+  logLevel: 'error',
+  server: { port: 4329 }
+})
+const server = `http://localhost:${preview.port}`
 const browser = await chromium.launch()
 
 try {
-  for (let attempt = 0; attempt < 50; attempt++) {
-    if (await fetch(server).catch(() => null)) {
-      break
-    }
-
-    await new Promise(resolve => setTimeout(resolve, 200))
-  }
-
   const context = await browser.newContext()
   const page = await context.newPage()
 
@@ -149,7 +140,7 @@ try {
   console.log(`${pages.size} pages, ${withBoards.length} with live boards`)
 } finally {
   await browser.close()
-  preview.kill()
+  await preview.stop()
 }
 
 if (problems.length > 0) {
