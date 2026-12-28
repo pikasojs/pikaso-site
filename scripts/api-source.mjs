@@ -21,11 +21,10 @@ const internal = [
 ]
 
 /**
- * Collects the source of Pikaso from the package.
- *
- * shortcut: the declarations of the package have no comments, so its files come
- * from the source map. Files with nothing but types are not in there and stay
- * without comments. Read only the declarations once they have comments
+ * Collects the source of Pikaso from the source map of the package. The
+ * declarations have the same comments, but not the short names of all types and
+ * the defaults of the parameters. They are used for the files that have nothing
+ * but types, because these are not in the source map
  */
 export async function collectSource() {
   const map = JSON.parse(
@@ -151,7 +150,7 @@ export async function findWrongExamples(examples) {
   const problems = new Map()
 
   ts.getPreEmitDiagnostics(program)
-    .filter(({ code }) => code !== 2304)
+    .filter(({ code }) => ![2304, 2552].includes(code))
     .forEach(({ file, messageText }) => {
       const code = examples[files.indexOf(file?.fileName)]
 

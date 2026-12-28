@@ -38,7 +38,8 @@ pages
 const isClass = reflection => reflection.kindOf(ReflectionKind.Class)
 const isMethod = member => Boolean(member.signatures)
 
-const getSignature = member => member.signatures?.[0] ?? member.getSignature
+const getSignature = member =>
+  member.signatures?.[0] ?? member.getSignature ?? member.setSignature
 
 const getComment = member => getSignature(member)?.comment ?? member.comment
 
