@@ -19,6 +19,8 @@ export const GET: APIRoute = async () => {
 
 Install it with \`${site.install}\`. It is built on Konva, written in TypeScript and has the MIT license. These pages are about version 4.
 
+Coding agents can install a skill for it with \`${site.skill}\`, or read the same text in [For agents](${site.url}/docs/agents.md).
+
 ## Docs
 
 ${createList('docs/')}
