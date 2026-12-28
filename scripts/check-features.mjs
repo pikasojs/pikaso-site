@@ -154,18 +154,18 @@ export async function checkFeatures(page, server) {
   await open('snap')
 
   const dropTwice = async () => {
-    await drag(snap.board, [630, 400], [416, 407])
+    await drag(snap.board, [640, 400], [640, 152])
 
     const near = await snap.board.screenshot()
 
-    await drag(snap.board, [416, 407], [420, 407])
+    await drag(snap.board, [640, 160], [640, 163])
 
     return near.equals(await snap.board.screenshot())
   }
 
   expect(await dropTwice(), 'a photo does not snap')
   await choose(snap.section, 'Off')
-  await drag(snap.board, [416, 407], [630, 400])
+  await drag(snap.board, [640, 160], [640, 400])
   expect(!(await dropTwice()), 'a photo snaps while it is off')
   await choose(snap.section, 'On')
   await choose(snap.section, 'Dashed')
@@ -231,6 +231,137 @@ export async function checkFeatures(page, server) {
   expect(
     original.equals(await filters.board.screenshot()),
     'a filter stays on the photo'
+  )
+
+  const labels = await open('labels')
+  const seeChange = async (stage, action, text) => {
+    const before = await stage.screenshot()
+
+    await action()
+    await page.mouse.move(2, 2)
+    await page.waitForTimeout(150)
+    expect(!before.equals(await stage.screenshot()), text)
+  }
+
+  for (const name of ['Left', 'None', 'Down']) {
+    await seeChange(
+      labels.board,
+      () => choose(labels.section, name),
+      `the pointer ${name} changes nothing`
+    )
+  }
+
+  for (const [name, value] of [
+    ['words', 'Good dog, best dog'],
+    ['corners', '0'],
+    ['letters', '30']
+  ]) {
+    await seeChange(
+      labels.board,
+      () => labels.section.locator(`[name=${name}]`).fill(value),
+      `the ${name} of a label change nothing`
+    )
+    expect(
+      (await code(labels.section)).includes(value),
+      `the code does not follow the ${name}`
+    )
+  }
+
+  await seeChange(
+    labels.board,
+    () => labels.section.locator('[data-color="#ffe03b"]').click(),
+    'the color of a label changes nothing'
+  )
+
+  const data = await open('data')
+  const json = data.section.locator('[data-json]')
+  const note = data.section.locator('[data-note]')
+  const getDesign = async () => JSON.parse(await json.inputValue())
+  const getCircle = async () =>
+    (await getDesign()).shapes.find(({ className }) => className === 'Circle')
+      .attrs
+
+  await drag(data.board, [500, 180], [420, 150])
+  expect((await getCircle()).x < 420, 'the JSON does not follow the design')
+
+  await seeChange(
+    data.board,
+    async () => {
+      await json.fill((await json.inputValue()).replace('Maybe', 'Never'))
+      await page.waitForTimeout(600)
+    },
+    'the design does not follow the JSON'
+  )
+
+  const loaded = await data.board.screenshot()
+
+  await json.fill(`${await json.inputValue()}?`)
+  await data.section.getByText('The board stays as it was').waitFor()
+  await page.mouse.move(2, 2)
+  expect(
+    loaded.equals(await data.board.screenshot()),
+    'a broken JSON changes the board'
+  )
+  await json.fill((await json.inputValue()).slice(0, -1))
+  await page.waitForTimeout(600)
+  await seeChange(
+    data.board,
+    () => choose(data.section, 'Clear the board'),
+    'the board is not cleared'
+  )
+  await choose(data.section, 'Load')
+  await page.mouse.move(2, 2)
+  await page.waitForTimeout(400)
+  expect(
+    loaded.equals(await data.board.screenshot()),
+    'the JSON does not bring the design back'
+  )
+
+  await choose(data.section, 'JPEG')
+  await choose(data.section, '4×')
+  await data.section.getByText('2560 × 1920').waitFor()
+  expect((await note.textContent()).startsWith('JPEG'), 'no JPEG is exported')
+
+  const [image] = await Promise.all([
+    page.waitForEvent('download'),
+    data.section.getByText('Download').click()
+  ])
+
+  expect(
+    image.suggestedFilename() === 'out-of-office.jpeg',
+    'the exported image has another name'
+  )
+
+  const speed = await open('speed')
+  const time = name => speed.section.locator(`[data-time=${name}]`)
+
+  await choose(speed.section, '10,000')
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-time=loaded]').textContent.includes('ms'),
+    null,
+    { timeout: 20000 }
+  )
+  await page.waitForTimeout(1500)
+
+  const whole = await speed.board.screenshot()
+
+  await choose(speed.section, 'Throw them around')
+  await time('moved').getByText('ms').waitFor()
+  await page.waitForTimeout(200)
+  expect(!whole.equals(await speed.board.screenshot()), 'no dot moves')
+  await choose(speed.section, 'Undo')
+  await time('undone').getByText('ms').waitFor()
+  await page.waitForTimeout(200)
+  await page.mouse.move(2, 2)
+  expect(
+    whole.equals(await speed.board.screenshot()),
+    'one undo does not put all dots back'
+  )
+  await drag(speed.board, [500, 320], [700, 100])
+  expect(
+    (await time('drag').textContent()).includes('frames'),
+    'the frames of a drag are not counted'
   )
   await page.emulateMedia({ reducedMotion: null })
 

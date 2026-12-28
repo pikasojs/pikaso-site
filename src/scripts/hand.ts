@@ -13,6 +13,39 @@ interface Move {
 const CURSOR =
   '<svg class="hand" width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 2l19 9-8.500 2.500L8 22z" fill="#1d0129" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'
 
+/**
+ * Runs the action once somebody uses a section. A finger that only scrolls
+ * past it doesn't count
+ */
+export function onUse(
+  section: HTMLElement,
+  action: () => void,
+  signal: AbortSignal
+) {
+  section.addEventListener(
+    'pointermove',
+    ({ isTrusted, pointerType }) => {
+      if (isTrusted && pointerType === 'mouse') {
+        action()
+      }
+    },
+    { signal }
+  )
+  section.addEventListener(
+    'pointerdown',
+    ({ target }) => {
+      if (
+        target instanceof Element &&
+        target.closest('[data-board], .controls')
+      ) {
+        action()
+      }
+    },
+    { signal, capture: true }
+  )
+  section.addEventListener('focusin', action, { signal })
+}
+
 const wait = (time: number) =>
   new Promise<void>(resolve => setTimeout(resolve, time))
 
@@ -69,20 +102,23 @@ export async function moveByHand(
 
   observer.observe(board)
 
-  // the shape is dropped before the click arrives, because Konva would end
+  // the shape is dropped before a click arrives, because Konva would end
   // the drag of the visitor together with this one
-  const stop = (event: Event) => {
+  const dropEarly = (event: Event) => {
     if (event.isTrusted) {
       drop?.()
-      stopped.abort()
-      observer.disconnect()
-      cursor.remove()
     }
   }
 
-  section.addEventListener('pointermove', stop, { signal })
-  section.addEventListener('focusin', stop, { signal })
-  window.addEventListener('pointerdown', stop, { signal, capture: true })
+  const stop = () => {
+    drop?.()
+    stopped.abort()
+    observer.disconnect()
+    cursor.remove()
+  }
+
+  onUse(section, stop, signal)
+  window.addEventListener('pointerdown', dropEarly, { signal, capture: true })
 
   const send = (type: string, { x, y }: Point) => {
     const { stage } = editor.board
@@ -119,7 +155,7 @@ export async function moveByHand(
     for (let part = 0; part < 1;) {
       await new Promise(requestAnimationFrame)
 
-      if (signal.aborted) {
+      if (!drop) {
         return
       }
 

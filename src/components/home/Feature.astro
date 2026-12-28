@@ -136,6 +136,17 @@ const { name, title, docs, width, height } = Astro.props
     outline-offset: 2.5px;
   }
 
+  .feature :global(input[type='text']) {
+    width: 100%;
+    max-width: 320px;
+    padding: 11px 13px;
+    border: 0;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 16px/1.2 var(--text);
+  }
+
   .feature :global(input[type='range']) {
     width: 100%;
     max-width: 320px;
@@ -227,3 +238,15 @@ const { name, title, docs, width, height } = Astro.props
     }
   }
 </style>
+
+<script>
+  import { whenNear } from '../../scripts/board'
+
+  document.querySelectorAll<HTMLElement>('[data-feature]').forEach(section =>
+    whenNear(section, async () => {
+      const { startFeature } = await import('../../scripts/features')
+
+      startFeature(section)
+    })
+  )
+</script>

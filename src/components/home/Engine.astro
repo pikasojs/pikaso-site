@@ -1,0 +1,309 @@
+---
+import Feature from './Feature.astro'
+
+const formats = ['png', 'jpeg', 'webp']
+const times = [
+  ['added', 'Added and drawn'],
+  ['saved', 'Saved as JSON'],
+  ['loaded', 'Loaded from JSON'],
+  ['moved', 'Moved, all of them'],
+  ['undone', 'Put back with one undo'],
+  ['drag', 'While you drag one']
+]
+---
+
+<Feature
+  name="data"
+  title="JSON in, images out"
+  docs="/docs/json/"
+  width={640}
+  height={480}
+>
+  <p slot="text">
+    The whole design is one JSON object. Drag something and the JSON follows.
+    Change the JSON and the design follows. When it is ready, export it at any
+    size.
+  </p>
+  <Fragment slot="controls">
+    <div class="row" role="group" aria-label="Format">
+      <span>Format</span>
+      <div class="choices">
+        {formats.map((format, index) => (
+          <button
+            data-format={format}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {format.toUpperCase()}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Size">
+      <span>Size</span>
+      <div class="choices">
+        <button data-ratio="1" aria-pressed="false">
+          1×
+        </button>
+        <button data-ratio="2" aria-pressed="true">
+          2×
+        </button>
+        <button data-ratio="4" aria-pressed="false">
+          4×
+        </button>
+      </div>
+    </div>
+    <div class="image">
+      <img data-image alt="The exported image" width="640" height="480" />
+      <div>
+        <b data-size></b>
+        <span data-note></span>
+      </div>
+      <a class="download" data-download>
+        Download
+      </a>
+    </div>
+  </Fragment>
+  <div class="json">
+    <div class="bar">
+      <label for="design-json">design.json</label>
+      <span data-weight></span>
+      <button data-clear>Clear the board</button>
+      <button class="main" data-load>
+        Load
+      </button>
+    </div>
+    <textarea
+      id="design-json"
+      data-json
+      spellcheck="false"
+      autocomplete="off"
+      aria-describedby="design-error"
+    ></textarea>
+    <p id="design-error" data-error role="status"></p>
+  </div>
+</Feature>
+
+<Feature
+  name="speed"
+  title="Ten thousand shapes, still quick"
+  docs="/docs/undo/"
+  width={1000}
+  height={640}
+>
+  <p slot="text">
+    Every dot of this burger is a shape of its own. Drag one out, or throw all
+    of them around and undo it. The times are measured in your browser, right
+    now.
+  </p>
+  <Fragment slot="controls">
+    <div class="row" role="group" aria-label="Shapes">
+      <span>Shapes</span>
+      <div class="choices">
+        <button data-count="1000" aria-pressed="false">
+          1,000
+        </button>
+        <button data-count="4000" aria-pressed="true">
+          4,000
+        </button>
+        <button data-count="10000" aria-pressed="false">
+          10,000
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <span>Try it</span>
+      <div class="choices">
+        <button class="main" data-scatter>
+          Throw them around
+        </button>
+        <button data-undo disabled>
+          Undo
+        </button>
+      </div>
+    </div>
+    <dl class="times">
+      {times.map(([name, title]) => (
+        <div>
+          <dt>{title}</dt>
+          <dd data-time={name}>–</dd>
+        </div>
+      ))}
+    </dl>
+  </Fragment>
+</Feature>
+
+<style is:global>
+  .feature.data {
+    --back: none;
+    --front: var(--ink);
+    --button: #fff;
+    --button-hover: #dcd4e3;
+    --on: var(--ink);
+    --on-text: #fff;
+  }
+
+  .feature.speed {
+    --back: #0d0712;
+    --front: #fff;
+    --button: #ffffff1f;
+    --button-hover: #ffffff38;
+    --on: #ff5c93;
+    --on-text: #160b1c;
+  }
+
+  .feature.speed [data-board] {
+    background: none;
+  }
+
+  .feature.speed pre {
+    background: #ffffff12;
+  }
+
+  .feature .image {
+    display: grid;
+    grid-template-columns: 128px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .feature .image img {
+    display: block;
+    width: 128px;
+    height: auto;
+    box-shadow: 0 4px 16px #0003;
+  }
+
+  .feature .image b {
+    display: block;
+    font: 800 22px/1.2 var(--display);
+  }
+
+  .feature .download {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--on);
+    color: var(--on-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .feature .json {
+    border-radius: 12px;
+    background: var(--ink-deep);
+    color: #f1e6f5;
+    overflow: hidden;
+  }
+
+  .feature .bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 10px 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .feature .bar span {
+    margin-right: auto;
+    color: #c5b3cd;
+    font-weight: 400;
+  }
+
+  .feature .bar button {
+    background: #ffffff1f;
+    color: #fff;
+  }
+
+  .feature .bar button.main {
+    background: #ff6545;
+    color: var(--ink-deep);
+  }
+
+  .feature textarea {
+    display: block;
+    width: 100%;
+    height: 250px;
+    padding: 6px 20px 18px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 13px/1.6 var(--mono);
+    resize: vertical;
+  }
+
+  .feature textarea:focus-visible {
+    outline: 2px solid #ff6545;
+    outline-offset: -2px;
+  }
+
+  .feature .json p {
+    max-width: none;
+    margin: 0;
+    padding: 10px 20px 12px;
+    background: #ff6545;
+    color: var(--ink-deep);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .feature .json p:empty {
+    display: none;
+  }
+
+  .feature .times {
+    margin: 10px 0 0;
+    font-size: 16px;
+  }
+
+  .feature .times div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-top: 1px solid #ffffff2e;
+  }
+
+  .feature .times dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 901px) {
+    /* the times are a long list, so the code goes below the board */
+    .feature.speed .show {
+      grid-row: 1;
+    }
+
+    .feature.speed .words {
+      grid-row: 1 / 3;
+    }
+
+    .feature.data .wide {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .feature.data .show {
+      grid-column: 1;
+    }
+
+    .feature.data .words {
+      grid-area: 1 / 2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .feature .image {
+      grid-template-columns: 96px 1fr auto;
+      gap: 12px;
+    }
+
+    .feature .image img {
+      width: 96px;
+    }
+  }
+</style>

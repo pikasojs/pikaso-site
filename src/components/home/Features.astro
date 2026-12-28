@@ -10,13 +10,14 @@ const shapes = [
   ['wide', '16:9'],
   ['circle', 'Circle']
 ]
+const bubbles = ['#ffffff', '#ffe03b', '#ff6545', '#2a033a']
 const lines = ['#ff2d6f', '#1a73f0', '#12a150']
 ---
 
 <Feature
   name="crop"
   title="Crop for every format"
-  docs="/docs/board/#cropping"
+  docs="/docs/cropping/"
   width={640}
   height={640}
 >
@@ -117,7 +118,7 @@ const lines = ['#ff2d6f', '#1a73f0', '#12a150']
     </div>
     <label class="row">
       Distance
-      <input type="range" name="offset" min="2" max="40" step="1" value="12" />
+      <input type="range" name="offset" min="2" max="40" step="1" value="8" />
     </label>
     <div class="row" role="group" aria-label="Lines">
       <span>Lines</span>
@@ -215,6 +216,67 @@ const lines = ['#ff2d6f', '#1a73f0', '#12a150']
   </Fragment>
 </Feature>
 
+<Feature
+  name="labels"
+  title="Labels that grow with the words"
+  docs="/docs/text/"
+  width={800}
+  height={720}
+>
+  <p slot="text">
+    A price tag, a badge or a speech bubble. The box follows the text, and a
+    double click edits it in its place.
+  </p>
+  <Fragment slot="controls">
+    <label class="row">
+      Words
+      <input type="text" name="words" maxlength="60" autocomplete="off" />
+    </label>
+    <div class="row" role="group" aria-label="Color">
+      <span>Color</span>
+      <div class="choices">
+        {bubbles.map((color, index) => (
+          <button
+            data-color={color}
+            style={`--color: ${color}`}
+            aria-label={`Use the color ${color}`}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          />
+        ))}
+      </div>
+    </div>
+    <div class="row" role="group" aria-label="Pointer">
+      <span>Pointer</span>
+      <div class="choices">
+        <button data-pointer="down" aria-pressed="true">
+          Down
+        </button>
+        <button data-pointer="left" aria-pressed="false">
+          Left
+        </button>
+        <button data-pointer="none" aria-pressed="false">
+          None
+        </button>
+      </div>
+    </div>
+    <label class="row">
+      Corners
+      <input type="range" name="corners" min="0" max="50" step="1" value="26" />
+    </label>
+    <label class="row">
+      Letters
+      <input
+        type="range"
+        name="letters"
+        min="24"
+        max="80"
+        step="1"
+        value="54"
+      />
+    </label>
+  </Fragment>
+</Feature>
+
 <style is:global>
   .feature.crop {
     --back: #efb507;
@@ -260,6 +322,15 @@ const lines = ['#ff2d6f', '#1a73f0', '#12a150']
     background: #000;
   }
 
+  .feature.labels {
+    --back: #f5b8c8;
+    --front: var(--ink);
+    --button: #ffffff80;
+    --button-hover: #ffffffc0;
+    --on: var(--ink);
+    --on-text: #fff;
+  }
+
   /* the drawn frame of the blueprint is the page itself */
   .feature.size [data-board] {
     background: none;
@@ -297,7 +368,7 @@ const lines = ['#ff2d6f', '#1a73f0', '#12a150']
       grid-row: 1 / 3;
     }
 
-    .feature:is(.snap, .size) .show {
+    .feature:is(.snap, .size, .labels) .show {
       align-content: center;
     }
   }
@@ -355,15 +426,3 @@ const lines = ['#ff2d6f', '#1a73f0', '#12a150']
     font: 800 24px/1.2 var(--display);
   }
 </style>
-
-<script>
-  import { whenNear } from '../../scripts/board'
-
-  document.querySelectorAll<HTMLElement>('[data-feature]').forEach(section =>
-    whenNear(section, async () => {
-      const { startFeature } = await import('../../scripts/features')
-
-      startFeature(section)
-    })
-  )
-</script>

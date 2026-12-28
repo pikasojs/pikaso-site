@@ -7,27 +7,27 @@ const photo = { width: 220, height: 220, cornerRadius: 12 }
 export async function startSnap(section: HTMLElement, stage: HTMLElement) {
   const editor = createBoard(stage, { width: 800, height: 560 })
   const { snapGrid, shapes } = editor
-  const chosen = { isOn: true, offset: 12, color: '#ff2d6f', isDashed: false }
+  const chosen = { isOn: true, offset: 8, color: '#ff2d6f', isDashed: false }
 
   // the middle square of a photo of 1300 by 866 pixels
   const crop = { x: 217, y: 0, width: 866, height: 866 }
 
   await shapes.image.insert('/images/house.webp', {
     ...photo,
-    x: 60,
+    x: 50,
     y: 50,
     crop
   })
   await shapes.image.insert('/images/villa.webp', {
     ...photo,
-    x: 300,
+    x: 290,
     y: 50,
     crop
   })
 
   const card = await shapes.image.insert('/images/pool.webp', {
     ...photo,
-    x: 520,
+    x: 530,
     y: 290,
     crop
   })
@@ -85,9 +85,9 @@ export async function startSnap(section: HTMLElement, stage: HTMLElement) {
 
   // a little off, so the snap is visible
   const stops = [
-    { x: 547, y: 57 },
-    { x: 306, y: 297 },
-    { x: 540, y: 297 }
+    { x: 530, y: 46 },
+    { x: 296, y: 290 },
+    { x: 530, y: 290 }
   ]
   let index = 0
 
