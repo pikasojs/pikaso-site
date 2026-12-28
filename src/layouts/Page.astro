@@ -2,6 +2,7 @@
 import '../styles/base.css'
 import '../styles/home.css'
 
+import Analytics from '../components/Analytics.astro'
 import { site } from '../site'
 
 interface Props {
@@ -58,6 +59,7 @@ const image = new URL('/og/index.jpg', site.url).href
         set:html={JSON.stringify(jsonLd)}
       />
     )}
+    <Analytics />
     <slot name="head" />
   </head>
   <body>

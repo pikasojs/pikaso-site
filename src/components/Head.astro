@@ -3,6 +3,7 @@ import Default from '@astrojs/starlight/components/Head.astro'
 
 import { getMarkdownPath } from '../markdown'
 import { site } from '../site'
+import Analytics from './Analytics.astro'
 
 const { entry, id } = Astro.locals.starlightRoute
 const { title, description } = entry.data
@@ -25,6 +26,7 @@ const jsonLd = {
 ---
 
 <Default />
+<Analytics />
 {['gabarito', 'hanken-grotesk'].map(font => (
   <link
     rel="preload"
