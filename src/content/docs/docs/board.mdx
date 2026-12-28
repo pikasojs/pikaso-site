@@ -41,28 +41,15 @@ The two parts are shapes, so `editor.board.background.image` and `editor.board.b
 
 ## Cropping
 
-This crops the whole board: the photo, and all shapes with it. To crop one photo on the board, see [images](/docs/images/#cropping).
-
-<Example name="cropper" />
-
-| Option                  | Default |                                                                                                             |
-| ----------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| `width`, `height`       |         | The size of the crop box at the start                                                                       |
-| `circular`              | `false` | A round crop box. It takes `radius` in place of a width and a height                                        |
-| `fixed`                 | `false` | The box stays, and the user moves the photo under it. `editor.cropper.zoom()` changes the size of the photo |
-| `keepRatio`             | `true`  | Whether the box keeps its `aspectRatio`                                                                     |
-| `aspectRatio`           | `1`     | The width of the box divided by its height                                                                  |
-| `minWidth`, `minHeight` | `100`   | The smallest size of the box                                                                                |
-| `overlay`               |         | The `color` and `opacity` outside of the box                                                                |
-| `guides`                |         | The lines in the box: `show`, `count`, `color`, `width` and `dash`                                          |
-
-You can also crop without showing the box:
+`editor.cropper` crops the whole board: the photo, and all shapes with it.
 
 ```ts
-await editor.cropper.crop({
-  rect: { x: 40, y: 40, width: 300, height: 200 }
-})
+editor.cropper.start({ aspectRatio: 4 / 5 })
+
+await editor.cropper.crop()
 ```
+
+See [cropping](/docs/cropping/) for round and fixed frames, the zoom and all options.
 
 ## Find what is on the board
 

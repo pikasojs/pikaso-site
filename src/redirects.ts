@@ -15,7 +15,7 @@ export const oldRoutes: Record<string, string> = {
   '/core/drawing': '/docs/drawing/',
   '/core/snap-grid': '/docs/snapping/',
   '/core/measurement-tag': '/docs/settings/',
-  '/core/cropper': '/docs/images/',
+  '/core/cropper': '/docs/cropping/',
   '/core/flip': '/docs/rotation/',
   '/core/rotation': '/docs/rotation/',
   '/core/history': '/docs/undo/',

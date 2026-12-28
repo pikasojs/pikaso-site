@@ -3,8 +3,6 @@ title: Images
 description: Insert photos from a URL or a file, crop them without losing the hidden part, round their corners and replace them.
 ---
 
-import Example from '../../../components/Example.astro'
-
 ```ts
 const photo = await editor.shapes.image.insert('/images/surf.webp', {
   x: 40,
@@ -18,13 +16,14 @@ The first argument is a URL, a `File`, or a Konva image. The promise rejects if 
 
 ## Cropping
 
-Pikaso keeps the whole photo, so a crop can be changed at any time, also after the design was saved and loaded. Drag the edges, then click next to the photo to finish. A double click starts again.
+Pikaso keeps the whole photo, so a crop can be changed at any time, also after the design was saved and loaded.
 
-<Example name="image-crop" height={360} />
+```ts
+image.crop({ x: 20, y: 20, width: 200, height: 100 })
+image.startCropping() // lets the user do it
+```
 
-`crop()` takes an area of the photo as you see it on the board. `startCropping()` lets the user do it, until the photo is deselected or you call `stopCropping()`.
-
-To crop the whole board, see [board](/docs/board/#cropping).
+See [cropping](/docs/cropping/#crop-one-photo) for an example, and for how to crop the whole board.
 
 ## Round photos
 

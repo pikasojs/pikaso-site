@@ -48,6 +48,7 @@ export default defineConfig({
             'shapes',
             'text',
             'images',
+            'cropping',
             'drawing',
             'groups',
             'filters'
