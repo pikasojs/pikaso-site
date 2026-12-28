@@ -7,7 +7,17 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.board.background.fill('#ff654566'),
-  editor => editor.board.background.image.addFilter({ name: 'Grayscale' }),
-  editor => editor.undo()
+  {
+    label: 'Tint',
+    run: editor => editor.board.background.fill('#ff654566')
+  },
+  {
+    label: 'Grayscale',
+    run: editor =>
+      editor.board.background.image.addFilter({ name: 'Grayscale' })
+  },
+  {
+    label: 'Other photo',
+    run: editor => editor.loadFromUrl('/images/pool.webp', { size: 'cover' })
+  }
 ]

@@ -19,7 +19,20 @@ export default function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.fillTemplate({ headline: 'Sold' }),
-  editor => editor.fillTemplate({ headline: 'Just listed by the old harbour' }),
-  editor => editor.undo()
+  {
+    label: 'Shorter',
+    run: editor => editor.board.find('headline')?.update({ text: 'Sold' })
+  },
+  {
+    label: 'Longer',
+    run: editor =>
+      editor.board
+        .find('headline')
+        ?.update({ text: 'Just listed by the old harbour' })
+  },
+  {
+    label: 'Smaller box',
+    run: editor =>
+      editor.board.find('headline')?.update({ width: 320, height: 120 })
+  }
 ]

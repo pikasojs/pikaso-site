@@ -1,7 +1,5 @@
 import type Pikaso from 'pikaso'
 
-import type { Action } from '../scripts/examples'
-
 export default async function (editor: Pikaso) {
   const photo = await editor.shapes.image.insert('/images/surf.webp', {
     x: 120,
@@ -16,5 +14,3 @@ export default async function (editor: Pikaso) {
   // crop again after a double click
   photo.node.on('dblclick dbltap', () => photo.startCropping())
 }
-
-export const actions: Action[] = [editor => editor.undo()]

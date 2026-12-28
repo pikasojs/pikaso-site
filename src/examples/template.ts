@@ -37,8 +37,23 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.fillTemplate({ city: 'Frankfurt am Main' }),
-  editor => editor.fillTemplate({ band: 'NIGHT BUS', city: 'Oslo' }),
-  editor => editor.fillTemplate({ photo: '/images/surf.webp' }),
-  editor => editor.undo()
+  {
+    label: 'Frankfurt',
+    run: editor => editor.fillTemplate({ city: 'Frankfurt am Main' })
+  },
+  {
+    label: 'Other band',
+    run: editor => editor.fillTemplate({ band: 'NIGHT BUS', city: 'Oslo' })
+  },
+  {
+    label: 'Other photo',
+    run: editor => editor.fillTemplate({ photo: '/images/surf.webp' })
+  },
+  {
+    label: 'Too long',
+    run: editor =>
+      editor.fillTemplate({
+        band: 'THE EXTRAORDINARILY LATE TRAINS OF LISBON, PORTO, FARO AND EVERYWHERE ELSE'
+      })
+  }
 ]

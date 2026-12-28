@@ -9,9 +9,35 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.cropper.crop(),
-  editor => editor.undo(),
-  editor => editor.cropper.start({ circular: true }),
-  editor => editor.cropper.stop(),
-  editor => editor.cropper.start({ keepRatio: false })
+  {
+    label: 'Crop',
+    run: editor => editor.cropper.crop(),
+    isEnabled: editor => editor.cropper.isActive
+  },
+  {
+    label: 'Cancel',
+    run: editor => editor.cropper.stop(),
+    isEnabled: editor => editor.cropper.isActive
+  },
+  {
+    label: '16:9',
+    run: editor => {
+      editor.cropper.stop()
+      editor.cropper.start({ aspectRatio: 16 / 9 })
+    }
+  },
+  {
+    label: 'Free',
+    run: editor => {
+      editor.cropper.stop()
+      editor.cropper.start({ keepRatio: false })
+    }
+  },
+  {
+    label: 'Round',
+    run: editor => {
+      editor.cropper.stop()
+      editor.cropper.start({ circular: true })
+    }
+  }
 ]

@@ -14,9 +14,20 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.rotation.transform(20),
-  editor => editor.rotation.straighten(5),
-  editor => editor.flip.horizontal(),
-  editor => editor.flip.vertical(),
-  editor => editor.undo()
+  {
+    label: 'Rotate by 20°',
+    run: editor => editor.rotation.transform(20)
+  },
+  {
+    label: 'Straighten by 5°',
+    run: editor => editor.rotation.straighten(5)
+  },
+  {
+    label: 'Flip sideways',
+    run: editor => editor.flip.horizontal()
+  },
+  {
+    label: 'Flip upside down',
+    run: editor => editor.flip.vertical()
+  }
 ]

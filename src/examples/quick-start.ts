@@ -15,6 +15,7 @@ export default async function (editor: Pikaso) {
   })
 
   const title = editor.shapes.text.insert({
+    id: 'title',
     text: '2 for 1\nTuesday',
     x: 40,
     y: 40,
@@ -29,6 +30,13 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.undo(),
-  editor => editor.redo()
+  {
+    label: 'Change the text',
+    run: editor =>
+      editor.board.find('title')?.update({ text: '3 for 2\nFriday' })
+  },
+  {
+    label: 'Change the color',
+    run: editor => editor.board.background.fill('#0f7a4f')
+  }
 ]

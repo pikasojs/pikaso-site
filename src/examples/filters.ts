@@ -15,9 +15,26 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.selection.addFilter({ name: 'Grayscale' }),
-  editor => editor.selection.addFilter({ name: 'Sepia' }),
-  editor => editor.selection.addFilter({ css: 'blur(6px)' }),
-  editor => editor.selection.removeFilter({ css: 'blur(6px)' }),
-  editor => editor.undo()
+  {
+    label: 'Grayscale',
+    run: editor => editor.selection.addFilter({ name: 'Grayscale' }),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Sepia',
+    run: editor => editor.selection.addFilter({ name: 'Sepia' }),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Blur',
+    run: editor => editor.selection.addFilter({ css: 'blur(6px)' }),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Remove all',
+    run: editor =>
+      editor.selection.list.forEach(shape => shape.removeFilter(shape.filters)),
+    isEnabled: editor =>
+      editor.selection.list.some(shape => shape.filters.length > 0)
+  }
 ]

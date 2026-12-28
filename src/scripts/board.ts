@@ -8,7 +8,10 @@ interface BoardOptions {
   settings?: Partial<Settings>
 }
 
-const editors = new Set<Pikaso>()
+/**
+ * The editors of the page, each with the end of its listeners
+ */
+const editors = new Map<Pikaso, AbortController>()
 
 /**
  * The fonts that the designs draw with. A canvas doesn't load fonts by itself
@@ -71,8 +74,8 @@ function listen(editor: Pikaso, enabled: boolean) {
  * Gives the keyboard to one editor. The others drop their selection,
  * so a key never changes two boards of a page
  */
-function activate(editor: Pikaso) {
-  editors.forEach(other => {
+export function activate(editor: Pikaso) {
+  ;[...editors.keys()].forEach(other => {
     listen(other, other === editor)
 
     if (other !== editor && other.selection.isVisible) {
@@ -85,24 +88,32 @@ function activate(editor: Pikaso) {
  * Lets a board wait for a tap on a touch screen,
  * so a finger can scroll the page past it
  */
-function waitForTap(element: HTMLElement, container: HTMLElement) {
+function waitForTap(
+  element: HTMLElement,
+  container: HTMLElement,
+  signal: AbortSignal
+) {
   const setAsleep = (asleep: boolean) => {
     container.style.pointerEvents = asleep ? 'none' : ''
     element.toggleAttribute('data-asleep', asleep)
   }
 
   setAsleep(true)
-  element.addEventListener('click', () => setAsleep(false))
-  document.addEventListener('pointerdown', ({ target }) => {
-    const isOutside =
-      target instanceof Element &&
-      !element.contains(target) &&
-      !target.closest('button')
+  element.addEventListener('click', () => setAsleep(false), { signal })
+  document.addEventListener(
+    'pointerdown',
+    ({ target }) => {
+      const isOutside =
+        target instanceof Element &&
+        !element.contains(target) &&
+        !target.closest('button')
 
-    if (isOutside) {
-      setAsleep(true)
-    }
-  })
+      if (isOutside) {
+        setAsleep(true)
+      }
+    },
+    { signal }
+  )
 }
 
 /**
@@ -131,9 +142,15 @@ export function createBoard(
     ...settings
   })
 
-  editors.add(editor)
+  const listeners = new AbortController()
+  const { signal } = listeners
+
+  editors.set(editor, listeners)
   listen(editor, false)
-  element.addEventListener('pointerdown', () => activate(editor), true)
+  element.addEventListener('pointerdown', () => activate(editor), {
+    capture: true,
+    signal
+  })
 
   const observer = new ResizeObserver(() => {
     scale()
@@ -142,12 +159,25 @@ export function createBoard(
 
   observer.observe(element)
   observer.observe(container)
+  signal.addEventListener('abort', () => {
+    observer.disconnect()
+    container.remove()
+  })
 
   if (matchMedia('(pointer: coarse)').matches) {
-    waitForTap(element, container)
+    waitForTap(element, container, signal)
   }
 
   return editor
+}
+
+/**
+ * Takes an editor off the page
+ */
+export function removeBoard(editor: Pikaso) {
+  editors.get(editor)?.abort()
+  editors.delete(editor)
+  editor.destroy()
 }
 
 export function enableSnapping(editor: Pikaso) {

@@ -15,9 +15,26 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.zoom.by(1.25),
-  editor => editor.zoom.by(0.8),
-  editor => editor.zoom.pan({ x: 60, y: 0 }),
-  editor => editor.zoom.fit(editor.selection.list),
-  editor => editor.zoom.reset()
+  {
+    label: 'Zoom in',
+    run: editor => editor.zoom.by(1.25)
+  },
+  {
+    label: 'Zoom out',
+    run: editor => editor.zoom.by(0.8)
+  },
+  {
+    label: 'Move the view',
+    run: editor => editor.zoom.pan({ x: 60, y: 0 })
+  },
+  {
+    label: 'Fit the label',
+    run: editor => editor.zoom.fit(editor.selection.list),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Normal view',
+    run: editor => editor.zoom.reset(),
+    isEnabled: editor => editor.zoom.scale !== 1
+  }
 ]

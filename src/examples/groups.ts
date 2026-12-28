@@ -37,7 +37,19 @@ export default async function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.selection.duplicate(),
-  editor => editor.board.groups.ungroup('pizza'),
-  editor => editor.undo()
+  {
+    label: 'Ungroup',
+    run: editor => editor.board.groups.ungroup('pizza'),
+    isEnabled: editor => Boolean(editor.board.groups.find('pizza'))
+  },
+  {
+    label: 'Group the selection',
+    run: editor => editor.selection.group('pizza'),
+    isEnabled: editor =>
+      editor.selection.list.length > 1 && !editor.board.groups.find('pizza')
+  },
+  {
+    label: 'Select all',
+    run: editor => editor.selection.selectAll()
+  }
 ]

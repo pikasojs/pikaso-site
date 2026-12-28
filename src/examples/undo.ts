@@ -15,8 +15,22 @@ export default function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.board.find('ball')?.update({ fill: '#1a73f0' }),
-  editor => editor.board.find('ball')?.to({ x: 580, duration: 0.6 }),
-  editor => editor.undo(),
-  editor => editor.redo()
+  {
+    label: 'Make it blue',
+    run: editor => editor.board.find('ball')?.update({ fill: '#1a73f0' })
+  },
+  {
+    label: 'Move it',
+    run: editor => editor.board.find('ball')?.to({ x: 580, duration: 0.6 })
+  },
+  {
+    label: 'Back to the start',
+    run: editor => editor.history.jump(-1),
+    isEnabled: editor => editor.history.getStep() >= 0
+  },
+  {
+    label: 'Forget all steps',
+    run: editor => editor.history.clear(),
+    isEnabled: editor => editor.history.getList().length > 0
+  }
 ]

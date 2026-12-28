@@ -30,6 +30,14 @@ export default function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.snapGrid.disable(),
-  editor => editor.snapGrid.enable()
+  {
+    label: 'On',
+    run: editor => editor.snapGrid.enable(),
+    isOn: editor => editor.snapGrid.isActive
+  },
+  {
+    label: 'Off',
+    run: editor => editor.snapGrid.disable(),
+    isOn: editor => !editor.snapGrid.isActive
+  }
 ]

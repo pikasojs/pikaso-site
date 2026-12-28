@@ -20,59 +20,194 @@ const { code, actions } = readExample(name)
   data-height={height}
 >
   <div data-board style={`aspect-ratio: ${width} / ${height}`}></div>
-  {actions.length > 0 && (
-    <div class="actions">
-      <span>Run on this board:</span>
-      {actions.map((action, index) => (
-        <button data-action={index} disabled>
-          {action}
+  <div class="bar">
+    <div class="actions" role="group" aria-label="Change the board">
+      {actions.map(({ label }, index) => (
+        <button type="button" data-action={index} disabled>
+          {label}
         </button>
       ))}
     </div>
+    <div class="tools" role="group" aria-label="History">
+      <button
+        type="button"
+        data-tool="undo"
+        aria-label="Undo"
+        title="Undo"
+        disabled
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"></path>
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-tool="redo"
+        aria-label="Redo"
+        title="Redo"
+        disabled
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h5"></path>
+        </svg>
+      </button>
+      <button type="button" data-tool="reset" disabled>
+        Reset
+      </button>
+    </div>
+  </div>
+  {actions.length > 0 && (
+    <div class="calls" aria-live="polite">
+      <p data-hint>Press a button to run it and see its code.</p>
+      {actions.map(({ code }, index) => (
+        <div data-call={index} hidden>
+          <Code code={code} lang="ts" wrap />
+        </div>
+      ))}
+    </div>
   )}
+  <p data-error role="alert" hidden></p>
+  <div class="setup">
+    <Code code={code} lang="ts" />
+  </div>
 </div>
-<Code code={code} lang="ts" />
 
 <style>
   .example {
-    margin-top: 1.5rem;
-    box-shadow: 0 0 0 1px var(--sl-color-gray-5);
+    margin-block: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
   }
 
-  .actions {
+  /* the dots show where the board ends */
+  [data-board] {
+    overflow: hidden;
+    background:
+      radial-gradient(#d9d2e0 1px, transparent 1.2px) 0 0 / 18px 18px,
+      #fff;
+  }
+
+  .bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
     padding: 10px;
     border-top: 1px solid var(--sl-color-gray-5);
     background: var(--sl-color-gray-6);
-    font-size: 14px;
   }
 
-  .actions span {
-    margin: 0 4px;
-    color: var(--sl-color-gray-2);
+  .actions,
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tools {
+    flex: none;
   }
 
   button {
-    padding: 8px 10px;
+    display: grid;
+    place-items: center;
+    min-height: 34px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 7px;
+    border-radius: 8px;
     background: var(--sl-color-black);
     color: var(--sl-color-white);
-    font: 500 13px/1.2 var(--mono);
-    text-align: left;
+    font: 600 14px/1.2 var(--text);
     cursor: pointer;
   }
 
   button:hover {
-    background: var(--sl-color-white);
-    color: var(--sl-color-black);
+    box-shadow: inset 0 0 0 1.5px var(--sl-color-gray-4);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  button[data-current] {
+    box-shadow: inset 0 0 0 1.5px var(--sl-color-accent);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--sl-color-accent);
+    color: #fff;
   }
 
   button:disabled {
-    pointer-events: none;
+    box-shadow: none;
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .tools button {
+    background: none;
+  }
+
+  .tools [aria-label] {
+    width: 34px;
+    padding: 0;
+  }
+
+  svg {
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* all calls lie on top of each other, so the page never jumps */
+  .calls {
+    display: grid;
+    align-items: center;
+    border-top: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+  }
+
+  .calls > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .calls > [hidden] {
+    display: block;
+    visibility: hidden;
+  }
+
+  .calls p {
+    padding: 0 1rem;
+    color: var(--sl-color-gray-3);
+    font-size: 14px;
+  }
+
+  [data-error] {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    background: light-dark(#fdeceb, #4a1230);
+    color: light-dark(#a3211a, #ffb4a6);
+    font-size: 14px;
+  }
+
+  .setup {
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  /* the frame of the example is enough */
+  .example :global(.expressive-code pre) {
+    border: 0;
+  }
+
+  @media (max-width: 30rem) {
+    .bar {
+      flex-direction: column;
+    }
   }
 </style>
 

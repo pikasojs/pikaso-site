@@ -7,6 +7,7 @@ import { preview as startPreview } from 'astro'
 import { chromium } from 'playwright'
 
 import { oldRoutes } from '../src/redirects.ts'
+import { checkExamples } from './check-examples.mjs'
 import { checkFeatures } from './check-features.mjs'
 import { checkHome } from './check-home.mjs'
 
@@ -133,10 +134,9 @@ try {
         .catch(() => problems.push(`${file}: a board does not start`))
     }
 
-    for (const button of await page.locator('button[data-action]').all()) {
-      await button.click()
-      await page.waitForTimeout(100)
-    }
+    problems.push(
+      ...(await checkExamples(page)).map(problem => `${file}: ${problem}`)
+    )
   }
 
   console.log(`${pages.size} pages, ${withBoards.length} with live boards`)

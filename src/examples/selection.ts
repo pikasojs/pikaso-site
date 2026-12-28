@@ -19,9 +19,27 @@ export default function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.selection.selectAll(),
-  editor => editor.selection.duplicate(),
-  editor => editor.selection.delete(),
-  editor => editor.selection.deselectAll(),
-  editor => editor.undo()
+  {
+    label: 'Select all',
+    run: editor => editor.selection.selectAll()
+  },
+  {
+    label: 'Only circles',
+    run: editor => editor.selection.find(shape => shape.type === 'circle')
+  },
+  {
+    label: 'Duplicate',
+    run: editor => editor.selection.duplicate(),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Delete',
+    run: editor => editor.selection.delete(),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Deselect',
+    run: editor => editor.selection.deselectAll(),
+    isEnabled: editor => editor.selection.list.length > 0
+  }
 ]

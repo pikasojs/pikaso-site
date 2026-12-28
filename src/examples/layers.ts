@@ -20,9 +20,24 @@ export default function (editor: Pikaso) {
 }
 
 export const actions: Action[] = [
-  editor => editor.selection.bringToFront(),
-  editor => editor.selection.sendToBack(),
-  editor => editor.selection.bringForward(),
-  editor => editor.selection.sendBackward(),
-  editor => editor.undo()
+  {
+    label: 'To the front',
+    run: editor => editor.selection.bringToFront(),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Forward',
+    run: editor => editor.selection.bringForward(),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'Backward',
+    run: editor => editor.selection.sendBackward(),
+    isEnabled: editor => editor.selection.list.length > 0
+  },
+  {
+    label: 'To the back',
+    run: editor => editor.selection.sendToBack(),
+    isEnabled: editor => editor.selection.list.length > 0
+  }
 ]
