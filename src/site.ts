@@ -12,6 +12,6 @@ export const site = {
 export const navigation = [
   { label: 'Docs', href: '/docs/' },
   { label: 'Examples', href: '/#examples' },
-  { label: 'API', href: '/api/classes/Pikaso.html' },
+  { label: 'API', href: '/api/' },
   { label: 'GitHub', href: site.github }
 ]

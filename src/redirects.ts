@@ -28,5 +28,5 @@ export const oldRoutes: Record<string, string> = {
   '/advanced/create-custom-filters': '/docs/custom-filters/',
   '/tutorials': '/docs/images/',
   '/utilities': '/docs/utilities/',
-  '/api': '/api/classes/Pikaso.html'
+  '/api': '/api/'
 }

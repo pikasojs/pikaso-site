@@ -1,13 +1,16 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro'
 
+import { getMarkdownPath } from '../markdown'
 import { site } from '../site'
 
 const { entry, id } = Astro.locals.starlightRoute
 const { title, description } = entry.data
 const url = new URL(Astro.url.pathname, site.url).href
-const name = id === 'docs' ? 'index' : id.replace('docs/', '')
-const image = `${site.url}/og/docs/${name}.jpg`
+const path = getMarkdownPath(id)
+// all pages of the API have the same card
+const card = path.startsWith('api/') ? 'api' : path
+const image = `${site.url}/og/${card}.jpg`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -36,7 +39,7 @@ const jsonLd = {
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <link rel="alternate" type="text/markdown" href={`/docs/${name}.md`} />
+    <link rel="alternate" type="text/markdown" href={`/${path}.md`} />
     <script
       is:inline
       type="application/ld+json"

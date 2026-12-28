@@ -1,5 +1,6 @@
 dist
 public
+src/content/docs/api
 vendor
 package-lock.json
 .astro

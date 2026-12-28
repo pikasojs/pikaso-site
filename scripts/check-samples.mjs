@@ -2,23 +2,10 @@
 import { execFileSync } from 'node:child_process'
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 
+import { compilerOptions, globals } from './samples.mjs'
+
 const docs = 'src/content/docs/docs'
 const output = 'node_modules/.samples'
-
-// the shapes and the design that the samples take for granted
-const globals = `
-import type Editor from 'pikaso'
-import type * as pikaso from 'pikaso'
-
-declare global {
-  const editor: Editor
-  const shape: pikaso.ShapeModel
-  const image: pikaso.ImageModel
-  const label: pikaso.LabelModel
-  const text: pikaso.TextModel
-  const json: pikaso.JsonData
-}
-`
 
 await rm(output, { recursive: true, force: true })
 await mkdir(output, { recursive: true })
@@ -44,19 +31,7 @@ for (const file of await readdir(docs)) {
 
 await writeFile(
   `${output}/tsconfig.json`,
-  JSON.stringify({
-    compilerOptions: {
-      strict: true,
-      noEmit: true,
-      skipLibCheck: true,
-      target: 'ES2022',
-      module: 'ESNext',
-      moduleResolution: 'bundler',
-      lib: ['ES2022', 'DOM', 'DOM.Iterable'],
-      types: ['node']
-    },
-    include: ['**/*']
-  })
+  JSON.stringify({ compilerOptions, include: ['**/*'] })
 )
 
 try {

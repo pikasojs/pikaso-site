@@ -1,8 +1,0 @@
-{
-  "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "skipLibCheck": true
-  },
-  "files": ["node_modules/pikaso/esm/index.all.d.ts"]
-}

@@ -81,7 +81,10 @@ for (const { id, source } of previews) {
     .toFile(`public/filters/${id}.webp`)
 }
 
-const titles = { index: 'Put a design editor in your app' }
+const titles = {
+  index: 'Put a design editor in your app',
+  api: 'API reference'
+}
 
 for (const file of await readdir(docs)) {
   const [, title] = (await readFile(`${docs}/${file}`, 'utf8')).match(

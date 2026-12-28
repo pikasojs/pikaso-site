@@ -16,9 +16,7 @@ const problems = []
 const pages = new Map()
 
 for await (const file of glob('dist/**/*.html')) {
-  if (!file.startsWith('dist/api/')) {
-    pages.set(file, await readFile(file, 'utf8'))
-  }
+  pages.set(file, await readFile(file, 'utf8'))
 }
 
 const getFile = path =>
@@ -49,7 +47,12 @@ for (const [file, html] of pages) {
     }
   }
 
-  if (file.endsWith('404.html')) {
+  if (file.startsWith('dist/api/') && html.includes('[[')) {
+    report('it has a link that the API script does not know')
+  }
+
+  // an old address only forwards
+  if (file.endsWith('404.html') || html.includes('http-equiv="refresh"')) {
     continue
   }
 

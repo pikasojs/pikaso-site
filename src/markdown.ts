@@ -4,7 +4,7 @@ import { readExample } from './examples'
 import { site } from './site'
 
 export interface MarkdownPage {
-  slug: string
+  path: string
   title: string
   description: string
   url: string
@@ -26,26 +26,36 @@ function toMarkdown(source: string) {
     .replace(/^ *<\/?(Tabs|TabItem)[^>]*>\n/gm, '')
     .replace(/^:::\w+\[(.+)\]$/gm, '**$1**\n')
     .replace(/^:::\n/gm, '')
-    .replace(/\]\(\/docs\/([\w-]+)\/(#[\w-]+)?\)/g, `](${site.url}/docs/$1.md)`)
+    .replace(/<\/?(span|div)[^>]*>/g, '')
+    .replace(
+      /\]\(\/((?:docs|api)\/[\w-]+)\/(#[\w-]+)?\)/g,
+      `](${site.url}/$1.md)`
+    )
     .replace(/\]\(\//g, `](${site.url}/`)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
 
 /**
- * Returns the pages of the docs as Markdown
+ * Returns the address of a page as Markdown, without its end
+ */
+export const getMarkdownPath = (id: string) =>
+  id.includes('/') ? id : `${id}/index`
+
+/**
+ * Returns the pages of the docs, or of the API reference, as Markdown
  */
 export async function getMarkdownPages(): Promise<MarkdownPage[]> {
-  const entries = await getCollection('docs', ({ id }) => id.startsWith('docs'))
+  const entries = await getCollection('docs', ({ id }) => id !== '404')
 
   return entries.map(({ id, data, body = '' }) => {
-    const slug = id === 'docs' ? 'index' : id.replace('docs/', '')
+    const path = getMarkdownPath(id)
 
     return {
-      slug,
+      path,
       title: data.title,
       description: data.description ?? '',
-      url: `${site.url}/docs/${slug}.md`,
+      url: `${site.url}/${path}.md`,
       body: `# ${data.title}\n\n${toMarkdown(body)}\n`
     }
   })

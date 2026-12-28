@@ -5,6 +5,13 @@ import type { APIRoute } from 'astro'
 
 export const GET: APIRoute = async () => {
   const pages = await getMarkdownPages()
+  const createList = (section: string) =>
+    pages
+      .filter(({ path }) => path.startsWith(section))
+      .map(
+        ({ title, url, description }) => `- [${title}](${url}): ${description}`
+      )
+      .join('\n')
 
   return createTextResponse(`# ${site.name}
 
@@ -14,12 +21,15 @@ Install it with \`${site.install}\`. It is built on Konva, written in TypeScript
 
 ## Docs
 
-${pages.map(({ title, url, description }) => `- [${title}](${url}): ${description}`).join('\n')}
+${createList('docs/')}
+
+## API reference
+
+${createList('api/')}
 
 ## More
 
 - [All pages in one file](${site.url}/llms-full.txt)
-- [API reference](${site.url}/api/classes/Pikaso.html): every class, method and type
 - [Source code](${site.github})
 `)
 }

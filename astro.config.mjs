@@ -1,13 +1,14 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
+import { apiGroups } from './src/api-pages'
+
 const pages = (...slugs) => slugs.map(slug => `docs/${slug}`)
 
 export default defineConfig({
   site: 'https://pikaso.app',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  redirects: { '/api': '/api/classes/Pikaso.html' },
   integrations: [
     starlight({
       title: 'Pikaso',
@@ -15,7 +16,12 @@ export default defineConfig({
         'The documentation of Pikaso, a TypeScript library for design editors.',
       logo: { src: './src/assets/logo.svg' },
       favicon: '/favicon.svg',
-      customCss: ['./src/styles/base.css', './src/styles/docs.css'],
+      customCss: [
+        './src/styles/base.css',
+        './src/styles/docs.css',
+        './src/styles/api.css'
+      ],
+      routeMiddleware: './src/route-data.ts',
       components: { Head: './src/components/Head.astro' },
       social: [
         {
@@ -74,9 +80,17 @@ export default defineConfig({
         },
         {
           label: 'Going further',
+          items: pages('custom-shapes', 'custom-filters', 'utilities')
+        },
+        // the last group is the menu of the API, see route-data.ts
+        {
+          label: 'API reference',
           items: [
-            ...pages('custom-shapes', 'custom-filters', 'utilities'),
-            { label: 'API reference', link: '/api/' }
+            'api',
+            ...apiGroups.map(({ label, pages }) => ({
+              label,
+              items: pages.map(({ slug }) => `api/${slug}`)
+            }))
           ]
         }
       ]
